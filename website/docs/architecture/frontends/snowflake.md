@@ -130,7 +130,7 @@ Routing (group selection) happens at **login time**, not at query time. The clus
 ## Client examples
 
 ```bash
-# SnowSQL CLI — named connection with host/port; see clients guide for TLS terminator + trustStore
+# SnowSQL CLI — named connection; see the clients guide for the TLS terminator and REQUESTS_CA_BUNDLE
 snowsql -c queryflux -q "SELECT 42 AS answer"
 ```
 

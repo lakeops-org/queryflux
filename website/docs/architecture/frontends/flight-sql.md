@@ -36,7 +36,7 @@ The two-step flow:
 
 Credentials are read from gRPC metadata:
 
-- **`authorization`** — `Bearer <token>` or `Basic <base64>`, depending on your configured auth provider.
+- **`authorization`** — `Bearer <token>` only. `Basic` is ignored. The session user comes from `x-trino-user`. Client passwords are not passed to the auth provider, so static password checks do not succeed here.
 
 ## Execution model
 
@@ -81,6 +81,6 @@ SELECT * FROM qf.my_catalog.my_schema.my_table LIMIT 10;
 
 ## Related
 
-- [Connect a SQL client](../../clients) — ADBC Python and DuckDB `ATTACH` examples
+- [Connect a SQL client](../../clients) — Flight SQL JDBC URL and the ADBC schema limitation
 - [Frontends overview](overview.md) — shared dispatch and session model
 - [Routing and clusters](/docs/architecture/routing-and-clusters) — `protocolBased` router with `flightSql`

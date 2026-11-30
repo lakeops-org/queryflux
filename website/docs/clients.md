@@ -118,7 +118,7 @@ print(cur.fetchone())
 jdbc:postgresql://localhost:5432/my_catalog?user=dev&sslmode=disable&preferQueryMode=simple
 ```
 
-**What the client sends for auth:** username in the startup message. Client passwords are **not** passed to the auth provider — with `auth.provider: static` and `auth.required: true`, queries are rejected even when the client supplies a password. Use [Trino HTTP](/docs/architecture/frontends/trino-http) or [Flight SQL](/docs/architecture/frontends/flight-sql) when password-based auth is required.
+**What the client sends for auth:** username in the startup message. Client passwords are **not** passed to the auth provider — with `auth.provider: static` and `auth.required: true`, queries are rejected even when the client supplies a password. Use [Trino HTTP](/docs/architecture/frontends/trino-http) or [Snowflake](/docs/architecture/frontends/snowflake) when password-based auth is required.
 
 Protocol reference: [PostgreSQL wire](/docs/architecture/frontends/postgres-wire).
 
@@ -159,7 +159,7 @@ print(cur.fetchone())
 jdbc:mysql://127.0.0.1:3306/my_catalog?user=dev&useSSL=false
 ```
 
-**What the client sends for auth:** username in the handshake (password bytes are not passed to the auth provider). The same static-auth limitation as PostgreSQL wire applies — use Trino HTTP, Snowflake, or Flight SQL when password verification is required.
+**What the client sends for auth:** username in the handshake (password bytes are not passed to the auth provider). The same static-auth limitation as PostgreSQL wire applies — use Trino HTTP or Snowflake when password verification is required.
 
 Protocol reference: [MySQL wire](/docs/architecture/frontends/mysql-wire).
 
@@ -171,7 +171,7 @@ Both Snowflake wire and REST API v2 listen on the **same port** you configure. Q
 
 **SnowSQL**
 
-SnowSQL speaks HTTPS to a **TLS terminator** in front of QueryFlux (not plaintext to QueryFlux). Modern SnowSQL builds treat `-h` / `-p` on the command line as deprecated; use a named connection in `~/.snowsql/config` with `host` and `port`, and point SnowSQL at the terminator's certificate (for example via `[options] trustStore` / `trustStorePassword` in the same file — `insecure_mode` only disables OCSP checks and does **not** trust a self-signed cert). See [SnowSQL configuration](https://docs.snowflake.com/en/user-guide/snowsql-config).
+SnowSQL speaks HTTPS to a **TLS terminator** in front of QueryFlux (not plaintext to QueryFlux). Modern SnowSQL builds treat `-h` / `-p` on the command line as deprecated; use a named connection in `~/.snowsql/config` with `host` and `port`. `insecure_mode` only disables OCSP checks and does **not** trust a self-signed certificate. SnowSQL has no `trustStore` option. To trust the terminator, set `REQUESTS_CA_BUNDLE` to a CA bundle that includes its certificate before you run SnowSQL. See [SnowSQL configuration](https://docs.snowflake.com/en/user-guide/snowsql-config).
 
 ```ini
 [connections.queryflux]
@@ -182,6 +182,7 @@ port = 8443
 ```
 
 ```bash
+export REQUESTS_CA_BUNDLE=/path/to/ca-bundle.pem
 snowsql -c queryflux -q "SELECT 42 AS answer"
 ```
 
@@ -236,7 +237,7 @@ jdbc:arrow-flight-sql://localhost:50051/?useEncryption=false
 
 **Python (ADBC Flight SQL driver)** — QueryFlux returns an empty `FlightInfo` schema for statement queries today. The ADBC driver validates `DoGet` batch schemas against that metadata and `cur.execute(...)` can fail on queries that return columns. Prefer the JDBC driver above until `FlightInfo` carries the result schema (see [Flight SQL frontend](/docs/architecture/frontends/flight-sql)).
 
-**What the client sends for auth:** gRPC metadata `authorization: Bearer …` or `Basic …`.
+**What the client sends for auth:** gRPC metadata `authorization: Bearer <token>` (OIDC). `Basic` is ignored. The session username comes from `x-trino-user`, and the client password is not passed to `auth`, so static password checks do not succeed on this frontend.
 
 Protocol reference: [Arrow Flight SQL](/docs/architecture/frontends/flight-sql).
 
@@ -253,7 +254,7 @@ Who may connect and which credential each frontend accepts are configured under 
 | MySQL wire | Handshake user only (password not verified) |
 | Snowflake wire | Login body + session token header |
 | Snowflake SQL API v2 | Bearer token per request |
-| Flight SQL | gRPC `authorization` metadata |
+| Flight SQL | Bearer token (`authorization`); username from `x-trino-user` |
 
 When `auth.required: true`, unauthenticated requests are rejected on every enabled frontend — except with `auth.provider: none`, which only requires a non-empty username and does **not** verify credentials (clients may supply any username). That combination is not an authentication boundary; use `static`, OIDC, or LDAP when you need verified identity.
 
@@ -266,12 +267,12 @@ These are the most common “it works against the engine but fails against Query
 | Topic | Affected frontends | What to do |
 | --- | --- | --- |
 | TLS terminated by QueryFlux | All | QueryFlux does not terminate TLS on frontends. Use plaintext to QueryFlux or put a reverse proxy in front. |
-| Extended query / prepared statements | PostgreSQL wire, MySQL wire, Flight SQL, Trino HTTP | Use simple SQL text; see each frontend’s “Not supported” table. |
+| Extended query / prepared statements | PostgreSQL wire, MySQL wire, Flight SQL | Use simple SQL text. Postgres extended query, MySQL server-side prepared statements, and Flight SQL prepare RPCs are rejected. Trino HTTP still forwards prepared statements unless access control applies to the group. |
 | SSL on MySQL wire | MySQL | `--ssl-mode=DISABLED` / `useSSL=false` / `ssl_disabled=True`. |
 | SSL on PostgreSQL wire | PostgreSQL | Wire protocol declines SSL; use `sslmode=disable` or external TLS. |
 | Snowflake session stickiness | Snowflake wire | Enable session affinity when running multiple replicas. |
 | Flight SQL metadata RPCs | Flight SQL | No `GetTables` / catalogs — only statement execution RPCs. |
-| Password auth on wire frontends | PostgreSQL wire, MySQL wire | Client passwords are not passed to `auth`; use Trino HTTP, Snowflake, or Flight SQL for password-based auth. |
+| Password auth on wire frontends | PostgreSQL wire, MySQL wire, Flight SQL | Client passwords are not passed to `auth`. Use Trino HTTP or Snowflake for password-based auth. Flight SQL accepts a Bearer token only. |
 
 For full protocol behavior, open the linked frontend page under **[Frontends](/docs/architecture/frontends/overview)**.
 
