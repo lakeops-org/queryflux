@@ -96,6 +96,7 @@ QueryFlux sits in front of engines you already run. Clients keep their drivers (
 
 ## Blog
 
+- [Your agent has the schema. It doesn't know the business.](https://queryflux.dev/blog/agent-context-ontology): Data agents get schemas as context. What they miss is the business — what things are, how they're identified, which values exist. That's what an ontology adds.
 - [Iceberg didn't win because it was a file format](https://queryflux.dev/blog/ossie-iceberg-playbook): Apache Ossie is retracing Iceberg's path to an open standard. Iceberg won on defined behavior and many implementations. Here's why we built ossiec.
 - [Two agents edited the same config. Both got a 200.](https://queryflux.dev/blog/two-agents-one-config): Agents now operate the data stack too. We gave two of them QueryFlux admin tokens, let them edit the same group, and watched one quietly undo the other.
 - [Your LLM speaks Postgres. Your engines don't.](https://queryflux.dev/blog/your-llm-speaks-postgres): We ran 20 SQL idioms models love on Trino, DuckDB, ClickHouse and StarRocks. Translation fixed most errors and added new wrong answers that raise no error.

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="Two paths for the same question. With context only in the prompt, the agent filters cancellation_code = 'weather', the engine returns 0 rows with status Success, and the agent reports zero. With the ontology on the query path, QueryFlux sees the field maps to CancelationCode, rejects 'weather' before execution with the allowed codes and their meanings, and the agent retries with code B.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0614"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="55%" cy="70%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#f87171"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#86efac"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="rgba(255,255,255,0.05)"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="470" rx="20" fill="url(#bg)"/>
+  <rect width="960" height="470" rx="20" fill="url(#glow)"/>
+  <rect width="960" height="470" rx="20" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="468" rx="19" fill="none" stroke="rgba(255,255,255,0.08)"/>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="40" y="42" fill="#fafafa" font-size="18" font-weight="650">“How many flights were canceled for weather?”</text>
+    <text x="40" y="66" fill="#a1a1aa" font-size="12">Same agent, same question. What changes is where the context lives.</text>
+
+    <!-- Lane 1: prompt -->
+    <text x="40" y="104" fill="#fca5a5" font-size="11" font-weight="650" letter-spacing="1.2">CONTEXT IN THE PROMPT</text>
+
+    <rect x="40" y="116" width="200" height="96" rx="14" fill="rgba(255,118,25,0.1)" stroke="#ff7619" stroke-width="1.5"/>
+    <text x="140" y="142" text-anchor="middle" fill="#ffedd5" font-size="13" font-weight="650">Agent</text>
+    <text x="140" y="164" text-anchor="middle" fill="#fdba74" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">schema: VARCHAR(1)</text>
+    <text x="140" y="182" text-anchor="middle" fill="#fdba74" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+ sample rows, wiki</text>
+    <text x="140" y="199" text-anchor="middle" fill="#ca8a04" font-size="10">a hint it may ignore</text>
+
+    <line x1="240" y1="164" x2="298" y2="164" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="300" y="128" width="300" height="72" rx="12" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="450" y="158" text-anchor="middle" fill="#e4e4e7" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">WHERE cancellation_code</text>
+    <text x="450" y="178" text-anchor="middle" fill="#e4e4e7" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">= 'weather'</text>
+
+    <line x1="600" y1="164" x2="658" y2="164" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="660" y="116" width="260" height="96" rx="14" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-opacity="0.7"/>
+    <text x="790" y="146" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="650">Engine: Success, 0 rows</text>
+    <text x="790" y="170" text-anchor="middle" fill="#fca5a5" font-size="11">“No flights were canceled</text>
+    <text x="790" y="186" text-anchor="middle" fill="#fca5a5" font-size="11">for weather.”</text>
+    <text x="790" y="203" text-anchor="middle" fill="#ef4444" font-size="10">confident, and wrong</text>
+
+    <line x1="40" y1="240" x2="920" y2="240" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6"/>
+
+    <!-- Lane 2: query path -->
+    <text x="40" y="274" fill="#86efac" font-size="11" font-weight="650" letter-spacing="1.2">CONTEXT IN THE QUERY PATH</text>
+    <text x="270" y="274" fill="#71717a" font-size="11">exploring, not shipped</text>
+
+    <rect x="40" y="290" width="200" height="140" rx="14" fill="rgba(255,118,25,0.1)" stroke="#ff7619" stroke-width="1.5"/>
+    <text x="140" y="318" text-anchor="middle" fill="#ffedd5" font-size="13" font-weight="650">Agent</text>
+    <text x="140" y="342" text-anchor="middle" fill="#fdba74" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1. = 'weather'</text>
+    <text x="140" y="398" text-anchor="middle" fill="#bbf7d0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2. = 'B'</text>
+    <text x="140" y="416" text-anchor="middle" fill="#ca8a04" font-size="10">one retry</text>
+
+    <line x1="240" y1="338" x2="298" y2="338" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="300" y="290" width="360" height="140" rx="14" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="1.75"/>
+    <text x="480" y="316" text-anchor="middle" fill="#ede9fe" font-size="13" font-weight="650">QueryFlux + Ossie ontology</text>
+    <rect x="318" y="328" width="324" height="44" rx="8" fill="rgba(0,0,0,0.3)"/>
+    <text x="480" y="346" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">cancellation_code → CancelationCode</text>
+    <text x="480" y="363" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">requires: A | B | C | D</text>
+    <rect x="318" y="380" width="324" height="40" rx="8" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="480" y="397" text-anchor="middle" fill="#fecaca" font-size="10">'weather' is not a CancelationCode.</text>
+    <text x="480" y="412" text-anchor="middle" fill="#fca5a5" font-size="10">Allowed: A carrier · B weather · C NAS · D security</text>
+
+    <path d="M318 400 C 280 400, 270 395, 242 395" fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrR)"/>
+
+    <line x1="660" y1="360" x2="718" y2="360" stroke="#86efac" stroke-width="2" marker-end="url(#arrG)"/>
+
+    <rect x="720" y="300" width="200" height="120" rx="14" fill="rgba(134,239,172,0.08)" stroke="#86efac" stroke-opacity="0.7"/>
+    <text x="820" y="340" text-anchor="middle" fill="#dcfce7" font-size="13" font-weight="650">Engine runs</text>
+    <text x="820" y="360" text-anchor="middle" fill="#dcfce7" font-size="13" font-weight="650">code = 'B'</text>
+    <text x="820" y="386" text-anchor="middle" fill="#86efac" font-size="11">the real count</text>
+    <text x="820" y="404" text-anchor="middle" fill="#65a30d" font-size="10">checked before it ran</text>
+  </g>
+</svg>
