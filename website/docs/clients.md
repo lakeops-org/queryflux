@@ -235,7 +235,9 @@ gRPC **plaintext** to QueryFlux unless you add an external TLS terminator. Catal
 jdbc:arrow-flight-sql://localhost:50051/?useEncryption=false
 ```
 
-**Python (ADBC Flight SQL driver)** — QueryFlux returns an empty `FlightInfo` schema for statement queries today. The ADBC driver validates `DoGet` batch schemas against that metadata and `cur.execute(...)` can fail on queries that return columns. Prefer the JDBC driver above until `FlightInfo` carries the result schema (see [Flight SQL frontend](/docs/architecture/frontends/flight-sql)).
+Apache Arrow's Flight SQL JDBC driver calls `CreatePreparedStatement` from `Statement.execute`, including for plain SQL. QueryFlux does not implement that RPC, so `execute` fails. `Statement.executeQuery` uses `GetFlightInfo` and `DoGet` and does not prepare. No Flight SQL client is known to both skip prepare and accept the empty `FlightInfo` schema.
+
+**Python (ADBC Flight SQL driver)** — QueryFlux returns an empty `FlightInfo` schema for statement queries today. The ADBC driver validates `DoGet` batch schemas against that metadata, so `cur.execute(...)` can fail on queries that return columns (see [Flight SQL frontend](/docs/architecture/frontends/flight-sql)).
 
 **What the client sends for auth:** gRPC metadata `authorization: Bearer <token>` (OIDC). `Basic` is ignored. The session username comes from `x-trino-user`, and the client password is not passed to `auth`, so static password checks do not succeed on this frontend.
 
@@ -256,7 +258,7 @@ Who may connect and which credential each frontend accepts are configured under 
 | Snowflake SQL API v2 | Bearer token per request |
 | Flight SQL | Bearer token (`authorization`); username from `x-trino-user` |
 
-When `auth.required: true`, unauthenticated requests are rejected on every enabled frontend — except with `auth.provider: none`, which only requires a non-empty username and does **not** verify credentials (clients may supply any username). That combination is not an authentication boundary; use `static`, OIDC, or LDAP when you need verified identity.
+When `auth.required: true`, unauthenticated queries are rejected before execution on every enabled frontend — except with `auth.provider: none`, which only requires a non-empty username and does **not** verify credentials (clients may supply any username). That combination is not an authentication boundary; use `static`, OIDC, or LDAP when you need verified identity. Flight SQL checks credentials on `DoGet`, not on `GetFlightInfo`: an unauthenticated `GetFlightInfo` still returns a ticket.
 
 ---
 
@@ -267,7 +269,7 @@ These are the most common “it works against the engine but fails against Query
 | Topic | Affected frontends | What to do |
 | --- | --- | --- |
 | TLS terminated by QueryFlux | All | QueryFlux does not terminate TLS on frontends. Use plaintext to QueryFlux or put a reverse proxy in front. |
-| Extended query / prepared statements | PostgreSQL wire, MySQL wire, Flight SQL | Use simple SQL text. Postgres extended query, MySQL server-side prepared statements, and Flight SQL prepare RPCs are rejected. Trino HTTP still forwards prepared statements unless access control applies to the group. |
+| Extended query / prepared statements | PostgreSQL wire, MySQL wire, Flight SQL | Postgres extended query, MySQL server-side prepared statements, and Flight SQL prepare RPCs are rejected. Arrow JDBC `Statement.execute` prepares plain SQL and fails; `Statement.executeQuery` does not prepare. Trino HTTP still forwards prepared statements unless access control applies to the group. |
 | SSL on MySQL wire | MySQL | `--ssl-mode=DISABLED` / `useSSL=false` / `ssl_disabled=True`. |
 | SSL on PostgreSQL wire | PostgreSQL | Wire protocol declines SSL; use `sslmode=disable` or external TLS. |
 | Snowflake session stickiness | Snowflake wire | Enable session affinity when running multiple replicas. |
