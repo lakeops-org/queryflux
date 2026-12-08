@@ -51,7 +51,7 @@ When access control is on, the rewriting guard is `opa_access`.
 
 ### `read_only`
 
-Blocks any statement that is not a `SELECT`, `WITH`, `SHOW`, `DESCRIBE`, or `EXPLAIN`. Guards against agents issuing accidental `INSERT`, `UPDATE`, `DELETE`, or DDL.
+Blocks any statement that is not a `SELECT`, `WITH`, `SHOW`, `DESCRIBE`, or `EXPLAIN`. Guards against agents issuing accidental `INSERT`, `UPDATE`, `DELETE`, or DDL. `EXPLAIN ANALYZE` is judged by the statement it wraps, since it executes that statement; an `EXPLAIN` whose wrapped statement can't be located is denied.
 
 ```yaml
 guardrails:
