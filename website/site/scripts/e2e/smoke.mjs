@@ -81,6 +81,27 @@ for (const name of browsers) {
     await page.context().close();
   });
 
+  // GitHub Pages answers 404 for these, but 404.html renders the right page,
+  // as on the live site (trailing slash; the router ignores it).
+  for (const [url, heading] of [
+    ["/community/", "Community"],
+    ["/docs/intro/", "QueryFlux documentation"],
+    ["/docs/0.3.0/intro/", "QueryFlux documentation"],
+    ["/blog/why-queryflux/", "Why QueryFlux"],
+    ["/docs/intro/no-such-page", "Page Not Found"],
+  ]) {
+    await check(`${url} shows "${heading}"`, async () => {
+      const page = await newPage();
+      await page.goto(origin + url);
+      await page.waitForFunction(
+        (h) => document.querySelector("h1")?.textContent?.startsWith(h),
+        heading,
+        { timeout: 15000 }
+      );
+      await page.context().close();
+    });
+  }
+
   await check("navbar link moves between Next pages without a reload, styles intact", async () => {
     const page = await newPage();
     await page.goto(origin + "/");

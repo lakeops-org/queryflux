@@ -82,6 +82,10 @@ jobs:
       - name: Check SEO (robots, sitemap, llms.txt, page metadata)
         run: npm run seo:check
 
+      - name: Check links, anchors, head tags and sitemap URLs
+        working-directory: website/site
+        run: npm run site:check -- --no-baseline
+
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v3
         with:

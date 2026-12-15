@@ -13,6 +13,7 @@
     "search:index": "node scripts/search-index.mjs",
     "validate": "node scripts/validate.mjs",
     "test:e2e": "node scripts/e2e/smoke.mjs",
+    "site:check": "node scripts/e2e/site-check.mjs",
     "parity:baseline": "node scripts/parity/baseline.mjs",
     "parity:inventory": "node scripts/parity/inventory.mjs",
     "parity:compare": "node scripts/parity/compare.mjs",

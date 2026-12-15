@@ -21,7 +21,7 @@
 //   "steps": [{ "click": "button[aria-label='Toggle navigation bar']" }, { "hover": "sel" }, { "wait": 300 }] }] }
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { chromium, webkit, firefox } from "playwright";
+import { chromium, webkit, firefox, devices as DEVICES } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import { startServer } from "./serve.mjs";
@@ -49,6 +49,21 @@ if (opt("--routes-file"))
   );
 const widths = opt("--widths", "375,768,1280,1920").split(",").map(Number);
 const browserNames = opt("--browsers", "chromium,webkit,firefox").split(",");
+// --devices "iPhone 15 Pro,iPad Pro 11,Pixel 7": Playwright device profiles (their
+// browser engine, viewport, pixel ratio, mobile user agent and touch input)
+// instead of --widths/--browsers. States narrower than 997px run on devices
+// narrower than 997px, where the mobile navbar shows.
+const deviceNames = opt("--devices")
+  ? opt("--devices")
+      .split(",")
+      .map((d) => d.trim())
+  : [];
+for (const d of deviceNames) {
+  if (!DEVICES[d]) {
+    console.error(`Unknown device "${d}". See playwright's devices list.`);
+    process.exit(2);
+  }
+}
 const outDir = opt("--out", ".parity/visual");
 const maxDiff = Number(opt("--max-diff", "0.001"));
 const concurrency = Number(opt("--concurrency", "4"));
@@ -157,7 +172,7 @@ function collectLayout(props) {
 }
 
 async function preparePage(page, url, width) {
-  await page.setViewportSize({ width, height: HEIGHT[width] || 900 });
+  if (width) await page.setViewportSize({ width, height: HEIGHT[width] || 900 });
   const resp = await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
   await page.addStyleTag({ content: FREEZE_CSS });
   // Load lazy images: scroll to the bottom and back.
@@ -194,6 +209,36 @@ async function runSteps(page, steps = []) {
     if (s.scroll !== undefined) await page.evaluate((y) => window.scrollTo(0, y), s.scroll);
     await page.waitForTimeout(s.wait ?? 250);
   }
+}
+
+// Firefox cannot capture pages taller than 32767px, so tall pages are taken in
+// segments (same segments in both builds; heights that differ fail anyway).
+const SEGMENT = 16000;
+async function capture(page, fullPage) {
+  if (!fullPage) return [await page.screenshot()];
+  const { width, height } = await page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    height: document.documentElement.scrollHeight,
+  }));
+  if (height <= SEGMENT) return [await page.screenshot({ fullPage: true })];
+  const shots = [];
+  for (let y = 0; y < height; y += SEGMENT) {
+    shots.push(
+      await page.screenshot({
+        fullPage: true,
+        clip: { x: 0, y, width, height: Math.min(SEGMENT, height - y) },
+      })
+    );
+  }
+  return shots;
+}
+
+/** A console error without what differs between two servers of the same page: origin and asset hashes. */
+function errorKey(message) {
+  return message
+    .split("\n")[0]
+    .replace(/https?:\/\/(127\.0\.0\.1|localhost):\d+/g, "")
+    .replace(/\.[0-9a-f]{8,}\.(js|css)/g, ".$1");
 }
 
 function comparePng(a, b, diffPath) {
@@ -295,20 +340,39 @@ const candUrl = `http://127.0.0.1:${candServer.address().port}`;
 mkdirSync(outDir, { recursive: true });
 
 const jobs = [];
-for (const b of browserNames) {
-  for (const route of routes) {
-    for (const w of widths) jobs.push({ b, route, w, state: null });
-    for (const st of states[route] || []) jobs.push({ b, route, w: st.width, state: st });
+if (deviceNames.length) {
+  for (const device of deviceNames) {
+    const { defaultBrowserType: b, viewport } = DEVICES[device];
+    for (const route of routes) {
+      jobs.push({ b, group: device, device, route, w: viewport.width, state: null });
+      for (const st of states[route] || []) {
+        // Drawer states need the mobile navbar (narrower than 997px).
+        if (st.width < 997 && viewport.width < 997)
+          jobs.push({ b, group: device, device, route, w: viewport.width, state: st });
+      }
+    }
+  }
+} else {
+  for (const b of browserNames) {
+    for (const route of routes) {
+      for (const w of widths) jobs.push({ b, group: b, route, w, state: null });
+      for (const st of states[route] || [])
+        jobs.push({ b, group: b, route, w: st.width, state: st });
+    }
   }
 }
 
 const results = [];
-for (const b of browserNames) {
+for (const group of [...new Set(jobs.map((j) => j.group))]) {
+  const queue = jobs.filter((j) => j.group === group);
+  const { b, device } = queue[0];
   const browser = await engines[b].launch();
-  const queue = jobs.filter((j) => j.b === b);
+  const contextOptions = device
+    ? { ...DEVICES[device], reducedMotion: "reduce" }
+    : { reducedMotion: "reduce", deviceScaleFactor: 1 };
   const worker = async () => {
-    const ctxA = await browser.newContext({ reducedMotion: "reduce", deviceScaleFactor: 1 });
-    const ctxB = await browser.newContext({ reducedMotion: "reduce", deviceScaleFactor: 1 });
+    const ctxA = await browser.newContext(contextOptions);
+    const ctxB = await browser.newContext(contextOptions);
     const pA = await ctxA.newPage();
     const pB = await ctxB.newPage();
     // Console errors fail a render only when the baseline page does not log the
@@ -321,8 +385,14 @@ for (const b of browserNames) {
     pA.on("pageerror", (e) => baseErrors.push(String(e)));
     while (queue.length) {
       const job = queue.shift();
-      const tag = `${b}-${job.w}-${job.route.replace(/\//g, "_") || "_"}${job.state ? `-${job.state.name}` : ""}`;
-      const res = { browser: b, route: job.route, width: job.w, state: job.state?.name || null };
+      const who = job.device ? job.device.replace(/\W+/g, "") : `${b}-${job.w}`;
+      const tag = `${who}-${job.route.replace(/\//g, "_") || "_"}${job.state ? `-${job.state.name}` : ""}`;
+      const res = {
+        browser: job.device || b,
+        route: job.route,
+        width: job.w,
+        state: job.state?.name || null,
+      };
       const started = Date.now();
       let timer;
       try {
@@ -334,25 +404,46 @@ for (const b of browserNames) {
           }),
           (async () => {
             const [sA, sB] = await Promise.all([
-              preparePage(pA, baseUrl + job.route, job.w),
-              preparePage(pB, candUrl + job.route, job.w),
+              preparePage(pA, baseUrl + job.route, job.device ? null : job.w),
+              preparePage(pB, candUrl + job.route, job.device ? null : job.w),
             ]);
             res.status = [sA, sB];
             if (job.state)
               await Promise.all([runSteps(pA, job.state.steps), runSteps(pB, job.state.steps)]);
             const fullPage = !job.state;
-            const [shotA, shotB] = await Promise.all([
-              pA.screenshot({ fullPage }),
-              pB.screenshot({ fullPage }),
+            const [shotsA, shotsB] = await Promise.all([
+              capture(pA, fullPage),
+              capture(pB, fullPage),
             ]);
-            const px = comparePng(shotA, shotB, path.join(outDir, `${tag}.diff.png`));
+            const shotA = shotsA[0];
+            const shotB = shotsB[0];
+            const px =
+              shotsA.length !== shotsB.length
+                ? { ratio: 1, size: `${shotsA.length} vs ${shotsB.length} segments` }
+                : shotsA
+                    .map((a, i) =>
+                      comparePng(a, shotsB[i], path.join(outDir, `${tag}.${i}.diff.png`))
+                    )
+                    .reduce(
+                      (acc, r, i, all) =>
+                        r.size
+                          ? r
+                          : acc.size
+                            ? acc
+                            : {
+                                ratio: acc.ratio + r.ratio / all.length,
+                                pixels: acc.pixels + r.pixels,
+                              },
+                      { ratio: 0, pixels: 0 }
+                    );
             res.pixels = px;
             const [lA, lB] = await Promise.all([
               pA.evaluate(collectLayout, STYLE_PROPS),
               pB.evaluate(collectLayout, STYLE_PROPS),
             ]);
             res.layout = compareLayout(lA, lB);
-            res.consoleErrors = consoleErrors.filter((e) => !baseErrors.includes(e));
+            const baseKeys = baseErrors.map(errorKey);
+            res.consoleErrors = consoleErrors.filter((e) => !baseKeys.includes(errorKey(e)));
             res.ok =
               sA === sB &&
               px.ratio <= maxDiff &&

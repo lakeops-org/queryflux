@@ -1,13 +1,14 @@
 import SiteShell from "@/components/layout/site-shell";
 import { pageMetadata } from "@/lib/seo";
 
-// The Docusaurus 404 page's tags, except that it is noindex: Next.js adds its own
-// "noindex" robots tag to this page, and the old "index" one contradicted it.
-export const metadata = pageMetadata({
+// The Docusaurus 404 page's tags, except that it is noindex. Next.js adds its own
+// robots "noindex" tag to this page, so ours is left out rather than repeated.
+const { robots: _robots, ...notFoundMetadata } = pageMetadata({
   title: "Page Not Found",
   pathname: "/404.html",
   noindex: true,
 });
+export const metadata = notFoundMetadata;
 
 /** The 404 page (exported as 404.html), same content as the Docusaurus theme's. */
 export default function NotFound() {

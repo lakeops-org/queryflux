@@ -7,6 +7,8 @@
 //   3. merge the Next routes into the build    npm run hybrid:merge
 //   4. search index                            npm run search:index
 //   5. SEO checks on the merged build          (website) npm run seo:check
+//      links, anchors, head tags, social images, npm run site:check
+//      sitemap, robots, feeds, URL variants
 //   6. inventory of every page vs baseline     parity:inventory + parity:compare
 //   7. pixels and layout of the Next routes,   parity:visual (+ states.json)
 //      all widths and browsers
@@ -40,6 +42,7 @@ const steps = [
   ["Merge Next routes", "npm", ["run", "hybrid:merge"], siteDir],
   ["Search index", "npm", ["run", "search:index"], siteDir],
   ["SEO checks", "npm", ["run", "seo:check"], websiteDir],
+  ["Links, head tags, sitemap, URLs", "npm", ["run", "site:check"], siteDir],
   [
     "Inventory",
     "node",
