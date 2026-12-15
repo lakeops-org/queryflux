@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Build website
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -50,6 +50,30 @@ jobs:
           # Optional GA4 (G-XXXXXXXX). Set repo/org variable GA_MEASUREMENT_ID to enable.
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
         run: npm run build
+
+      # The Next.js site (website/site) replaces Docusaurus section by section:
+      # the routes it owns (website/site/lib/hybrid-routes.json) are copied onto
+      # the Docusaurus build before the SEO checks run on the merged site.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/site/package-lock.json
+
+      - name: Install Next.js site dependencies
+        working-directory: website/site
+        run: npm ci
+
+      - name: Build Next.js site
+        working-directory: website/site
+        env:
+          NEXT_PUBLIC_OPENPANEL_CLIENT_ID: ${{ vars.OPENPANEL_CLIENT_ID }}
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+        run: npm run build
+
+      - name: Merge Next.js routes into the site
+        working-directory: website/site
+        run: npm run hybrid:merge
 
       - name: Check SEO (robots, sitemap, llms.txt, page metadata)
         run: npm run seo:check
