@@ -1,0 +1,4 @@
+{
+  "$comment": "Routes served by the Next.js site while it replaces Docusaurus section by section. Every other route is still served by the Docusaurus build. A trailing * owns every route under that prefix. Used by scripts/hybrid/merge.mjs and lib/routes.ts.",
+  "routes": []
+}

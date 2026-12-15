@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.parity
+public
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo

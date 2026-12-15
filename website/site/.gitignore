@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next
+/out
+next-env.d.ts
+*.tsbuildinfo
+
+# Copied from ../static at build time (see scripts/sync-static.mjs)
+/public
+
+# Parity runs: baselines, screenshots and reports
+/.parity
+
+# macOS
+.DS_Store
