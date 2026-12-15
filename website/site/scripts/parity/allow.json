@@ -1,0 +1,26 @@
+[
+  {
+    "match": "\\|meta\\|(missing charset=UTF-8|extra charset=utf-8)$",
+    "reason": "Same charset: HTML charset labels are case-insensitive (Next.js writes utf-8)."
+  },
+  {
+    "match": "\\|meta\\|(missing name:viewport=width=device-width,initial-scale=1|extra name:viewport=width=device-width, initial-scale=1)$",
+    "reason": "Same viewport: the space after the comma has no effect (Next.js default viewport)."
+  },
+  {
+    "match": "\\|link\\|extra preconnect /$",
+    "reason": "Next.js (Turbopack) emits a same-origin preconnect for pages listed in its font manifest. Connecting to our own origin is a no-op for crawlers and browsers."
+  },
+  {
+    "match": "^/404\\|meta\\|(missing name:robots=index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1|extra name:robots=noindex(, follow)?)$",
+    "reason": "Fix: the 404 page is now noindex. Docusaurus marked it index; Next.js always adds noindex to the not-found page, so the old tag would contradict it."
+  },
+  {
+    "match": "^/404\\|meta\\|extra (property:og:description|name:twitter:title|name:twitter:description)=",
+    "reason": "Next.js fills og:description and the Twitter title/description from the page's title and description. They match the page's own <title> and description."
+  },
+  {
+    "match": "^@site\\|files\\|extra ((.+/)?__next\\.[^/ ]+\\.txt|(?!llms)[^/ ]+(/[^/ ]+)*\\.txt)$",
+    "reason": "React Server Component payloads (<route>.txt, <route>/__next.*.txt) that Next.js fetches for client-side navigation between its pages. They are not linked from any page."
+  }
+]

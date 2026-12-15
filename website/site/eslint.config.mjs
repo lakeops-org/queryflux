@@ -29,6 +29,9 @@ const config = [
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": "off",
       "unused-imports/no-unused-imports": "error",
+      // The site is a static export with unoptimized images, so next/image
+      // would only change the markup the pages are compared against.
+      "@next/next/no-img-element": "off",
     },
   },
 ];

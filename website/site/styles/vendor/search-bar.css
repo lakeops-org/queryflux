@@ -1,0 +1,9 @@
+/* From @cmfcmf/docusaurus-search-local SearchBar (MIT): search input height and dark-mode alpha. */
+:root {
+  --aa-search-input-height: 36px;
+}
+
+body.dark,
+body[data-theme="dark"] {
+  --aa-muted-color-alpha: 1;
+}

@@ -209,6 +209,61 @@ function comparePng(a, b, diffPath) {
   return { ratio, pixels: n };
 }
 
+// Two computed values that render the same. Minifiers serialize some values
+// differently: one writes a gradient's default 0%/100% stops and another drops
+// them, and colour conversions (rgba -> hsla or hex) can round a channel by 1/255.
+const GRADIENT = /((?:repeating-)?(?:linear|radial|conic)-gradient)\(/g;
+function dropDefaultStops(value) {
+  let out = "";
+  let i = 0;
+  for (const m of value.matchAll(GRADIENT)) {
+    const start = m.index + m[0].length;
+    let depth = 1;
+    let j = start;
+    while (j < value.length && depth > 0) {
+      if (value[j] === "(") depth++;
+      else if (value[j] === ")") depth--;
+      j++;
+    }
+    const args = [];
+    let d = 0;
+    let from = start;
+    for (let k = start; k < j - 1; k++) {
+      if (value[k] === "(") d++;
+      else if (value[k] === ")") d--;
+      else if (value[k] === "," && d === 0) {
+        args.push(value.slice(from, k).trim());
+        from = k + 1;
+      }
+    }
+    args.push(value.slice(from, j - 1).trim());
+    const stops = args.map((a) => a);
+    const firstStop = stops.findIndex((a) =>
+      /^(rgb|hsl|#|transparent|currentcolor|color\()/i.test(a)
+    );
+    if (firstStop >= 0) stops[firstStop] = stops[firstStop].replace(/ 0%$/, "");
+    stops[stops.length - 1] = stops[stops.length - 1].replace(/ 100%$/, "");
+    out += value.slice(i, m.index) + m[0] + stops.join(", ") + ")";
+    i = j;
+  }
+  return out + value.slice(i);
+}
+const CHANNELS = /rgba?\(([^)]+)\)/g;
+export function sameRendering(a, b) {
+  if (a === b) return true;
+  const na = dropDefaultStops(a);
+  const nb = dropDefaultStops(b);
+  if (na === nb) return true;
+  const shape = (v) => v.replace(CHANNELS, "rgb()");
+  if (shape(na) !== shape(nb)) return false;
+  const ca = [...na.matchAll(CHANNELS)].map((m) => m[1].split(/[ ,/]+/).map(Number));
+  const cb = [...nb.matchAll(CHANNELS)].map((m) => m[1].split(/[ ,/]+/).map(Number));
+  return ca.every(
+    (c, i) =>
+      c.length === cb[i].length && c.every((v, k) => Math.abs(v - cb[i][k]) <= (k < 3 ? 1 : 0.005))
+  );
+}
+
 function compareLayout(A, B) {
   const issues = [];
   const mapB = new Map(B.items.map((i) => [i.key, i]));
@@ -222,7 +277,7 @@ function compareLayout(A, B) {
     const moved = a.box.some((v, i) => Math.abs(v - b.box[i]) > 0.5);
     if (moved) issues.push(`box ${a.key}: ${a.box.join(",")} -> ${b.box.join(",")}`);
     for (const p of Object.keys(a.style)) {
-      if (a.style[p] !== b.style[p])
+      if (!sameRendering(a.style[p], b.style[p]))
         issues.push(`style ${a.key} ${p}: ${a.style[p]} -> ${b.style[p]}`);
     }
   }

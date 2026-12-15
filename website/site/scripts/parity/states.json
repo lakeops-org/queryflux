@@ -1,0 +1,177 @@
+{
+  "/": [
+    {
+      "name": "drawer-open",
+      "width": 375,
+      "steps": [
+        {
+          "click": "button[aria-label='Toggle navigation bar']",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "drawer-versions",
+      "width": 375,
+      "steps": [
+        {
+          "click": "button[aria-label='Toggle navigation bar']",
+          "wait": 500
+        },
+        {
+          "click": ".navbar-sidebar .menu__link--sublist",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "drawer-versions-caret",
+      "width": 375,
+      "steps": [
+        {
+          "click": "button[aria-label='Toggle navigation bar']",
+          "wait": 500
+        },
+        {
+          "click": ".navbar-sidebar button.menu__caret",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "drawer-open",
+      "width": 768,
+      "steps": [
+        {
+          "click": "button[aria-label='Toggle navigation bar']",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "versions-hover",
+      "width": 1280,
+      "steps": [
+        {
+          "hover": ".navbar__item.dropdown",
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "name": "search-open",
+      "width": 1280,
+      "steps": [
+        {
+          "click": ".aa-DetachedSearchButton",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "search-open",
+      "width": 375,
+      "steps": [
+        {
+          "click": ".aa-DetachedSearchButton",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "search-no-results",
+      "width": 1280,
+      "steps": [
+        {
+          "click": ".aa-DetachedSearchButton",
+          "wait": 300
+        },
+        {
+          "fill": [".aa-Input", "zzqqxx"],
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "name": "faq-open",
+      "width": 1280,
+      "steps": [
+        {
+          "click": "details summary",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "name": "hero-tab-clients",
+      "width": 1280,
+      "steps": [
+        {
+          "click": "[aria-controls='hero-panel-clients']"
+        }
+      ]
+    },
+    {
+      "name": "hero-tab-agent",
+      "width": 375,
+      "steps": [
+        {
+          "click": "[aria-controls='hero-panel-agent']"
+        }
+      ]
+    },
+    {
+      "name": "skip-link-focus",
+      "width": 1280,
+      "steps": [
+        {
+          "press": "Tab",
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "name": "hero-tab-quickstart",
+      "width": 1280,
+      "steps": [
+        {
+          "click": "[aria-controls='hero-panel-run']"
+        }
+      ]
+    }
+  ],
+  "/community": [
+    {
+      "name": "drawer-open",
+      "width": 375,
+      "steps": [
+        {
+          "click": "button[aria-label='Toggle navigation bar']",
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "versions-hover",
+      "width": 1920,
+      "steps": [
+        {
+          "hover": ".navbar__item.dropdown",
+          "wait": 400
+        }
+      ]
+    }
+  ],
+  "/404": [
+    {
+      "name": "drawer-open",
+      "width": 375,
+      "steps": [
+        {
+          "click": "button[aria-label='Toggle navigation bar']",
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

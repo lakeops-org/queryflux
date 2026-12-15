@@ -1,0 +1,2254 @@
+/*
+ * Homepage — layered radial-glow sections, pill eyebrows, numbered cards.
+ * QueryFlux palette: violet primary, orange "flux" accent, black canvas.
+ * The site is dark-only.
+ */
+
+.home {
+  --h-ink: #fafafa;
+  --h-text: rgba(228, 228, 231, 0.86);
+  --h-muted: rgba(212, 212, 216, 0.66);
+  --h-line: rgba(255, 255, 255, 0.08);
+  --h-line-strong: rgba(255, 255, 255, 0.14);
+  --h-surface: rgba(255, 255, 255, 0.035);
+  --h-violet: #8b5cf6;
+  --h-violet-soft: #c4b5fd;
+  --h-orange: #ff7619;
+  --h-lime: #a3e635;
+  --h-rose: #fb7185;
+  --h-radius-md: 10px;
+  --h-radius-lg: 14px;
+  --h-radius-xl: 20px;
+  --h-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: #000;
+  color: var(--h-text);
+  overflow-x: clip;
+}
+
+.accent {
+  background: linear-gradient(100deg, #c4b5fd 0%, #a855f7 40%, #f472b6 70%, #ff7619 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ——— Hero ——— */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 6.5rem 0 5.5rem;
+  background:
+    radial-gradient(1100px 560px at 85% -5%, rgba(124, 58, 237, 0.28), transparent 60%),
+    radial-gradient(800px 480px at 5% 105%, rgba(255, 118, 25, 0.12), transparent 60%),
+    linear-gradient(180deg, #0b0614 0%, #000 100%);
+  border-bottom: 1px solid var(--h-line);
+}
+
+/* Faint blueprint grid that fades out toward the edges */
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 6px 14px;
+  margin-bottom: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  color: var(--h-violet-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--h-lime);
+  box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.6);
+  animation: pulse 2.4s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(163, 230, 53, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0); }
+}
+
+.heroTitle {
+  color: var(--h-ink);
+  font-size: clamp(2.4rem, 3.4vw + 0.75rem, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+
+.heroSubtitle {
+  color: var(--h-text);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: 36rem;
+  margin: 0 0 2rem;
+  text-wrap: pretty;
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ctaPrimary,
+.ctaGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.24s var(--h-ease), box-shadow 0.24s var(--h-ease), background 0.24s var(--h-ease);
+}
+
+.ctaPrimary {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 45%, #c026d3 80%, #ea580c 120%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+  box-shadow: 0 8px 28px -6px rgba(124, 58, 237, 0.6);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 36px -6px rgba(124, 58, 237, 0.75), 0 0 32px rgba(255, 118, 25, 0.18);
+  text-decoration: none;
+}
+
+.ctaGhost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--h-line-strong);
+  color: var(--h-ink) !important;
+}
+
+.ctaGhost:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(196, 181, 253, 0.4);
+  text-decoration: none;
+}
+
+.heroFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.25rem;
+  margin: 2.75rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--h-line);
+}
+
+.heroFacts dt {
+  color: var(--h-ink);
+  font-family: var(--qf-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.heroFacts dd {
+  margin: 0.25rem 0 0;
+  color: var(--h-muted);
+  font-size: 0.875rem;
+}
+
+/* ——— Hero code window ——— */
+
+.heroCodeColumn {
+  min-width: 0;
+}
+
+.heroPanelSwitch {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 0.75rem;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--h-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.heroPanelTab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--h-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.heroPanelTab:hover {
+  color: var(--h-ink);
+}
+
+.heroPanelTabActive {
+  color: var(--h-ink);
+  background: rgba(139, 92, 246, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.25);
+}
+
+
+.codeWindow {
+  border-radius: var(--h-radius-lg);
+  border: 1px solid var(--h-line-strong);
+  background: linear-gradient(180deg, rgba(23, 16, 38, 0.92), rgba(10, 8, 18, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.12),
+    0 30px 80px -20px rgba(124, 58, 237, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--h-line);
+}
+
+.codeDots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.codeDots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.codeDots i:nth-child(1) { background: #ff5f57; }
+.codeDots i:nth-child(2) { background: #febc2e; }
+.codeDots i:nth-child(3) { background: #28c840; }
+
+.codeTabs {
+  display: inline-flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.codeTab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--h-muted);
+  font-family: var(--qf-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s, background-color 0.12s;
+}
+
+.codeTab:hover {
+  color: var(--h-ink);
+}
+
+.codeTabActive {
+  color: var(--h-ink);
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.codeBody {
+  margin: 0;
+  padding: 1.1rem 0;
+  background: transparent;
+  border-radius: 0;
+  font-family: var(--qf-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: #e4e4e7;
+  min-height: 26rem;
+  overflow-x: auto;
+}
+
+.codeLine {
+  display: flex;
+  white-space: pre;
+  padding-right: 1.25rem;
+}
+
+.codeLine code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 400;
+  color: inherit;
+}
+
+.codeLineNo {
+  flex: 0 0 2.75rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.2);
+  user-select: none;
+}
+
+.tokKey { color: #c4b5fd; }
+.tokVal { color: #fdba74; }
+.tokComment { color: rgba(161, 161, 170, 0.75); font-style: italic; }
+.tokPrompt { color: #a3e635; }
+
+/* ——— Engine strip (marquee) ——— */
+
+.strip {
+  padding: 2.25rem 0;
+  background: #050308;
+  border-bottom: 1px solid var(--h-line);
+}
+
+.stripRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stripRow + .stripRow {
+  margin-top: 0.85rem;
+}
+
+.stripLabel {
+  flex: 0 0 8.5rem;
+  color: var(--h-muted);
+  font-family: var(--qf-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marqueeTrack,
+.marqueeTrackReverse {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: marquee 40s linear infinite;
+}
+
+.marqueeTrackReverse {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marqueeTrack,
+.marquee:hover .marqueeTrackReverse {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.375rem)); }
+}
+
+/* ——— Live query-flow diagram ——— */
+
+.flow {
+  margin: 0 auto 3.5rem;
+  max-width: 68rem;
+}
+
+.diagram {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.2rem;
+  border-radius: var(--h-radius-xl);
+  border: 1px solid var(--h-line-strong);
+  background:
+    radial-gradient(700px 320px at 15% 0%, rgba(255, 118, 25, 0.12), transparent 55%),
+    radial-gradient(680px 340px at 90% 20%, rgba(124, 58, 237, 0.22), transparent 60%),
+    linear-gradient(180deg, rgba(18, 12, 30, 0.98), rgba(6, 5, 12, 0.99));
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.12),
+    0 28px 80px -28px rgba(124, 58, 237, 0.45);
+  overflow: hidden;
+}
+
+.diagramQuestionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 0.85rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--h-line);
+}
+
+.diagramQuestionBar span {
+  font-family: var(--qf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+}
+
+.diagramQuestionBar p {
+  margin: 0;
+  color: var(--h-ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.diagramTop {
+  display: grid;
+  grid-template-columns:
+    minmax(7.5rem, 0.85fr)
+    minmax(3.25rem, 0.45fr)
+    minmax(10rem, 1.1fr)
+    minmax(14rem, 1.45fr);
+  gap: 0.65rem;
+  align-items: stretch;
+  min-height: 12.5rem;
+}
+
+.diagramNode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  justify-content: center;
+  min-height: 100%;
+  padding: 1.1rem 1.05rem;
+  border-radius: 16px;
+  border: 1px solid var(--h-line);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.015) 55%,
+    rgba(255, 255, 255, 0.01)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 0.3s var(--h-ease),
+    background 0.3s var(--h-ease),
+    box-shadow 0.3s var(--h-ease);
+}
+
+.diagramNode strong {
+  color: var(--h-ink);
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.diagramNodeEyebrow {
+  font-family: var(--qf-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+}
+
+.diagramNodeHint {
+  color: var(--h-muted);
+  font-size: 0.78rem;
+}
+
+.diagramNodeChip {
+  margin-top: 0.1rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--h-line);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--qf-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.diagramNodeLit {
+  border-color: rgba(167, 139, 250, 0.45);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(139, 92, 246, 0.14), rgba(139, 92, 246, 0.05));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(139, 92, 246, 0.15),
+    0 18px 40px -20px rgba(139, 92, 246, 0.75);
+}
+
+/* ——— Agent card: bot in a gradient ring with a status light ——— */
+
+.diagramAgent {
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+.diagramAgentRing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+}
+
+/* The ring itself: a conic gradient masked down to a 2px band. */
+.diagramAgentRing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(167, 139, 250, 0.6),
+    rgba(255, 118, 25, 0.6),
+    rgba(167, 139, 250, 0.6)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.5;
+  transition: opacity 0.35s var(--h-ease);
+}
+
+/* Soft glow behind the bot when the agent is active. */
+.diagramAgentRing::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 118, 25, 0.3), rgba(124, 58, 237, 0.12) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s var(--h-ease);
+}
+
+.diagramAgentAvatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #2d1f4a, #0d0918 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.9);
+}
+
+.agentBot {
+  display: block;
+  width: 68px;
+  height: 68px;
+  overflow: visible;
+}
+
+/* Blink, and pulse the antenna, while the agent is active. */
+.agentBotEyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.diagramAgent.diagramNodeLit .agentBotEyes {
+  animation: botBlink 3.6s ease-in-out infinite;
+}
+
+.diagramAgent.diagramNodeLit .agentBotBulb {
+  animation: botBulb 1.2s ease-in-out infinite;
+}
+
+@keyframes botBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.12); }
+}
+
+@keyframes botBulb {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 138, 42, 0)); }
+  50% { filter: drop-shadow(0 0 4px rgba(255, 138, 42, 0.95)); }
+}
+
+.diagramAgentStatus {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid #150e23;
+  background: #52525b;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.diagramAgent.diagramNodeLit {
+  border-color: rgba(255, 118, 25, 0.45);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 118, 25, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(255, 118, 25, 0.11), rgba(255, 118, 25, 0.04));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 118, 25, 0.12),
+    0 18px 40px -20px rgba(255, 118, 25, 0.6);
+}
+
+.diagramAgent.diagramNodeLit .diagramAgentRing::before {
+  opacity: 1;
+  background: conic-gradient(from 0deg, #ff7619, #a78bfa, #a3e635, #ff7619);
+  animation: ringSpin 3.2s linear infinite;
+}
+
+.diagramAgent.diagramNodeLit .diagramAgentRing::after {
+  opacity: 1;
+}
+
+.diagramAgent.diagramNodeLit .diagramAgentStatus {
+  background: #a3e635;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18), 0 0 10px rgba(163, 230, 53, 0.65);
+}
+
+.diagramAgent.diagramNodeLit .diagramNodeChip {
+  color: #ffedd5;
+  border-color: rgba(255, 118, 25, 0.45);
+  background: rgba(255, 118, 25, 0.14);
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(1turn); }
+}
+
+/* ——— QueryFlux card: the mascot as the centerpiece ——— */
+
+.diagramProxy {
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.diagramProxyHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.diagramProxyStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 11rem;
+  padding: 0.25rem 0 0.15rem;
+}
+
+.diagramProxyStage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 82%;
+  height: 78%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 118, 25, 0.26),
+    rgba(124, 58, 237, 0.2) 55%,
+    transparent
+  );
+  filter: blur(6px);
+  opacity: 0.55;
+  transition: opacity 0.35s var(--h-ease);
+}
+
+.diagramProxyMascot {
+  position: relative;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+.diagramProxyTitles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.diagramProxy.diagramNodeLit {
+  border-color: rgba(196, 181, 253, 0.5);
+}
+
+.diagramProxy.diagramNodeLit .diagramProxyStage::before {
+  opacity: 1;
+}
+
+.diagramNodePulse .diagramProxyMascot {
+  animation: crabBob 1.1s ease-in-out infinite;
+}
+
+@keyframes crabBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.diagramNodePulse {
+  animation: nodePulse 1.1s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(139, 92, 246, 0); }
+}
+
+.diagramProxyTags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.diagramTag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--qf-font-mono);
+  font-size: 0.62rem;
+  color: rgba(212, 212, 216, 0.35);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.diagramTagOn {
+  color: #e9d5ff;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.diagramTagFocus {
+  color: #ffedd5;
+  border-color: rgba(255, 118, 25, 0.55);
+  background: rgba(255, 118, 25, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 118, 25, 0.2);
+}
+
+/* Centered on the node row, and pulled across the grid gaps so the wire meets both cards. */
+.diagramWire {
+  position: relative;
+  align-self: center;
+  height: 2.5rem;
+  margin: 0 -0.65rem;
+  display: flex;
+  align-items: center;
+}
+
+.diagramWireLine {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0.25),
+    rgba(167, 139, 250, 0.6),
+    rgba(167, 139, 250, 0.25)
+  );
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.diagramWireHot .diagramWireLine {
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 118, 25, 0.15),
+    rgba(255, 118, 25, 0.85),
+    rgba(167, 139, 250, 0.85),
+    rgba(163, 230, 53, 0.35)
+  );
+  box-shadow: 0 0 12px rgba(255, 118, 25, 0.35);
+}
+
+.diagramWireProcess .diagramWireLine {
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0.15),
+    rgba(167, 139, 250, 0.85),
+    rgba(255, 118, 25, 0.55),
+    rgba(167, 139, 250, 0.15)
+  );
+  background-size: 200% 100%;
+  animation: wireShimmer 1.2s linear infinite;
+}
+
+@keyframes wireShimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.diagramWirePulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  box-shadow: 0 0 0 0 rgba(196, 181, 253, 0.55);
+  animation: wirePulse 1.1s ease-out infinite;
+}
+
+@keyframes wirePulse {
+  0% { transform: scale(0.7); opacity: 1; box-shadow: 0 0 0 0 rgba(196, 181, 253, 0.55); }
+  100% { transform: scale(1.6); opacity: 0; box-shadow: 0 0 0 12px rgba(196, 181, 253, 0); }
+}
+
+.diagramPacket {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 2;
+  transform: translate(-10%, -50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--qf-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff7ed;
+  background: rgba(255, 118, 25, 0.9);
+  border: 1px solid rgba(253, 186, 116, 0.7);
+  box-shadow: 0 0 18px rgba(255, 118, 25, 0.45);
+  animation: packetFwd 1.35s var(--h-ease) both;
+  white-space: nowrap;
+}
+
+.diagramPacketBack {
+  background: rgba(163, 230, 53, 0.9);
+  border-color: rgba(190, 242, 100, 0.75);
+  color: #052e16;
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.4);
+  animation-name: packetBack;
+}
+
+@keyframes packetFwd {
+  0% { left: 0; opacity: 0; transform: translate(-10%, -50%) scale(0.9); }
+  15% { opacity: 1; }
+  100% { left: 100%; opacity: 1; transform: translate(-90%, -50%) scale(1); }
+}
+
+@keyframes packetBack {
+  0% { left: 100%; opacity: 0; transform: translate(-90%, -50%) scale(0.9); }
+  15% { opacity: 1; }
+  100% { left: 0; opacity: 1; transform: translate(-10%, -50%) scale(1); }
+}
+
+/* Vertical variants, used when the diagram stacks on narrow screens. */
+@keyframes wireShimmerV {
+  from { background-position: 0 100%; }
+  to { background-position: 0 -100%; }
+}
+
+@keyframes packetDown {
+  0% { top: 0; opacity: 0; transform: translate(-50%, -10%) scale(0.9); }
+  15% { opacity: 1; }
+  100% { top: 100%; opacity: 1; transform: translate(-50%, -90%) scale(1); }
+}
+
+@keyframes packetUp {
+  0% { top: 100%; opacity: 0; transform: translate(-50%, -90%) scale(0.9); }
+  15% { opacity: 1; }
+  100% { top: 0; opacity: 1; transform: translate(-50%, -10%) scale(1); }
+}
+
+/* Packet that rides the chosen fan path: SQL out to the engine, rows back. */
+.fanPacket {
+  filter: drop-shadow(0 0 3px rgba(255, 118, 25, 0.55));
+}
+
+.fanPacket rect {
+  fill: rgba(255, 118, 25, 0.92);
+  stroke: rgba(253, 186, 116, 0.85);
+  stroke-width: 0.7;
+}
+
+.fanPacket text {
+  fill: #fff7ed;
+  font-family: var(--qf-font-mono);
+  font-size: 7.6px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.fanPacket[data-kind='rows'] {
+  filter: drop-shadow(0 0 3px rgba(163, 230, 53, 0.5));
+}
+
+.fanPacket[data-kind='rows'] rect {
+  fill: rgba(163, 230, 53, 0.92);
+  stroke: rgba(190, 242, 100, 0.85);
+}
+
+.fanPacket[data-kind='rows'] text {
+  fill: #052e16;
+}
+
+.diagramFan {
+  display: grid;
+  grid-template-columns: minmax(4rem, 0.65fr) minmax(9rem, 1fr);
+  align-items: stretch;
+  gap: 0.15rem;
+  min-height: 12.5rem;
+  opacity: 0.55;
+  transition: opacity 0.35s var(--h-ease);
+}
+
+.diagramFan[data-active='true'] {
+  opacity: 1;
+}
+
+.diagramFanSvg {
+  width: 100%;
+  height: 100%;
+  min-height: 12.5rem;
+  overflow: visible;
+}
+
+.diagramFanPath {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  transition: stroke 0.25s, opacity 0.25s;
+}
+
+.diagramFanPathScan {
+  stroke: rgba(167, 139, 250, 0.85);
+  filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.5));
+}
+
+.diagramFanPathHot {
+  stroke: rgba(255, 118, 25, 0.95);
+  filter: drop-shadow(0 0 5px rgba(255, 118, 25, 0.45));
+}
+
+.diagramFanPathDim {
+  opacity: 0.22;
+}
+
+.diagramFanPathFlow {
+  stroke: #ff7619;
+  stroke-dasharray: 10 8;
+  animation: fanDash 0.7s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 118, 25, 0.55));
+}
+
+@keyframes fanDash {
+  to { stroke-dashoffset: -36; }
+}
+
+.diagramEngineList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.diagramEngine {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.35rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--h-line);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    opacity 0.25s,
+    box-shadow 0.2s;
+}
+
+.diagramEngine img {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.diagramEngine span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.diagramEngine strong {
+  color: var(--h-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.diagramEngine em {
+  color: var(--h-muted);
+  font-size: 0.7rem;
+  font-style: normal;
+}
+
+.diagramEngineSelected {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.diagramEngineArrived,
+.diagramEngineSelected.diagramEngineArrived {
+  border-color: rgba(163, 230, 53, 0.55);
+  background: rgba(163, 230, 53, 0.1);
+  box-shadow: 0 8px 22px -12px rgba(163, 230, 53, 0.7);
+}
+
+.diagramEngineArrived strong {
+  color: #ecfccb;
+}
+
+.diagramEngineDim {
+  opacity: 0.34;
+}
+
+.diagramEngineRunning {
+  animation: engineRun 0.9s ease-in-out infinite;
+}
+
+@keyframes engineRun {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(163, 230, 53, 0); }
+}
+
+.diagramSql {
+  position: relative;
+  margin-top: 1.15rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 118, 25, 0.22);
+  background: rgba(0, 0, 0, 0.28);
+  min-height: 11.5rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.diagramSqlPane {
+  position: absolute;
+  inset: 0.85rem 1rem;
+  opacity: 0;
+  pointer-events: none;
+  overflow: auto;
+  transition: opacity 0.3s var(--h-ease);
+}
+
+.diagramSqlPaneActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sqlTranslate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: stretch;
+  height: 100%;
+}
+
+.sqlTranslateCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sqlTranslateHead {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--h-muted);
+  font-family: var(--qf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.sqlDiffFromBadge,
+.sqlDiffToBadge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sqlDiffFromBadge {
+  color: #fecdd3;
+  background: rgba(251, 113, 133, 0.18);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+.sqlDiffToBadge {
+  color: #d9f99d;
+  background: rgba(163, 230, 53, 0.14);
+  border: 1px solid rgba(163, 230, 53, 0.35);
+}
+
+.sqlTranslateCol pre {
+  margin: 0;
+  flex: 1;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--h-line);
+  background: rgba(0, 0, 0, 0.35);
+  overflow: auto;
+}
+
+.sqlTranslateCol code {
+  font-family: var(--qf-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #ffedd5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sqlTranslateArrow {
+  display: flex;
+  align-items: center;
+  color: #fdba74;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding-top: 1.1rem;
+}
+
+.sqlDiffFrom,
+.sqlDiffTo {
+  padding: 0 3px;
+  border-radius: 4px;
+  font-style: normal;
+}
+
+.sqlDiffFrom {
+  color: #fecdd3;
+  background: rgba(251, 113, 133, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.35);
+}
+
+.sqlDiffTo {
+  color: #d9f99d;
+  background: rgba(163, 230, 53, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.35);
+  animation: sqlFlash 0.55s var(--h-ease);
+}
+
+.diagramSql[data-tone='guardrails'] {
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+.diagramSql[data-tone='translate'] {
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.diagramSql[data-tone='cache'] {
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.diagramSql[data-tone='answer'] {
+  border-color: rgba(163, 230, 53, 0.4);
+  background: rgba(163, 230, 53, 0.06);
+}
+
+.diagramSqlLabel {
+  display: inline-block;
+  margin-right: 0.65rem;
+  font-family: var(--qf-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fdba74;
+  vertical-align: middle;
+}
+
+.diagramSql[data-tone='guardrails'] .diagramSqlLabel {
+  color: #fda4af;
+}
+
+.diagramSql[data-tone='translate'] .diagramSqlLabel {
+  color: #c4b5fd;
+}
+
+.diagramSql[data-tone='cache'] .diagramSqlLabel {
+  color: #fcd34d;
+}
+
+.diagramSqlText,
+.diagramAnswer {
+  margin: 0;
+  color: #ffedd5;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.diagramSqlText code {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--qf-font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #ffedd5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: sqlFlash 0.45s var(--h-ease);
+}
+
+@keyframes sqlFlash {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.diagramAnswerBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 100%;
+}
+
+.diagramAnswer {
+  color: var(--h-ink);
+  font-size: 1.05rem;
+}
+
+.diagramAnswer strong {
+  color: #bef264;
+  font-weight: 750;
+}
+
+.diagramResultMeta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.diagramResultMeta div {
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--h-line);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.diagramResultMeta dt {
+  margin: 0 0 0.2rem;
+  color: var(--h-muted);
+  font-family: var(--qf-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.diagramResultMeta dd {
+  margin: 0;
+  color: var(--h-ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.diagramStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  min-height: 1.85rem;
+  align-items: center;
+}
+
+.diagramStatus li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--qf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 650;
+  color: rgba(212, 212, 216, 0.35);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.diagramStatus li.diagramStatusOn {
+  color: #e9d5ff;
+  border-color: rgba(167, 139, 250, 0.3);
+  background: rgba(139, 92, 246, 0.14);
+}
+
+.diagramCaption {
+  margin-top: 1.35rem;
+  text-align: center;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.diagramSteps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0 0 1.15rem;
+  padding: 0;
+}
+
+.diagramStepBox {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3.35rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--h-line);
+  background: rgba(255, 255, 255, 0.025);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.25s var(--h-ease),
+    background 0.25s var(--h-ease),
+    box-shadow 0.25s var(--h-ease);
+}
+
+.diagramStepBox:hover {
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.diagramStepNum {
+  font-family: var(--qf-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(212, 212, 216, 0.45);
+}
+
+.diagramStepLabel {
+  color: var(--h-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.diagramStepBoxActive {
+  border-color: rgba(255, 118, 25, 0.55);
+  background: linear-gradient(160deg, rgba(255, 118, 25, 0.16), rgba(139, 92, 246, 0.12));
+  box-shadow: 0 0 0 1px rgba(255, 118, 25, 0.18), 0 10px 28px -16px rgba(255, 118, 25, 0.65);
+}
+
+.diagramStepBoxActive .diagramStepNum {
+  color: #fdba74;
+}
+
+.diagramStepBoxActive .diagramStepLabel {
+  color: var(--h-ink);
+}
+
+.diagramStepBoxDone {
+  border-color: rgba(163, 230, 53, 0.28);
+  background: rgba(163, 230, 53, 0.07);
+}
+
+.diagramStepBoxDone .diagramStepNum {
+  color: rgba(163, 230, 53, 0.75);
+}
+
+.diagramStepBoxDone .diagramStepLabel {
+  color: #d9f99d;
+}
+
+.diagramCaptionCopy {
+  animation: captionIn 0.35s var(--h-ease) both;
+  min-height: 4.75rem;
+}
+
+@keyframes captionIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.diagramCaptionTitle {
+  margin: 0 0 0.4rem;
+  color: var(--h-ink);
+  font-family: var(--qf-font-heading);
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.diagramCaptionBody {
+  margin: 0;
+  color: var(--h-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.flowFollowup {
+  margin-top: 2.75rem;
+}
+
+/* No scrolling: wrap the chips so every name stays visible, and drop the
+   duplicate set that only exists to make the loop seamless. */
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack,
+  .marqueeTrackReverse,
+  .pulse,
+  .diagramPacket,
+  .diagramPacketBack,
+  .diagramFanPathFlow,
+  .diagramWireProcess .diagramWireLine,
+  .diagramWirePulse,
+  .diagramNodePulse,
+  .diagramNodePulse .diagramProxyMascot,
+  .diagramAgentRing::before,
+  .agentBotEyes,
+  .agentBotBulb,
+  .diagramEngineRunning,
+  .diagramCaptionCopy,
+  .diagramSqlText code,
+  .sqlDiffTo {
+    animation: none !important;
+  }
+
+
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .marqueeTrack,
+  .marqueeTrackReverse {
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+  }
+
+  .chip[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+.chip {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--h-line-strong);
+  background: var(--h-surface);
+  color: var(--h-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ——— Sections ——— */
+
+.section {
+  padding: 6rem 0;
+  background:
+    radial-gradient(1000px 480px at 50% 0%, rgba(124, 58, 237, 0.1), transparent 60%),
+    #000;
+}
+
+.sectionAlt {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(900px 460px at -5% 110%, rgba(255, 118, 25, 0.07), transparent 60%),
+    linear-gradient(180deg, #0a0612 0%, #07040d 100%);
+  border-top: 1px solid var(--h-line);
+  border-bottom: 1px solid var(--h-line);
+}
+
+.sectionHeader {
+  margin-bottom: 3rem;
+  max-width: 48rem;
+}
+
+.sectionHeaderCenter {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.18), rgba(255, 118, 25, 0.08));
+  color: var(--h-violet-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  color: var(--h-ink);
+  font-size: clamp(2rem, 2.4vw + 1rem, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.sectionLead {
+  color: var(--h-text);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ——— Before / after ——— */
+
+.taxGrid {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.taxColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.taxLabel {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.taxLabelBefore {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.32);
+  color: #fda4af;
+}
+
+.taxLabelAfter {
+  background: linear-gradient(120deg, #7c3aed, #c026d3);
+  color: #fff;
+}
+
+.taxStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+}
+
+.taxStackItem {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 0.75rem;
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border-radius: var(--h-radius-md);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  border-left: 3px solid var(--h-rose);
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.08), rgba(255, 255, 255, 0.02) 45%);
+  transition: transform 0.24s var(--h-ease);
+}
+
+.taxStackItem:hover {
+  transform: translateX(4px);
+}
+
+.taxIndex,
+.archIndex,
+.pillarIndex,
+.startIndex {
+  color: rgba(255, 255, 255, 0.4);
+  font-family: var(--qf-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding-top: 2px;
+}
+
+.taxStackTitle {
+  color: var(--h-ink);
+  font-weight: 600;
+  font-size: 0.975rem;
+  line-height: 1.3;
+}
+
+.taxStackSub {
+  color: var(--h-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.taxArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--h-violet-soft);
+}
+
+.taxAfterCard {
+  flex: 1;
+  padding: 1.75rem;
+  border-radius: var(--h-radius-lg);
+  border: 1px solid rgba(196, 181, 253, 0.2);
+  background:
+    radial-gradient(600px 300px at 100% 0, rgba(255, 118, 25, 0.12), transparent 60%),
+    linear-gradient(180deg, #2e1065 0%, #1e0b45 100%);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.2), 0 20px 60px -12px rgba(124, 58, 237, 0.45);
+  color: #fff;
+}
+
+.taxAfterHeader {
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.taxAfterTitle {
+  color: #fff;
+  font-size: 1.5rem;
+  letter-spacing: -0.018em;
+  margin: 0 0 0.4rem;
+}
+
+.taxAfterSub {
+  color: rgba(237, 233, 254, 0.82);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.taxAfterList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taxAfterList li {
+  display: flex;
+  gap: 0.75rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 250, 0.92);
+}
+
+.check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: rgba(163, 230, 53, 0.2);
+  color: var(--h-lime);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ——— Architecture flow ——— */
+
+.archFlow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.archLayer {
+  position: relative;
+  padding: 1.25rem 1.1rem;
+  border-radius: var(--h-radius-lg);
+  border: 1px solid var(--h-line);
+  background: var(--h-surface);
+}
+
+/* Connector arrow between layers */
+.archLayer:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 2.1rem;
+  right: -0.6rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 2px solid rgba(196, 181, 253, 0.55);
+  border-right: 2px solid rgba(196, 181, 253, 0.55);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.archLayerHighlight {
+  border-color: rgba(196, 181, 253, 0.32);
+  background:
+    radial-gradient(240px 140px at 100% 0, rgba(255, 118, 25, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(124, 58, 237, 0.2), rgba(124, 58, 237, 0.06));
+  box-shadow: 0 16px 40px -16px rgba(124, 58, 237, 0.55);
+}
+
+.archHead {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.archTitle {
+  color: var(--h-ink);
+  font-family: var(--qf-font-heading);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.archCaption {
+  color: var(--h-muted);
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+.archItems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archItems li {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--h-line);
+  color: var(--h-text);
+  font-family: var(--qf-font-mono);
+  font-size: 0.75rem;
+}
+
+/* ——— Pillars ——— */
+
+.pillarGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pillarCard,
+.startCard,
+.communityCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--h-radius-lg);
+  border: 1px solid var(--h-line);
+  color: var(--h-text) !important;
+  text-decoration: none !important;
+  transition:
+    transform 0.24s var(--h-ease),
+    border-color 0.24s var(--h-ease),
+    box-shadow 0.24s var(--h-ease),
+    background-color 0.24s var(--h-ease);
+}
+
+.pillarCard {
+  gap: 0.75rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background:
+    radial-gradient(420px 200px at 100% 0, rgba(124, 58, 237, 0.14), transparent 60%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.pillarCard:hover,
+.startCard:hover,
+.communityCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(196, 181, 253, 0.32);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.18), 0 20px 48px -16px rgba(124, 58, 237, 0.5);
+}
+
+.pillarTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pillarArrow {
+  color: var(--h-violet-soft);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.24s var(--h-ease), transform 0.24s var(--h-ease);
+}
+
+.pillarCard:hover .pillarArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.pillarTitle {
+  color: var(--h-ink);
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.pillarBody {
+  color: var(--h-text);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.pillarBasis {
+  margin-top: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--h-line-strong);
+  color: var(--h-ink);
+  font-family: var(--qf-font-mono);
+  font-size: 0.78rem;
+}
+
+.pillarBasis span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--h-orange);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ——— Start + community ——— */
+
+.startGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.startCard {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.startTitle,
+.communityTitle {
+  color: var(--h-ink);
+  font-family: var(--qf-font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.startBody,
+.communityBody {
+  color: var(--h-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin: 4rem 0 1.25rem;
+}
+
+.statCard {
+  padding: 1.5rem;
+  border-radius: var(--h-radius-lg);
+  border: 1px solid var(--h-line);
+  background:
+    radial-gradient(400px 160px at 0 0, rgba(255, 118, 25, 0.1), transparent 60%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.statValue {
+  color: var(--h-ink);
+  font-family: var(--qf-font-heading);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.statLabel {
+  color: var(--h-muted);
+  font-size: 0.9rem;
+}
+
+.communityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.communityCard {
+  padding: 1.75rem 1.5rem;
+  background:
+    linear-gradient(180deg, rgba(124, 58, 237, 0.1), rgba(124, 58, 237, 0.02)),
+    rgba(255, 255, 255, 0.02);
+}
+
+/* QueryFlux site port: no `.communityTitle { margin-top: 0 }` override here.
+   The Docusaurus build's CSS minifier moved that rule ahead of the one above,
+   so the live site has always shown the 0.6rem top margin. */
+
+.communityArrow {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  color: var(--h-violet-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ——— Responsive ——— */
+
+@media (max-width: 1100px) {
+  .archFlow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .archLayer:nth-child(3)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 996px) {
+  .hero {
+    padding: 4rem 0 3.5rem;
+  }
+
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .codeBody {
+    min-height: 0;
+  }
+
+  .diagramTop {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  /* Stacked layout: the wire runs vertically between the agent and QueryFlux cards. */
+  .diagramWire {
+    align-self: stretch;
+    justify-content: center;
+    width: 100%;
+    height: 2.75rem;
+    margin: -0.85rem 0;
+  }
+
+  .diagramWireLine {
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(167, 139, 250, 0.25),
+      rgba(167, 139, 250, 0.6),
+      rgba(167, 139, 250, 0.25)
+    );
+  }
+
+  .diagramWireHot .diagramWireLine {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 118, 25, 0.15),
+      rgba(255, 118, 25, 0.85),
+      rgba(167, 139, 250, 0.85),
+      rgba(163, 230, 53, 0.35)
+    );
+  }
+
+  .diagramWireProcess .diagramWireLine {
+    background: linear-gradient(
+      180deg,
+      rgba(167, 139, 250, 0.15),
+      rgba(167, 139, 250, 0.85),
+      rgba(255, 118, 25, 0.55),
+      rgba(167, 139, 250, 0.15)
+    );
+    background-size: 100% 200%;
+    animation-name: wireShimmerV;
+  }
+
+  .diagramPacket {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -10%);
+    animation-name: packetDown;
+  }
+
+  .diagramPacketBack {
+    animation-name: packetUp;
+  }
+
+  .diagramFan {
+    grid-template-columns: minmax(3.5rem, 0.55fr) minmax(0, 1fr);
+    min-height: 11rem;
+  }
+
+  .diagramFanSvg {
+    min-height: 11rem;
+  }
+
+  .diagramSteps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .diagramResultMeta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sqlTranslate {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .sqlTranslateArrow {
+    padding-top: 0;
+    justify-content: center;
+    transform: rotate(90deg);
+  }
+
+  .diagramSql {
+    min-height: 14rem;
+  }
+
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .taxGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taxArrow {
+    transform: rotate(90deg);
+  }
+
+  .pillarGrid,
+  .startGrid,
+  .communityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .archFlow,
+  .pillarGrid,
+  .startGrid,
+  .communityGrid,
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .archLayer::after {
+    display: none;
+  }
+
+  .stripRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .stripLabel {
+    flex-basis: auto;
+  }
+
+  .marquee {
+    width: 100%;
+  }
+
+  .heroFacts {
+    gap: 1.5rem;
+  }
+
+  .heroCtas > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .codeBody {
+    font-size: 0.75rem;
+  }
+}
+
+/* ——— Use cases ——— */
+
+.useCaseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.useCaseCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem 1.75rem 1.75rem 2rem;
+  border-radius: var(--h-radius-lg);
+  border: 1px solid var(--h-line);
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+
+.useCaseCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #7c3aed 0%, #c026d3 55%, #ff7619 100%);
+}
+
+.useCaseCard code {
+  background: rgba(124, 58, 237, 0.15);
+  border-color: rgba(196, 181, 253, 0.3);
+  color: #e9d5ff;
+  font-size: 0.88em;
+}
+
+.useCaseTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.useCaseTag {
+  color: var(--h-orange);
+  font-family: var(--qf-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 996px) {
+  .useCaseGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Homepage FAQ: native <details>, no JS. */
+.faqList {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  padding: 0.9rem 1.15rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.faqQuestion {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faqAnswer {
+  margin: 0.65rem 0 0;
+  color: var(--ifm-color-emphasis-800);
+}

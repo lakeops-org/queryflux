@@ -75,6 +75,10 @@ jobs:
         working-directory: website/site
         run: npm run hybrid:merge
 
+      - name: Build the search index
+        working-directory: website/site
+        run: npm run search:index
+
       - name: Check SEO (robots, sitemap, llms.txt, page metadata)
         run: npm run seo:check
 

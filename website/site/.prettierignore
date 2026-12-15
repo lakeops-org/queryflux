@@ -6,3 +6,12 @@ public
 package-lock.json
 next-env.d.ts
 *.tsbuildinfo
+
+# Stylesheets copied verbatim from the Docusaurus site (website/src); kept
+# byte-identical so they can be compared with their originals.
+styles/site/
+styles/vendor/
+components/home/styles.module.css
+components/community/community.module.css
+components/navbar/logo.module.css
+components/navbar/toggle.module.css
