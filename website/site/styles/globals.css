@@ -1,0 +1,15 @@
+/*
+ * Global stylesheet, in the cascade order the Docusaurus site used:
+ * search widget theme, Infima, the theme shell rules, then the site's own CSS.
+ * Component styles (CSS Modules, Tailwind utilities) load after this file.
+ */
+@import "@algolia/autocomplete-theme-classic/dist/theme.css";
+@import "./vendor/search-bar.css";
+@import "infima/dist/css/default/default.css";
+@import "./vendor/docusaurus-theme.css";
+@import "./site/custom.css";
+@import "./site/docs.css";
+@import "./site/blog.css";
+
+@tailwind components;
+@tailwind utilities;

@@ -121,6 +121,9 @@ const config: Config = {
     locales: ['en'],
   },
 
+  // Highlights search terms on Docusaurus pages opened from the Next.js search.
+  clientModules: ['./src/clientModules/nextSearchHighlight.js'],
+
   // https://docusaurus.io/docs/search#using-local-search — offline index, no Algolia
   plugins: [
     robotsTxtPlugin,

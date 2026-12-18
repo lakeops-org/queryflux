@@ -1,4 +1,4 @@
-# Verify the Docusaurus site (website/) builds — main CI ignores website/** via paths-ignore.
+# Verify the website (Docusaurus in website/, Next.js in website/site) builds — main CI ignores website/** via paths-ignore.
 name: Docs build
 
 on:
@@ -44,5 +44,41 @@ jobs:
       - name: Build docs site
         run: npm run build
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/site/package-lock.json
+
+      - name: Install Next.js site dependencies
+        working-directory: website/site
+        run: npm ci
+
+      - name: Check Next.js site code (format, lint)
+        working-directory: website/site
+        run: |
+          npm run format:check
+          npm run lint
+
+      # next build type-checks too; typecheck runs after it because it needs
+      # the next-env.d.ts that the build generates.
+      - name: Build Next.js site
+        working-directory: website/site
+        run: |
+          npm run build
+          npm run typecheck
+
+      - name: Merge Next.js routes into the site
+        working-directory: website/site
+        run: npm run hybrid:merge
+
+      - name: Build the search index
+        working-directory: website/site
+        run: npm run search:index
+
       - name: Check SEO (robots, sitemap, llms.txt, page metadata)
         run: npm run seo:check
+
+      - name: Check links, anchors, head tags and sitemap URLs
+        working-directory: website/site
+        run: npm run site:check -- --no-baseline

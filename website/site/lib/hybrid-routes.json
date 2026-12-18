@@ -1,0 +1,5 @@
+{
+  "$comment": "Routes served by the Next.js site while it replaces Docusaurus section by section. Every other route is still served by the Docusaurus build. A trailing * owns every route under that prefix. Used by scripts/hybrid/merge.mjs and lib/routes.ts.",
+  "routes": ["/", "/community"],
+  "$comment404": "404.html stays with Docusaurus until it is removed: GitHub Pages serves it for every unknown URL, and the Docusaurus app in it renders the right page for near-miss URLs (trailing slash, other letter case). The Next.js 404 page must do the same before it replaces it."
+}
