@@ -326,6 +326,107 @@ pub fn strip_leading_sql_comments(mut s: &str) -> &str {
     }
 }
 
+/// How an `EXPLAIN` statement wraps the statement it explains.
+#[derive(Debug, PartialEq, Eq)]
+pub enum ExplainSplit {
+    NotExplain,
+    /// Byte offset where the explained statement starts, and whether any
+    /// `ANALYZE` option was present. `ANALYZE` executes the wrapped
+    /// statement; plain `EXPLAIN` only plans it.
+    Inner { offset: usize, analyzes: bool },
+    /// Starts with `EXPLAIN` but the wrapped statement can't be located.
+    Unrecognized,
+}
+
+const STATEMENT_STARTERS: &[&str] = &[
+    "select", "with", "insert", "update", "delete", "merge", "create", "values", "table", "copy",
+    "call",
+];
+const EXPLAIN_MODIFIERS: &[&str] = &[
+    "analyze",
+    "analyse",
+    "verbose",
+    "plan",
+    "for",
+    "ast",
+    "syntax",
+    "pipeline",
+    "estimate",
+    "extended",
+    "formatted",
+    "logical",
+    "distributed",
+    "io",
+    "validate",
+    "local",
+];
+
+fn word_at(s: &str) -> &str {
+    let end = s
+        .find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .unwrap_or(s.len());
+    &s[..end]
+}
+
+/// Whether an `EXPLAIN (...)` option list mentions `ANALYZE`/`ANALYSE`.
+fn option_list_mentions_analyze(list: &str) -> bool {
+    list.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .any(|w| w.eq_ignore_ascii_case("analyze") || w.eq_ignore_ascii_case("analyse"))
+}
+
+/// Locate the statement inside `EXPLAIN [ANALYZE|VERBOSE|PLAN FOR|(options)…] <statement>`.
+/// Also reports whether an `ANALYZE` option was present, since that executes the
+/// wrapped statement while plain `EXPLAIN` only plans it.
+pub fn explain_split(sql: &str) -> ExplainSplit {
+    // Not just whitespace: a leading `/* ... */` or `-- ...` comment before `EXPLAIN` must not
+    // defeat detection — `word_at` on an untrimmed comment returns "" (its first byte, `/` or
+    // `-`, isn't alphanumeric), which `NotExplain`s the whole statement. The wrapped statement
+    // then never gets classified as anything the guard checks, and — since `ANALYZE` runs
+    // it — executes unauthorized.
+    let first = strip_leading_sql_comments(sql);
+    let start = sql.len() - first.len();
+    let head = word_at(first);
+    if !head.eq_ignore_ascii_case("explain") {
+        return ExplainSplit::NotExplain;
+    }
+    let mut pos = start + head.len();
+    let mut analyzes = false;
+    loop {
+        let rest = strip_leading_sql_comments(&sql[pos..]);
+        pos = sql.len() - rest.len();
+        let rest = &sql[pos..];
+        if let Some(open) = rest.strip_prefix('(') {
+            let first = word_at(open.trim_start()).to_ascii_lowercase();
+            if STATEMENT_STARTERS.contains(&first.as_str()) {
+                return ExplainSplit::Inner { offset: pos, analyzes }; // `EXPLAIN (SELECT …)`: a parenthesized query
+            }
+            match rest.find(')') {
+                Some(close) => {
+                    // an option list: `(ANALYZE, BUFFERS)` — note an ANALYZE in it
+                    if option_list_mentions_analyze(&rest[..close]) {
+                        analyzes = true;
+                    }
+                    pos += close + 1;
+                }
+                None => return ExplainSplit::Unrecognized,
+            }
+            continue;
+        }
+        let word = word_at(rest).to_ascii_lowercase();
+        if STATEMENT_STARTERS.contains(&word.as_str()) {
+            return ExplainSplit::Inner { offset: pos, analyzes };
+        }
+        if EXPLAIN_MODIFIERS.contains(&word.as_str()) {
+            if word == "analyze" || word == "analyse" {
+                analyzes = true;
+            }
+            pos += word.len();
+            continue;
+        }
+        return ExplainSplit::Unrecognized;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -547,5 +648,86 @@ mod tests {
         handle
             .join()
             .expect("unnest classify panicked or overflowed on small stack");
+    }
+
+    #[test]
+    fn explain_split_finds_the_wrapped_statement() {
+        let inner = |sql: &str| match explain_split(sql) {
+            ExplainSplit::Inner { offset, .. } => Some(sql[offset..].to_string()),
+            _ => None,
+        };
+        for (sql, expected) in [
+            ("EXPLAIN SELECT 1", "SELECT 1"),
+            ("  explain analyze select * from t", "select * from t"),
+            ("EXPLAIN (ANALYZE, BUFFERS) SELECT 1", "SELECT 1"),
+            ("EXPLAIN ANALYZE VERBOSE DELETE FROM t", "DELETE FROM t"),
+            ("EXPLAIN PLAN FOR SELECT 1", "SELECT 1"),
+            (
+                "EXPLAIN (TYPE DISTRIBUTED) WITH c AS (SELECT 1) SELECT * FROM c",
+                "WITH c AS (SELECT 1) SELECT * FROM c",
+            ),
+            ("EXPLAIN (SELECT 1)", "(SELECT 1)"),
+        ] {
+            assert_eq!(inner(sql).as_deref(), Some(expected), "{sql}");
+        }
+        assert_eq!(explain_split("SELECT 1"), ExplainSplit::NotExplain);
+        assert_eq!(
+            explain_split("SELECT explain FROM t"),
+            ExplainSplit::NotExplain
+        );
+        assert_eq!(
+            explain_split("EXPLAINED SELECT 1"),
+            ExplainSplit::NotExplain
+        );
+        assert_eq!(explain_split("EXPLAIN"), ExplainSplit::Unrecognized);
+        assert_eq!(
+            explain_split("EXPLAIN mystery SELECT 1"),
+            ExplainSplit::Unrecognized
+        );
+        assert_eq!(
+            explain_split("EXPLAIN (ANALYZE SELECT 1"),
+            ExplainSplit::Unrecognized
+        );
+    }
+
+    #[test]
+    fn explain_split_reports_analyze() {
+        let analyzes = |sql: &str| match explain_split(sql) {
+            ExplainSplit::Inner { analyzes, .. } => Some(analyzes),
+            _ => None,
+        };
+        for (sql, expected) in [
+            ("EXPLAIN SELECT 1", false),
+            ("EXPLAIN ANALYZE SELECT 1", true),
+            ("EXPLAIN ANALYSE SELECT 1", true),
+            ("EXPLAIN (ANALYZE, BUFFERS) SELECT 1", true),
+            ("EXPLAIN (ANALYSE) SELECT 1", true),
+            ("EXPLAIN (COSTS FALSE) SELECT 1", false),
+            ("EXPLAIN VERBOSE SELECT 1", false),
+            ("EXPLAIN ANALYZE VERBOSE DELETE FROM t", true),
+            ("EXPLAIN PLAN FOR SELECT 1", false),
+        ] {
+            assert_eq!(analyzes(sql), Some(expected), "{sql}");
+        }
+    }
+
+    /// Regression: a `--` or `/* */` comment before `EXPLAIN` (or before the wrapped
+    /// statement) must not defeat detection — `EXPLAIN`'s own leading-whitespace trim
+    /// doesn't strip comments, so a commented `EXPLAIN ANALYZE DELETE ...` used to fall
+    /// through as `NotExplain` and skip authorization for the statement it wraps and runs.
+    #[test]
+    fn explain_split_skips_leading_comments() {
+        let inner = |sql: &str| match explain_split(sql) {
+            ExplainSplit::Inner { offset, .. } => Some(sql[offset..].to_string()),
+            _ => None,
+        };
+        for (sql, expected) in [
+            ("-- who reads this\nEXPLAIN SELECT 1", "SELECT 1"),
+            ("/* block */ EXPLAIN ANALYZE DELETE FROM t", "DELETE FROM t"),
+            ("EXPLAIN /* inline */ ANALYZE SELECT 1", "SELECT 1"),
+            ("EXPLAIN -- trailing\nSELECT 1", "SELECT 1"),
+        ] {
+            assert_eq!(inner(sql).as_deref(), Some(expected), "{sql}");
+        }
     }
 }
