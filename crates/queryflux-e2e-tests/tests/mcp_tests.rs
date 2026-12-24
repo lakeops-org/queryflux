@@ -295,6 +295,20 @@ async fn execute_query_denied_by_read_only_guard() {
         .expect("call_tool execute_query");
     assert!(!is_error(&ok), "read_only guard should not block SELECT");
 
+    // #403: CALL parses as an opaque Command and must be denied (embedded DuckDB).
+    let call = client
+        .call_tool(call(
+            "execute_query",
+            serde_json::json!({ "sql": "CALL pragma_version()" }),
+        ))
+        .await
+        .expect("call_tool execute_query");
+    assert!(
+        is_error(&call),
+        "expected read_only guard to deny CALL, got: {}",
+        result_text(&call)
+    );
+
     let _ = client.cancel().await;
 }
 
