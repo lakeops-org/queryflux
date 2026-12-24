@@ -184,12 +184,12 @@ impl SqlParseCache {
     ///
     /// Deliberately stricter than [`is_read_stmt`]: `Expression::Command` (`BEGIN`,
     /// `COMMIT`, `ROLLBACK`, and any future catch-all the parser recognizes but
-    /// doesn't model precisely) is treated as "read" by `is_read_stmt` so guardrails
-    /// don't block it, but that's a permissive default for a different question
-    /// ("is this safe to allow?"). Here we're deciding which ADBC API to call, and a
-    /// `Command` produces no result set — routing it through `execute()` risks the
-    /// same empty-stream misframing this cache exists to avoid (#97). Route it
-    /// through `execute_update()` like DDL/DML instead.
+    /// doesn't model precisely) is treated as "read" by `is_read_stmt` for callers
+    /// that only skip clearly modeled writes (e.g. row_limit). `read_only` denies
+    /// `Command` via [`is_read_only_allowed_stmt`]. Here we're deciding which ADBC API
+    /// to call, and a `Command` produces no result set — routing it through
+    /// `execute()` risks the same empty-stream misframing this cache exists to avoid
+    /// (#97). Route it through `execute_update()` like DDL/DML instead.
     pub fn is_read_like(&self) -> bool {
         match self.statements() {
             Some(stmts) => {
@@ -275,6 +275,10 @@ pub fn to_polyglot_dialect(dialect: &SqlDialect) -> DialectType {
 }
 
 /// Returns true when an AST node represents a read-like statement.
+///
+/// Treats [`Expression::Command`] as read for callers that only skip clearly modeled
+/// write AST nodes (e.g. [`RowLimitGuard`]). The [`ReadOnlyGuard`] uses
+/// [`is_read_only_allowed_stmt`] instead and denies opaque `Command` statements.
 pub fn is_read_stmt(expr: &Expression) -> bool {
     matches!(
         expr,
@@ -287,6 +291,15 @@ pub fn is_read_stmt(expr: &Expression) -> bool {
             | Expression::Show(_)
             | Expression::Command(_)
     )
+}
+
+/// Whether a parsed statement is allowed under the `read_only` guard (fail closed).
+///
+/// Stricter than [`is_read_stmt`]: statements the parser leaves as
+/// [`Expression::Command`] (`CALL`, transaction control, unmodeled pragmas, …) are
+/// denied because they may execute writes or side effects.
+pub fn is_read_only_allowed_stmt(expr: &Expression) -> bool {
+    is_read_stmt(expr) && !matches!(expr, Expression::Command(_))
 }
 
 /// Classify SQL without retaining a parse cache. Prefer [`SqlParseCache`] on hot paths.
@@ -471,10 +484,37 @@ mod tests {
         }
     }
 
+    #[test]
+    fn read_only_denies_call_and_other_opaque_commands() {
+        for (sql, dialect) in [
+            ("CALL pragma_version()", SqlDialect::DuckDb),
+            ("END", SqlDialect::Generic),
+        ] {
+            let cache = SqlParseCache::new(sql, dialect);
+            let stmts = cache
+                .statements()
+                .unwrap_or_else(|| panic!("expected polyglot_sql to parse {sql:?}"));
+            assert_eq!(stmts.len(), 1, "{sql}");
+            assert!(
+                matches!(stmts[0], Expression::Command(_)),
+                "expected {sql:?} as Command, got {:?}",
+                stmts[0]
+            );
+            assert!(
+                is_read_stmt(&stmts[0]),
+                "is_read_stmt still treats Command as read-like AST: {sql}"
+            );
+            assert!(
+                !is_read_only_allowed_stmt(&stmts[0]),
+                "read_only must deny unclassified Command: {sql}"
+            );
+        }
+    }
+
     /// `Command` (e.g. bare `END` in a non-Postgres dialect) is "read" for
-    /// `is_read_stmt` (guardrails' permissive default) but must NOT be read-like
+    /// `is_read_stmt` (permissive skip for row_limit) but must NOT be read-like
     /// for ADBC routing — it produces no result set, so it belongs on the
-    /// execute_update path like DDL/DML.
+    /// execute_update path like DDL/DML. It is also denied by `read_only`.
     #[test]
     fn command_statements_are_read_for_guardrails_but_not_for_execution_routing() {
         let sql = "END";

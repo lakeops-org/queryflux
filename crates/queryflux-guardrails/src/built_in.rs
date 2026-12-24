@@ -1,6 +1,8 @@
 use async_trait::async_trait;
 use polyglot_sql::expressions::{Expression, Literal};
-use queryflux_sql::classify::{is_read_like_fallback, is_read_stmt, to_polyglot_dialect};
+use queryflux_sql::classify::{
+    is_read_like_fallback, is_read_only_allowed_stmt, is_read_stmt, to_polyglot_dialect,
+};
 
 use crate::context::{GuardContext, GuardLayer, GuardResult};
 
@@ -54,7 +56,7 @@ impl Guard for ReadOnlyGuard {
         match guard_statements(ctx).await {
             Ok(stmts) => {
                 for stmt in stmts.iter() {
-                    if !is_read_stmt(stmt) {
+                    if !is_read_only_allowed_stmt(stmt) {
                         return GuardResult::deny(
                             "write operations are not permitted",
                             "READ_ONLY_VIOLATION",
@@ -383,6 +385,22 @@ mod tests {
     async fn read_only_blocks_insert() {
         let sql = "INSERT INTO t VALUES (1)";
         let tc = TestCtx::new(sql);
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(r.is_deny());
+    }
+
+    /// Regression for #403: CALL parses as `Expression::Command` and must not pass `read_only`.
+    #[tokio::test]
+    async fn read_only_blocks_call() {
+        let tc = TestCtx::new("CALL pragma_version()");
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(r.is_deny(), "CALL must be denied under read_only");
+    }
+
+    /// Fail closed: opaque `Command` statements (transaction control, etc.) are not reads.
+    #[tokio::test]
+    async fn read_only_blocks_opaque_command() {
+        let tc = TestCtx::new("END");
         let r = ReadOnlyGuard.check(&tc.ctx()).await;
         assert!(r.is_deny());
     }
