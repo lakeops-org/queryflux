@@ -62,6 +62,8 @@ guardrails:
 
 Error code on deny: `READ_ONLY_VIOLATION`
 
+`read_only` guards **statement shape** (writes and DDL). It does not restrict what a backend engine can **read** or **reach**. On the embedded DuckDB engine, table functions such as `read_text`, `read_csv`, and `glob`, and HTTP(S) URLs passed to readers, are controlled separately: QueryFlux opens embedded DuckDB with `enableExternalAccess: false` by default on the cluster (`enable_external_access` in YAML). Set `enableExternalAccess: true` only when that cluster must reach remote files or URLs (for example Parquet on S3 without a local `databasePath`).
+
 ---
 
 ### `row_limit`

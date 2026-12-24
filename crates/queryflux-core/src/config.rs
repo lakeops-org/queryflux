@@ -1923,6 +1923,10 @@ pub struct ClusterConfig {
     /// ClickHouse and DuckDB default to 1 GiB when omitted; other adapters ignore this.
     #[serde(default)]
     pub max_result_buffer_bytes: Option<u64>,
+    /// Embedded DuckDB only (`enableExternalAccess` in JSON/YAML). When false or omitted,
+    /// DuckDB is opened with host file reads and outbound HTTP(S) table functions disabled.
+    #[serde(default)]
+    pub enable_external_access: Option<bool>,
     /// ADBC driver name (e.g. `"snowflake"`, `"flightsql"`) — only meaningful when
     /// `engine` is [`EngineConfig::Adbc`]. ADBC clusters are admin-API-only (never YAML),
     /// so this is populated from the persisted JSONB `driver` key, not deserialized from
@@ -4108,6 +4112,7 @@ queryflux:
             database: None,
             schema: None,
             max_result_buffer_bytes: None,
+            enable_external_access: None,
             driver: None,
             tls: None,
             auth: None,
