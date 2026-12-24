@@ -206,6 +206,9 @@ impl UpsertClusterConfig {
         if let Some(n) = cfg.max_result_buffer_bytes {
             config.insert("maxResultBufferBytes".into(), serde_json::json!(n));
         }
+        if let Some(v) = cfg.enable_external_access {
+            config.insert("enableExternalAccess".into(), serde_json::json!(v));
+        }
 
         match &cfg.auth {
             Some(ClusterAuth::Basic { username, password }) => {

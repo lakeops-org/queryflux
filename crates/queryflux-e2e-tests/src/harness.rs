@@ -32,7 +32,7 @@ use queryflux_core::{
 };
 use queryflux_engine_adapters::{
     clickhouse::{ClickHouseAdapter, ClickHouseConfig},
-    duckdb::{DuckDbAdapter, DuckDbConfig, DEFAULT_MAX_RESULT_BUFFER_BYTES},
+    duckdb::{DuckDbAdapter, DuckDbConfig},
     starrocks::StarRocksAdapter,
     trino::TrinoAdapter,
     AdapterKind,
@@ -272,17 +272,8 @@ impl TestHarness {
                 true,
             ));
             let adapter = Arc::new(
-                DuckDbAdapter::new(
-                    cluster.clone(),
-                    group.clone(),
-                    DuckDbConfig {
-                        database_path: None,
-                        motherduck_token: None,
-                        pool_size: 1,
-                        max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-                    },
-                )
-                .map_err(|e| anyhow!("DuckDB adapter: {e}"))?,
+                DuckDbAdapter::new(cluster.clone(), group.clone(), DuckDbConfig::default())
+                    .map_err(|e| anyhow!("DuckDB adapter: {e}"))?,
             );
             group_states.insert(
                 group.clone(),
@@ -587,17 +578,8 @@ impl WireTestHarness {
             true,
         ));
         let adapter = Arc::new(
-            DuckDbAdapter::new(
-                cluster.clone(),
-                group.clone(),
-                DuckDbConfig {
-                    database_path: None,
-                    motherduck_token: None,
-                    pool_size: 1,
-                    max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-                },
-            )
-            .map_err(|e| anyhow!("DuckDB adapter: {e}"))?,
+            DuckDbAdapter::new(cluster.clone(), group.clone(), DuckDbConfig::default())
+                .map_err(|e| anyhow!("DuckDB adapter: {e}"))?,
         );
 
         let mut group_states: HashMap<ClusterGroupName, _> = HashMap::new();
@@ -977,10 +959,8 @@ impl ProtocolWireHarness {
                 cluster.clone(),
                 group.clone(),
                 DuckDbConfig {
-                    database_path: None,
-                    motherduck_token: None,
                     pool_size,
-                    max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
+                    ..DuckDbConfig::default()
                 },
             )
             .map_err(|e| anyhow!("DuckDB adapter: {e}"))?,
