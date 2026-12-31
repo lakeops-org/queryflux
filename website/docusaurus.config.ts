@@ -50,6 +50,14 @@ const config: Config = {
 
   // https://docusaurus.io/docs/seo — global <head> injection
   headTags: [
+    // GitHub Pages cannot send headers. No plugins, no changed base URL, forms post only to this site.
+    {
+      tagName: 'meta',
+      attributes: {
+        'http-equiv': 'Content-Security-Policy',
+        content: "base-uri 'self'; form-action 'self'; object-src 'none'",
+      },
+    },
     {
       tagName: 'link',
       attributes: {
