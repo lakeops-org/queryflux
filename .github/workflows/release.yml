@@ -62,8 +62,6 @@ jobs:
         run: cargo update --workspace
 
       - name: Commit and push
-        env:
-          VERSION: ${{ needs.docker_tag_base.outputs.base }}
         run: |
           set -eu
           if git diff --quiet -- Cargo.lock; then
@@ -129,6 +127,8 @@ jobs:
         run: npm run build
 
       - name: Commit and push
+        env:
+          VERSION: ${{ needs.docker_tag_base.outputs.base }}
         run: |
           set -eu
           git config user.name "github-actions[bot]"
