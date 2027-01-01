@@ -8,10 +8,9 @@
 // Usage: node scripts/seo-check.mjs [--dir out]
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import * as cheerio from "cheerio";
 import matter from "gray-matter";
 import sharp from "sharp";
-import { ORIGIN, SITE_DIR, exportDir, finish, readPages } from "./lib/export.mjs";
+import { ORIGIN, SITE_DIR, exportDir, finish, parseMarkup, readPages } from "./lib/export.mjs";
 
 const TITLE_MAX = 70; // with " | QueryFlux"
 const POST_TITLE_MAX = 60; // without it
@@ -55,18 +54,19 @@ async function checkSocialImage(route, meta) {
 }
 
 /** Checks one page's head and returns what the site-wide checks need. */
-async function checkPage({ route, $ }) {
+async function checkPage({ route, document }) {
   const url = ORIGIN + route;
-  const metaTags = (name) => $(`meta[name="${name}"], meta[property="${name}"]`);
-  const meta = (name) => metaTags(name).attr("content");
+  const all = (selector) => document.querySelectorAll(selector);
+  const metaTags = (name) => all(`meta[name="${name}"], meta[property="${name}"]`);
+  const meta = (name) => metaTags(name)[0]?.getAttribute("content");
   const noindex = /\bnoindex\b/.test(meta("robots") ?? "");
 
   // Tags every page has exactly once.
-  const canonicals = $('link[rel="canonical"]');
+  const canonicals = all('link[rel="canonical"]');
   const required = {
-    title: $("head > title"),
+    title: all("head > title"),
     canonical: canonicals,
-    favicon: $('link[rel="icon"]'),
+    favicon: all('link[rel="icon"]'),
     ...Object.fromEntries(
       ["description", "robots", "viewport", "og:title", "og:url", "og:image", "twitter:card"].map(
         (name) => [name, metaTags(name)]
@@ -76,30 +76,31 @@ async function checkPage({ route, $ }) {
   for (const [name, tags] of Object.entries(required)) {
     if (tags.length !== 1) fail(route, `expected one ${name} tag, found ${tags.length}`);
   }
-  const socialTags = $('meta[property^="og:"], meta[name^="twitter:"]')
-    .toArray()
-    .map((el) => el.attribs.property ?? el.attribs.name);
+  const socialTags = all('meta[property^="og:"], meta[name^="twitter:"]').map(
+    (el) => el.getAttribute("property") ?? el.getAttribute("name")
+  );
   for (const name of new Set(socialTags.filter((tag, i) => socialTags.indexOf(tag) !== i))) {
     if (!(name in required)) fail(route, `more than one ${name} tag`);
   }
   if (metaTags("googlebot").length) fail(route, "a googlebot tag can contradict the robots tag");
-  $('script[type="application/ld+json"]').each((_, el) => {
+  for (const el of all('script[type="application/ld+json"]')) {
     try {
-      JSON.parse($(el).text());
+      JSON.parse(el.rawText);
     } catch {
       fail(route, "structured data is not valid JSON");
     }
-  });
+  }
 
-  const canonical = canonicals.attr("href") ?? "";
+  const canonical = canonicals[0]?.getAttribute("href") ?? "";
   if (!canonical.startsWith(`${ORIGIN}/`)) fail(route, `canonical is not on ${ORIGIN}`);
   if (meta("og:url") !== canonical) fail(route, "og:url differs from the canonical");
 
-  const title = $("head > title").text();
+  const title = required.title[0]?.text ?? "";
   const description = meta("description") ?? "";
   // The unreleased docs are noindex, but become the indexed ones with the next release.
   if (!noindex || route.startsWith("/docs/next/")) {
-    if ($("h1").length !== 1) fail(route, `expected one h1, found ${$("h1").length}`);
+    const headings = all("h1").length;
+    if (headings !== 1) fail(route, `expected one h1, found ${headings}`);
     checkLength(route, "title", title, { max: TITLE_MAX });
     checkLength(route, "description", description, DESCRIPTION);
   }
@@ -108,7 +109,14 @@ async function checkPage({ route, $ }) {
     if (!meta("og:description")) fail(route, "no og:description");
     await checkSocialImage(route, meta);
   }
-  return { route, url, noindex, title, description, icon: $('link[rel="icon"]').attr("href") };
+  return {
+    route,
+    url,
+    noindex,
+    title,
+    description,
+    icon: required.favicon[0]?.getAttribute("href"),
+  };
 }
 
 const isArticle = ({ route }) =>
@@ -149,11 +157,10 @@ const readText = (name) => {
   fail(`/${name}`, "missing");
   return "";
 };
-const $sitemap = cheerio.load(readText("sitemap.xml"), { xml: true });
 const sitemap = new Map(
-  $sitemap("url")
-    .toArray()
-    .map((el) => [$sitemap("loc", el).text(), $sitemap("lastmod", el).text()])
+  parseMarkup(readText("sitemap.xml"))
+    .querySelectorAll("url")
+    .map((el) => ["loc", "lastmod"].map((name) => el.querySelector(name)?.text ?? ""))
 );
 const llmsLinks = new Set(readText("llms.txt").match(/(?<=\]\()https:\/\/queryflux\.dev[^)]*/g));
 const today = new Date().toISOString().slice(0, 10);

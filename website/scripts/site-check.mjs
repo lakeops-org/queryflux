@@ -28,12 +28,12 @@ const counts = { links: 0, anchors: 0 };
 
 /** Every id (and named anchor) of each page, by file. */
 const anchors = new Map(
-  pages.map(({ file, $ }) => [
+  pages.map(({ file, document }) => [
     path.join(dir, file),
     new Set(
-      $("[id], a[name]")
-        .toArray()
-        .flatMap((el) => [el.attribs.id, el.attribs.name])
+      document
+        .querySelectorAll("[id], a[name]")
+        .flatMap((el) => [el.getAttribute("id"), el.getAttribute("name")])
     ),
   ])
 );
@@ -58,33 +58,37 @@ function checkUrl(where, raw, base = ORIGIN) {
   if (!anchors.get(file).has(id)) problems.push(`${where}: no #${id} on ${url.pathname}`);
 }
 
-for (const { route, $ } of pages) {
+for (const { route, document } of pages) {
   const urls = new Set();
-  $("a[href], link[href]:not([rel=preconnect], [rel=dns-prefetch])").each((_, el) => {
-    urls.add($(el).attr("href"));
-  });
-  $("script[src], img[src], source[src], video[src], iframe[src]").each((_, el) => {
-    urls.add($(el).attr("src"));
-  });
-  $("img[srcset], source[srcset]").each((_, el) => {
-    for (const candidate of $(el).attr("srcset").split(",")) {
+  const all = (selector) => document.querySelectorAll(selector);
+  for (const el of all("a[href], link[href]:not([rel=preconnect], [rel=dns-prefetch])")) {
+    urls.add(el.getAttribute("href"));
+  }
+  for (const el of all("script[src], img[src], source[src], video[src], iframe[src]")) {
+    urls.add(el.getAttribute("src"));
+  }
+  for (const el of all("img[srcset], source[srcset]")) {
+    for (const candidate of el.getAttribute("srcset").split(",")) {
       urls.add(candidate.trim().split(/\s+/)[0]);
     }
-  });
+  }
   for (const url of urls) checkUrl(route, url, ORIGIN + route);
 }
 
-for (const { route, to, $ } of redirects) {
+for (const { route, to, document } of redirects) {
   checkUrl(route, to);
-  if ($("link[rel=canonical]").attr("href") !== ORIGIN + to || $("a").attr("href") !== to) {
+  const href = (selector) => document.querySelector(selector)?.getAttribute("href");
+  if (href("link[rel=canonical]") !== ORIGIN + to || href("a") !== to) {
     problems.push(`${route}: the canonical, the link and the redirect to ${to} differ`);
   }
 }
 
-for (const { route, $ } of [...pages, ...redirects]) {
-  const csp = $("meta[http-equiv=Content-Security-Policy]").attr("content") ?? "";
+for (const { route, document } of [...pages, ...redirects]) {
+  const csp =
+    document.querySelector("meta[http-equiv=Content-Security-Policy]")?.getAttribute("content") ??
+    "";
   if (!csp) problems.push(`${route}: no Content-Security-Policy`);
-  for (const code of inlineScripts($)) {
+  for (const code of inlineScripts(document)) {
     const hash = createHash("sha256").update(code).digest("base64");
     if (!csp.includes(`'sha256-${hash}'`)) problems.push(`${route}: the policy blocks a script`);
   }

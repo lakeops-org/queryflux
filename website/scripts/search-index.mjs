@@ -33,30 +33,34 @@ const escape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** A page reduced to its title and text, as HTML for Pagefind; null if it has no content. */
-function indexableHtml($, filters) {
-  const text = (el) => $(el).text().replace(/\s+/g, " ").trim();
-  $("script, style, noscript, svg, a.hash-link, a[aria-hidden=true]").remove();
-  $("br").replaceWith(" "); // "endpoint.<br>Every" reads as two words, not one
+function indexableHtml(document, filters) {
+  const text = (el) => (el?.text ?? "").replace(/\s+/g, " ").trim();
+  const each = (root, selector, edit) => root?.querySelectorAll(selector).forEach(edit);
+  const remove = (el) => el.remove();
+  const removeId = (el) => el.removeAttribute("id");
+  each(document, "script, style, noscript, svg, a.hash-link, a[aria-hidden=true]", remove);
+  // "endpoint.<br>Every" reads as two words, not one
+  each(document, "br", (el) => el.replaceWith(" "));
 
   let title;
   let body;
   if (filters.section === "page") {
-    const $main = $("main").first();
-    title = text($("h1").first()) || text($("title").first());
-    $main.find("h1, h2, h3, h4, h5, h6").removeAttr("id"); // one section per page
-    body = $main.html();
+    const main = document.querySelector("main");
+    title = text(document.querySelector("h1")) || text(document.querySelector("title"));
+    each(main, "h1, h2, h3, h4, h5, h6", removeId); // one section per page
+    body = main?.innerHTML;
   } else {
-    const $article = $("article").first();
-    const $content = $article.find(".markdown").first();
-    title = text($article.find("h1").first());
-    $content.find("button").remove(); // copy and word wrap buttons of code blocks
-    $content.find("h4, h5, h6").removeAttr("id"); // sections start at h1-h3 only
-    $content.find("header").each((_, el) => void $(el).replaceWith($(el).contents()));
+    const article = document.querySelector("article");
+    const content = article?.querySelector(".markdown");
+    if (!content) return null;
+    title = text(article.querySelector("h1"));
+    each(content, "button", remove); // copy and word wrap buttons of code blocks
+    each(content, "h4, h5, h6", removeId); // sections start at h1-h3 only
+    each(content, "header", (el) => el.replaceWith(...el.childNodes));
     // The title opens the first section, without the id of its heading, followed by the tags.
-    $content.find("h1").first().remove();
-    const tags = $article.find("footer a[rel=tag]").toArray().map(text).join(" ");
-    body = `<h1>${escape(title)}</h1><p>${escape(tags)}</p>${$content.html() ?? ""}`;
-    if (!$content.length) return null;
+    content.querySelector("h1")?.remove();
+    const tags = article.querySelectorAll("footer a[rel=tag]").map(text).join(" ");
+    body = `<h1>${escape(title)}</h1><p>${escape(tags)}</p>${content.innerHTML}`;
   }
   if (!title || !body) return null;
 
@@ -79,10 +83,10 @@ check(created, "pagefind");
 const { index } = created;
 
 let count = 0;
-for (const { file, route, $ } of readPages(dir)) {
+for (const { file, route, document } of readPages(dir)) {
   const filters = classify(route);
   if (!filters) continue;
-  const content = indexableHtml($, filters);
+  const content = indexableHtml(document, filters);
   if (!content) throw new Error(`${file}: no content to index`);
   check(await index.addHTMLFile({ url: route, content }), file);
   count++;

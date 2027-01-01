@@ -51,21 +51,23 @@ const policy = (hashes) =>
 const dir = exportDir();
 const problems = [];
 const pages = [...readPages(dir), ...readRedirects(dir)];
-for (const { file, route, $ } of pages) {
-  const images = $("img[src], source[srcset]")
-    .toArray()
-    .flatMap((el) => [el.attribs.src, el.attribs.srcset])
+for (const { file, route, document } of pages) {
+  const images = document
+    .querySelectorAll("img[src], source[srcset]")
+    .flatMap((el) => [el.getAttribute("src"), el.getAttribute("srcset")])
     .filter((url) => /^(https?:)?\/\//i.test(url ?? ""));
   for (const url of images) {
     if (!IMAGE_HOSTS.some((host) => url.startsWith(`${host}/`))) {
       problems.push(`${route}: put ${url} in public/img, or add its host to IMAGE_HOSTS`);
     }
   }
-  for (const el of $("iframe, object, embed, base, script[src^='http'], script[src^='//']")) {
-    problems.push(`${route}: <${el.name}> to another site is blocked by the policy`);
+  for (const el of document.querySelectorAll(
+    "iframe, object, embed, base, script[src^='http'], script[src^='//']"
+  )) {
+    problems.push(`${route}: <${el.rawTagName}> to another site is blocked by the policy`);
   }
 
-  const hashes = inlineScripts($).map(
+  const hashes = inlineScripts(document).map(
     (code) => `'sha256-${createHash("sha256").update(code).digest("base64")}'`
   );
   const tag = `<meta http-equiv="Content-Security-Policy" content="${policy([...new Set(hashes)])}">`;
@@ -73,7 +75,7 @@ for (const { file, route, $ } of pages) {
   // Right after the charset: a policy only covers what comes after it.
   const withPolicy = html.replace(/<meta charset="utf-8"\s*\/?>/i, (charset) => charset + tag);
   if (withPolicy === html) problems.push(`${route}: no <meta charset> to put the policy after`);
-  else if ($("meta[http-equiv=Content-Security-Policy]").length === 0) {
+  else if (!document.querySelector("meta[http-equiv=Content-Security-Policy]")) {
     writeFileSync(path.join(dir, file), withPolicy);
   }
 }
