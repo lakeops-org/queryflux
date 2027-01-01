@@ -1,7 +1,7 @@
 const FENCE = /^\s*(`{3,}|~{3,})/;
 const ADMONITION_WITH_TITLE = /^(\s*:{3,}[a-z]+)[ \t]+(\S.*?)\s*$/;
 // Inline code comes first, so a comment shown as code stays.
-const HTML_COMMENT = /(`+)(?!`).*?[^`]\1(?!`)|<!--.*?-->/g;
+const HTML_COMMENT = /(?<![\\`])(`+)(?!`).*?[^`]\1(?!`)|<!--.*?-->/g;
 
 /**
  * Rewrites the syntax MDX does not read: `:::tip A title` becomes `:::tip[A title]`, and one-line
