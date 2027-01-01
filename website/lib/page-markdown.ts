@@ -58,11 +58,17 @@ function toMarkdown(body: string, sourcePath: string): string {
   const markdown = outsideCode(body, (text) =>
     text
       .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/(?:^[ \t]+)?<DocCard\b([^>]*)>([\s\S]*?)<\/DocCard>/gm, (_, attributes, children) => {
-        const link = `[${attribute(attributes, "title")}](${attribute(attributes, "to")})`;
-        return `- ${link}: ${children.replace(/\s+/g, " ").trim()}`;
-      })
-      .replace(/(?:^[ \t]+)?<img\b[^>]*>/gm, (tag) => `![${attribute(tag, "alt")}](${attribute(tag, "src")})`)
+      .replace(
+        /(?:^[ \t]+)?<DocCard\b([^>]*)>([\s\S]*?)<\/DocCard>/gm,
+        (_, attributes, children) => {
+          const link = `[${attribute(attributes, "title")}](${attribute(attributes, "to")})`;
+          return `- ${link}: ${children.replace(/\s+/g, " ").trim()}`;
+        }
+      )
+      .replace(
+        /(?:^[ \t]+)?<img\b[^>]*>/gm,
+        (tag) => `![${attribute(tag, "alt")}](${attribute(tag, "src")})`
+      )
       .replace(/<a\s[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)")
       .replace(/<code>([\s\S]*?)<\/code>/g, "`$1`")
       .replace(/<\/?(?:DocCards|figure|figcaption|div|span|p|br|center)\b[^>]*>/g, "")

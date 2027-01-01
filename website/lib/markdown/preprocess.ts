@@ -21,7 +21,9 @@ export function preprocess(source: string): string {
         fence = marker;
         return line;
       }
-      return line.replace(ADMONITION_WITH_TITLE, "$1[$2]").replace(HTML_COMMENT, (match) => (match.startsWith("`") ? match : ""));
+      return line
+        .replace(ADMONITION_WITH_TITLE, "$1[$2]")
+        .replace(HTML_COMMENT, (match) => (match.startsWith("`") ? match : ""));
     })
     .join("\n");
 }
