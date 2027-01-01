@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2
 sidebar_label: Run without Docker
-title: Run locally without Docker, on DuckDB
-description: Build the QueryFlux binary, run it with the embedded DuckDB engine, and query it with curl or the Trino CLI. No containers or external databases needed.
+title: Run locally without Docker
+description: Build the QueryFlux binary, run it with the embedded DuckDB engine, and query it over the Trino protocol with no containers or databases.
 image: img/queryflux-hero-banner.png
 ---
 # Run locally without Docker

@@ -1,8 +1,7 @@
 ---
 sidebar_position: 7
-sidebar_label: Roadmap
-title: "Roadmap: shipped and planned features"
-description: What QueryFlux supports today across frontends, engines, routing, translation and authentication, what is in progress, and what is planned after that.
+title: Roadmap
+description: QueryFlux project roadmap — shipped features, near-term priorities, and planned additions for routing and engine support.
 image: img/queryflux-hero-banner.png
 ---
 # Roadmap

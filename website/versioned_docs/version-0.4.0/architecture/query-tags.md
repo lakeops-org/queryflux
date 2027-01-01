@@ -1,7 +1,6 @@
 ---
-sidebar_label: Query Tags
-title: Query tags for SQL routing and metrics
-description: Tag SQL queries with a team, cost center or workload, then route on the tags, break down Prometheus metrics by them and pass them on to Trino or StarRocks.
+title: Query Tags
+description: Attach key/value metadata to queries for routing, Prometheus metrics, observability, and backend forwarding.
 image: img/queryflux-hero-banner.png
 ---
 # Query tags

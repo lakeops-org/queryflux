@@ -1,7 +1,6 @@
 ---
-sidebar_label: Query Translation
-title: SQL dialect translation with sqlglot
-description: How QueryFlux translates SQL between dialects such as Trino, Snowflake and StarRocks with sqlglot, when it leaves a query unchanged, and strict mode.
+title: Query Translation
+description: How QueryFlux converts SQL between dialects with sqlglot — when translation runs, supported dialects, and bypass rules.
 image: img/queryflux-hero-banner.png
 ---
 # Query translation

@@ -2,7 +2,7 @@
 sidebar_position: 4
 sidebar_label: Kubernetes (Helm)
 title: Install on Kubernetes with Helm
-description: "Install QueryFlux on Kubernetes with its Helm chart: quick start, configuration, secrets, Postgres, several replicas, a production install and upgrades."
+description: Install QueryFlux with the Helm chart — starter release, configuration, secrets, Postgres persistence, production values, and ADBC drivers.
 image: img/queryflux-hero-banner.png
 ---
 

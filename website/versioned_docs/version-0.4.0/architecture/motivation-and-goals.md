@@ -1,7 +1,6 @@
 ---
-sidebar_label: Motivation & Goals
-title: "Motivation: why one SQL proxy for many engines"
-description: Why teams that run Trino, DuckDB, StarRocks and Athena need one SQL proxy, what QueryFlux sets out to do, and how it differs from a Trino-only gateway.
+title: Motivation & Goals
+description: Why QueryFlux exists — fragmented engines, cost-aware routing, queueing at the proxy, and compute interoperability for lakehouses.
 image: img/queryflux-hero-banner.png
 ---
 # Motivation and goals

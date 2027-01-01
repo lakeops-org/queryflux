@@ -2,7 +2,7 @@
 sidebar_position: 3
 sidebar_label: Docker
 title: Run QueryFlux with Docker
-description: "Run QueryFlux from its Docker image: choose the tag with Studio or the slim one, mount config.yaml, set the ports, and add Postgres with Docker Compose."
+description: Run the QueryFlux container image — Studio-included or server-only -slim — with your config.yaml, ports, Postgres persistence, and Docker Compose.
 image: img/queryflux-hero-banner.png
 ---
 

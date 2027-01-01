@@ -1,8 +1,7 @@
 ---
 sidebar_position: 4
-sidebar_label: Proxy Benchmarks
-title: SQL proxy latency benchmarks
-description: "How much latency QueryFlux adds to a query: about 0.35 ms at p50 against mock Trino and StarRocks backends, with p95 and p99 and how to run the benchmark."
+title: Proxy Benchmarks
+description: QueryFlux proxy overhead benchmarks — mock-backend latency for Trino HTTP and MySQL wire paths (~0.35 ms p50).
 image: img/queryflux-hero-banner.png
 ---
 # Benchmark (proxy overhead)

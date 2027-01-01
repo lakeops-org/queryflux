@@ -1,7 +1,6 @@
 ---
-sidebar_label: Guardrails
-title: "SQL guardrails: read-only, row limits, custom"
-description: "Check every SQL query before it reaches an engine: allow only reads, enforce row limits, require a WHERE clause, or run your own Python or webhook check."
+title: Guardrails
+description: SQL-shape safety in the query path — read-only, row limits, require_predicate, custom guards, and the opa_access rewrite for row filters and column masks.
 image: img/queryflux-hero-banner.png
 ---
 # Guardrails

@@ -1,8 +1,8 @@
 ---
 sidebar_position: 5
 sidebar_label: AI agent (MCP)
-title: Query SQL from an AI agent over MCP
-description: Connect Claude Code, Cursor or MCP Inspector to a local MCP server, let the agent run SQL on DuckDB, and look at what it did in the QueryFlux Studio.
+title: Query from an AI agent (MCP)
+description: Point Claude Code, Cursor, or MCP Inspector at the QueryFlux MCP frontend and run SQL on embedded DuckDB through an AI agent.
 image: img/queryflux-hero-banner.png
 ---
 # Query from an AI agent (MCP)

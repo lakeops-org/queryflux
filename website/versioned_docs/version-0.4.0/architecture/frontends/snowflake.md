@@ -1,7 +1,6 @@
 ---
-sidebar_label: Snowflake Frontend
-title: "Snowflake frontend: SnowSQL, Python, JDBC"
-description: Point SnowSQL, the Snowflake Python connector or JDBC at QueryFlux and run the SQL on Trino, StarRocks or DuckDB. No Snowflake account is required.
+title: Snowflake Frontend
+description: Snowflake HTTP wire and SQL API v2 on one port — SnowSQL, Python connector, and JDBC without a Snowflake account.
 image: img/queryflux-hero-banner.png
 ---
 # Snowflake

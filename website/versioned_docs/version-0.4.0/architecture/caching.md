@@ -1,7 +1,6 @@
 ---
-sidebar_label: Query result cache
-title: SQL query cache on S3, GCS or local disk
-description: Cache the results of repeated SQL queries on local disk, S3 or Google Cloud Storage. What goes in the cache key, what is never cached, and how TTLs work.
+title: Query result cache
+description: Cache deterministic query results and replay them from storage on a hit, keyed by SQL, user, parameters, and catalog.
 image: img/queryflux-hero-banner.png
 ---
 

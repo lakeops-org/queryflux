@@ -1,7 +1,6 @@
 ---
-sidebar_label: Multi-replica operations
-title: Multi-replica operations with shared Postgres
-description: "Run several QueryFlux replicas behind a load balancer: what Postgres coordinates, how global query limits and queues work, and how to recover from a crash."
+title: Multi-replica operations
+description: When and how to run QueryFlux across multiple replicas — Postgres coordination, capacity leases, queue claims, session affinity, and crash recovery.
 image: img/queryflux-hero-banner.png
 ---
 

@@ -1,7 +1,7 @@
 ---
 sidebar_label: Overview
-title: "Frontends: Trino, Postgres, MySQL, Snowflake"
-description: "Compare the client protocols QueryFlux accepts: Trino HTTP, PostgreSQL, MySQL, Arrow Flight SQL, Snowflake and MCP, with default ports and SQL dialects."
+title: Frontends Overview
+description: QueryFlux client protocols — Trino HTTP, PostgreSQL wire, MySQL wire, Flight SQL, and Snowflake on a shared dispatch path.
 image: img/queryflux-hero-banner.png
 ---
 # Frontends

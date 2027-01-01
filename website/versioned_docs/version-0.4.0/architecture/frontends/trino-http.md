@@ -1,7 +1,6 @@
 ---
-sidebar_label: Trino HTTP Frontend
-title: Trino HTTP frontend for CLI and JDBC clients
-description: Connect the Trino CLI, JDBC driver, Python client or DBeaver to QueryFlux as if it were a Trino coordinator. Endpoints, sessions, tags and nextUri polling.
+title: Trino HTTP Frontend
+description: Trino-compatible HTTP frontend — async polling, nextUri rewriting, session headers, tags, and mixed-engine groups.
 image: img/queryflux-hero-banner.png
 ---
 # Trino HTTP

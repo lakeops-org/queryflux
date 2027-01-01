@@ -1,7 +1,7 @@
 ---
 sidebar_label: Internal analysts
-title: "Analyst access: group grants and column masks"
-description: Give analysts access to tables by group, limit rows by region and mask PII columns. Each person signs in as themselves, and an OPA or Cerbos policy decides.
+title: Analyst grants, region filters, masks
+description: Humans connect as themselves with OIDC or a static user. Policy grants tables by group, adds region row filters, and masks PII columns.
 image: img/queryflux-hero-banner.png
 ---
 

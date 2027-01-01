@@ -1,8 +1,8 @@
 ---
 sidebar_position: 3
 sidebar_label: Multi-engine lakehouse
-title: "Multi-engine lakehouse: Trino and StarRocks"
-description: "Run Trino and StarRocks on the same Iceberg tables with Docker Compose, and let QueryFlux pick the engine: Trino HTTP goes to Trino, MySQL to StarRocks."
+title: Build a multi-engine lakehouse
+description: Run Trino and StarRocks over one Iceberg catalog behind QueryFlux, and route queries to each engine by client protocol.
 image: img/queryflux-hero-banner.png
 ---
 # Build a multi-engine lakehouse

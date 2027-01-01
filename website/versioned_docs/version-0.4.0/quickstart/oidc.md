@@ -2,7 +2,7 @@
 sidebar_position: 6
 sidebar_label: OIDC with Keycloak
 title: Secure QueryFlux with Keycloak (OIDC)
-description: "Put Keycloak login in front of a SQL proxy: require a JWT on every request, limit cluster groups by user group, and choose the user that Trino sees."
+description: Require Keycloak-issued JWTs on QueryFlux, restrict cluster groups by IdP group, and choose which identity your queries run as on Trino.
 image: img/queryflux-hero-banner.png
 ---
 # Secure QueryFlux with Keycloak (OIDC)

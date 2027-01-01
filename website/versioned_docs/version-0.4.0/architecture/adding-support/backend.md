@@ -1,7 +1,6 @@
 ---
-sidebar_label: Add a Backend Engine
-title: Add a backend engine with a Rust adapter
-description: "Add a database or query engine to QueryFlux: write the Rust adapter, register it, load its config from YAML or Postgres, and describe its fields to Studio."
+title: Add a Backend Engine
+description: Step-by-step guide to adding a query backend — Rust adapter, engine registration, persistence, and Studio UI.
 image: img/queryflux-hero-banner.png
 ---
 # Adding a new backend (engine)

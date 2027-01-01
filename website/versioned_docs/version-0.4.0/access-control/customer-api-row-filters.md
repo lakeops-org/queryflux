@@ -1,7 +1,7 @@
 ---
 sidebar_label: Customer API row filters
-title: Per-tenant row filters for a customer API
-description: "Multi-tenant row-level security for an API: connect with a service account, pass the customer ID as a session parameter, and let policy add the filter."
+title: Customer API Row Filters
+description: Per-tenant row filters for a customer API — service-account identity, session params, and OPA/Cerbos predicates in the QueryFlux path.
 image: img/queryflux-hero-banner.png
 ---
 # Customer API — per-tenant row filters

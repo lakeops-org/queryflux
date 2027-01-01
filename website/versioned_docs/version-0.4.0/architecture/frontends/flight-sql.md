@@ -1,7 +1,6 @@
 ---
-sidebar_label: Arrow Flight SQL Frontend
-title: Arrow Flight SQL frontend
-description: Run queries through QueryFlux over Arrow Flight SQL and get Arrow record batches back over gRPC. Implemented RPCs, authentication and client examples.
+title: Arrow Flight SQL Frontend
+description: Arrow Flight SQL gRPC frontend — implemented RPCs, metadata passthrough, and Flight SQL client examples.
 image: img/queryflux-hero-banner.png
 ---
 # Arrow Flight SQL

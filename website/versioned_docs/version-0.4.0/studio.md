@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2
 sidebar_label: QueryFlux Studio
-title: QueryFlux Studio, the web UI for SQL routing
-description: QueryFlux Studio is a web UI for query history, clusters, routing rules, guardrails and security. How to open it, sign in and change the admin password.
+title: QueryFlux Studio
+description: Web UI for clusters, query history, routing, and admin security. Connects to the QueryFlux Admin API on port 9000.
 image: img/queryflux-hero-banner.png
 ---
 # QueryFlux Studio

@@ -1,15 +1,20 @@
 ---
 sidebar_label: Cerbos
-title: Cerbos row filters and column masks for SQL
-description: Use Cerbos policies with CEL conditions to allow or deny tables, add row filters and mask columns in SQL queries, with server auth and a local demo.
+title: Cerbos Access Control
+description: Configure Cerbos with QueryFlux — CEL policies that return the same allow/deny, row filter, and column mask model as OPA.
 image: img/queryflux-hero-banner.png
 ---
 # Cerbos provider
 
-<p class="provider-doc-hero"><img src="/img/logos/cerbos.svg" alt="Cerbos" class="provider-logo provider-logo--lg" /><span><a href="https://cerbos.dev">Cerbos</a> is an access-control provider QueryFlux can connect to.
-Grants live in Cerbos policy files (YAML, CEL conditions) you author and version outside
-QueryFlux; QueryFlux asks Cerbos on each query and enforces allow, deny, row filters, and
-column masks.</span></p>
+<p class="provider-doc-hero">
+  <img src="/img/logos/cerbos.svg" alt="Cerbos" class="provider-logo provider-logo--lg" />
+  <span>
+    <a href="https://cerbos.dev">Cerbos</a> is an access-control provider QueryFlux can connect to.
+    Grants live in Cerbos policy files (YAML, CEL conditions) you author and version outside
+    QueryFlux; QueryFlux asks Cerbos on each query and enforces allow, deny, row filters, and
+    column masks.
+  </span>
+</p>
 
 Read the [Access control overview](overview.md) first for the pipeline, identity model, and provider-agnostic config. This page covers the Cerbos wire contract, policy shape, server auth, and the runnable demo.
 

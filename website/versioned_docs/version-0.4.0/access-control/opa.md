@@ -1,15 +1,20 @@
 ---
 sidebar_label: OPA
-title: OPA row filters and column masks for SQL
-description: Use Open Policy Agent to allow or deny tables, add row filters and mask columns in SQL queries. Covers the Rego policy shape, wire format and a local demo.
+title: OPA Access Control
+description: Configure Open Policy Agent with QueryFlux — Rego decisions for allow/deny, row-filter expressions, and column mask types.
 image: img/queryflux-hero-banner.png
 ---
 # OPA provider
 
-<p class="provider-doc-hero"><img src="/img/logos/opa.svg" alt="Open Policy Agent" class="provider-logo provider-logo--lg" /><span><a href="https://www.openpolicyagent.org/">Open Policy Agent</a> (OPA) is the access-control
-provider shipped with QueryFlux. Grants live in a Rego policy bundle you author and version
-outside QueryFlux; QueryFlux asks OPA on each query and enforces allow, deny, row filters, and
-column masks.</span></p>
+<p class="provider-doc-hero">
+  <img src="/img/logos/opa.svg" alt="Open Policy Agent" class="provider-logo provider-logo--lg" />
+  <span>
+    <a href="https://www.openpolicyagent.org/">Open Policy Agent</a> (OPA) is the access-control
+    provider shipped with QueryFlux. Grants live in a Rego policy bundle you author and version
+    outside QueryFlux; QueryFlux asks OPA on each query and enforces allow, deny, row filters, and
+    column masks.
+  </span>
+</p>
 
 Read the [Access control overview](overview.md) first for the pipeline, identity model, and provider-agnostic config. This page covers the OPA wire contract, Rego shape, server auth, and the runnable demo.
 

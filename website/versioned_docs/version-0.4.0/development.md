@@ -1,8 +1,7 @@
 ---
 sidebar_position: 5
-sidebar_label: Development Guide
-title: "Development guide: build, run and test"
-description: "Build and test QueryFlux from source: prerequisites, the Python setup for sqlglot, the Makefile commands for daily work, and fixes for common setup problems."
+title: Development Guide
+description: Set up the Rust workspace, Python/sqlglot sidecar, Docker dependencies, and Makefile commands for QueryFlux development.
 image: img/queryflux-hero-banner.png
 ---
 # Development guide

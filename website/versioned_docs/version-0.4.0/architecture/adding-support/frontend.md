@@ -1,7 +1,6 @@
 ---
-sidebar_label: Add a Frontend Protocol
-title: "Add a frontend: a new client protocol in Rust"
-description: "Let clients reach QueryFlux over a new wire or HTTP protocol: write the listener, build the session context, call the shared dispatch and add routing."
+title: Add a Frontend Protocol
+description: Step-by-step guide to adding a new client protocol listener, dispatch integration, and routing in QueryFlux.
 image: img/queryflux-hero-banner.png
 ---
 # Adding a new frontend (client protocol)

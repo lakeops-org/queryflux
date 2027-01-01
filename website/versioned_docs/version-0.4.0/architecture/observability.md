@@ -1,7 +1,6 @@
 ---
-sidebar_label: Observability
-title: "Observability: Prometheus metrics, Admin API"
-description: "Reference for QueryFlux monitoring: the main Prometheus metrics and labels, the panels of the Grafana dashboard, query history in Studio and the Admin API."
+title: Observability
+description: Prometheus metrics, Grafana dashboards, QueryFlux Studio, and the Admin REST API for operational visibility.
 image: img/queryflux-hero-banner.png
 ---
 # Observability

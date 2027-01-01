@@ -1,8 +1,8 @@
 ---
 sidebar_position: 4
 sidebar_label: Prometheus & Grafana
-title: Monitor with Prometheus and Grafana
-description: Scrape QueryFlux metrics with Prometheus, open the bundled Grafana dashboard and watch query rate, latency and errors while you send queries to Trino.
+title: Monitor with Prometheus & Grafana
+description: Scrape QueryFlux metrics with Prometheus and watch query rate, latency, and errors on the bundled Grafana dashboard.
 image: img/queryflux-hero-banner.png
 ---
 # Monitor with Prometheus & Grafana
