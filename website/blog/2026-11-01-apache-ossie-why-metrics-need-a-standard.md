@@ -1,6 +1,7 @@
 ---
 slug: apache-ossie-why-metrics-need-a-standard
 title: "Revenue has three definitions. Your agent picked a fourth."
+seo_title: What is Apache Ossie? A standard for metrics
 description: Apache Ossie is an open specification for metric definitions. Why BI tools, semantic layers and AI agents need it, and how it fits with Iceberg and QueryFlux.
 authors: [amit]
 tags: [Vision]

@@ -1,6 +1,7 @@
 ---
-title: Auth & Authorization Design
-description: Authentication providers, authorization policies, backend identity resolution, and the two-credential security model.
+sidebar_label: Auth & Authorization Design
+title: Authentication and authorization design
+description: "Design notes on QueryFlux security: service and per-user credentials for each cluster, OIDC and LDAP sign-in, OpenFGA checks and backend identity modes."
 image: img/queryflux-hero-banner.png
 ---
 # QueryFlux Auth/AuthZ Design

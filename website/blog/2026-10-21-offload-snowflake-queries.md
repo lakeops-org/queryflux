@@ -1,7 +1,9 @@
 ---
 slug: offload-snowflake-queries
 title: "Offload Snowflake queries without changing clients"
-description: Point Snowflake clients at QueryFlux, keep heavy work on Snowflake, and offload the rest to Trino or StarRocks — no dashboard or notebook rewrites.
+seo_title: Offload Snowflake queries to Trino or StarRocks
+description: Cut Snowflake warehouse time by sending dashboards and small lookups to Trino or StarRocks on Iceberg, while Snowflake clients keep their drivers and SQL.
+summary: Point Snowflake clients at QueryFlux, keep heavy work on Snowflake, and offload the rest to Trino or StarRocks — no dashboard or notebook rewrites.
 authors: [amit]
 tags: [Guides]
 keywords:

@@ -1,7 +1,7 @@
 ---
 sidebar_label: Session replay & guardrails
-title: Session replay and guardrails
-description: What QueryFlux stores for each agent query, how to replay a full session from history, and where guardrail decisions show up.
+title: Replay AI agent SQL sessions and guardrails
+description: See which fields QueryFlux stores for each AI agent query, replay a whole conversation from query history, and find the guardrail decisions on every step.
 image: img/queryflux-hero-banner.png
 ---
 

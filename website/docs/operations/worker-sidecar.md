@@ -1,6 +1,7 @@
 ---
-title: Add a worker as a sidecar
-description: Run a QueryFlux worker inside each application pod, so the application connects to localhost and never holds engine endpoints or credentials.
+sidebar_label: Add a worker as a sidecar
+title: Run a worker as a Kubernetes sidecar
+description: Run a QueryFlux worker inside each application pod, so the app connects to localhost and never holds the endpoints or credentials of your query engines.
 image: img/queryflux-hero-banner.png
 ---
 

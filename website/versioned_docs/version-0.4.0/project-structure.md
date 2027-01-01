@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Project Structure
-description: QueryFlux repository layout — Rust workspace crates, Studio UI, Docker examples, and documentation directories.
+sidebar_label: Project Structure
+title: "Project structure: repository and Rust crates"
+description: "A map of the QueryFlux repository: what each Rust crate is responsible for, and where to find the examples, Docker files, Helm chart, dashboards and docs."
 image: img/queryflux-hero-banner.png
 ---
 # Project structure
@@ -33,7 +34,7 @@ queryflux/
 │   ├── test/                     # E2E stack (`docker-compose.test.yml`, fakesnow)
 │   ├── fixtures/                 # SQL init, TPCH helpers, test data seeds
 │   └── queryflux/                # QueryFlux container build
-├── website/                      # Docusaurus documentation site
+├── website/                      # Documentation site
 ├── grafana/                      # Dashboards & provisioning
 ├── prometheus/                   # Example scrape config (host-oriented)
 └── .github/workflows/            # CI (tests, benchmarks, images, etc.)
@@ -68,4 +69,4 @@ Authoritative workspace membership is **`Cargo.toml`** `[workspace] members`.
 | `examples/` | **Self-contained** compose files; run from each subdirectory |
 | `docker/` | Compose for **repo development** (`make env` / `make test-e2e`) and **Dockerfile** trees |
 | `grafana/` · `prometheus/` | Dashboards and sample Prometheus config |
-| `website/` | Docusaurus documentation site; edit **`website/docs/`** for published content |
+| `website/` | Documentation site; edit **`website/docs/`** for published content |

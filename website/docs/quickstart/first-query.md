@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
 sidebar_label: Route your first query
-title: Route your first query
-description: Start QueryFlux, Trino, Postgres, and Studio with Docker Compose, send SQL through the proxy, and find the query in Studio.
+title: Route your first query through a Trino proxy
+description: Start QueryFlux, Trino, Postgres and Studio with Docker Compose, send SQL through the proxy with the Trino CLI, and find the query in the query history.
 image: img/queryflux-hero-banner.png
 ---
 # Route your first query

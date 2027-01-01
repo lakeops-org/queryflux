@@ -1,6 +1,7 @@
 ---
-title: Sizing for high query rates
-description: Size control-plane replicas, connection pools, and Postgres for a target query rate, and the metrics that show a fleet running out of headroom.
+sidebar_label: Sizing for high query rates
+title: Sizing the SQL proxy for high query rates
+description: Size control-plane replicas, connection pools and Postgres for the query rate you expect, and learn which metrics show that a fleet is running out of room.
 image: img/queryflux-hero-banner.png
 ---
 

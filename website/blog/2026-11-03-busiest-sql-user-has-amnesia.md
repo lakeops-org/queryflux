@@ -1,7 +1,9 @@
 ---
 slug: busiest-sql-user-has-amnesia
 title: "Your busiest SQL user has amnesia"
-description: One question, 13 tool calls, and four confident zeros. We followed an agent-shaped session through QueryFlux to see what really happens after someone asks.
+seo_title: What an AI agent session looks like in SQL
+description: "We acted out an AI agent session against QueryFlux: one question, 13 tool calls, four confident wrong answers, and a guardrail that got in the agent's way."
+summary: One question, 13 tool calls, and four confident zeros. We followed an agent-shaped session through QueryFlux to see what really happens after someone asks.
 authors: [amit]
 tags: [Vision]
 keywords:

@@ -1,6 +1,7 @@
 ---
-title: Worker mode design
-description: How QueryFlux workers take config, capacity limits and query history from a control plane — the protocol, failure behavior, and the decisions behind it.
+sidebar_label: Worker mode design
+title: "Worker mode design: control plane and workers"
+description: "How QueryFlux workers get config, capacity limits and query history from a control plane: the protocol, what happens on failure, and why it works this way."
 image: img/queryflux-hero-banner.png
 ---
 

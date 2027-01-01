@@ -1,7 +1,9 @@
 ---
 slug: your-llm-speaks-postgres
 title: "Your LLM speaks Postgres. Your engines don't."
-description: We ran 20 SQL idioms models love on Trino, DuckDB, ClickHouse and StarRocks. Translation fixed most errors and added new wrong answers that raise no error.
+seo_title: LLM-generated SQL on Trino, DuckDB, ClickHouse
+description: We ran 20 SQL idioms that LLMs like to write on Trino, DuckDB, ClickHouse and StarRocks. Translation fixed most errors and added silent wrong answers.
+summary: We ran 20 SQL idioms models love on Trino, DuckDB, ClickHouse and StarRocks. Translation fixed most errors and added new wrong answers that raise no error.
 authors: [amit]
 tags: [Vision]
 keywords:

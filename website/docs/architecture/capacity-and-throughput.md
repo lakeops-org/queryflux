@@ -1,6 +1,7 @@
 ---
-title: Capacity and throughput
-description: How maxRunningQueries holds across replicas and workers, what each admission costs, and how the shared limit stays cheap at high rates.
+sidebar_label: Capacity and throughput
+title: "Global query limits: capacity and throughput"
+description: How one maxRunningQueries limit holds across replicas and workers, what each admission costs, and why the shared limit stays cheap at high query rates.
 image: img/queryflux-hero-banner.png
 ---
 

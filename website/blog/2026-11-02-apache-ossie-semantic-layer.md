@@ -1,6 +1,7 @@
 ---
 slug: apache-ossie-semantic-layer
 title: "Teach agents your metrics, not your joins"
+seo_title: Apache Ossie semantic layer for agent SQL
 description: Agent SQL can run, look right and be off by 2x. How ossiec compiles Apache Ossie metrics into correct SQL on six engines, and why QueryFlux is where they run.
 authors: [amit]
 tags: [Vision]

@@ -1,7 +1,9 @@
 ---
 slug: agents-sql-not-keys
 title: "Give agents SQL, not the keys to every engine"
-description: Put AI agents behind QueryFlux — one MCP or SQL endpoint with routing, guardrails, impersonation, and a record of every query.
+seo_title: Give AI agents SQL access without engine keys
+description: How to give AI agents database access through one MCP or SQL endpoint, with their own capacity, guardrails, per-user identity and a record of each query.
+summary: Put AI agents behind QueryFlux — one MCP or SQL endpoint with routing, guardrails, impersonation, and a record of every query.
 authors: [amit]
 tags: [Guides]
 keywords:

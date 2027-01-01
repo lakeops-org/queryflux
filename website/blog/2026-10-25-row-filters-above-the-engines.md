@@ -1,7 +1,9 @@
 ---
 slug: row-filters-above-the-engines
 title: "Put the row filter above the engines"
-description: Guardrails shape SQL. Row filters and column masks decide what leaves the warehouse — once, in the proxy, for every client and every engine behind QueryFlux.
+seo_title: Row-level security across many SQL engines
+description: Row filters in the application protect only that application. How to apply row filters and column masks once, in a SQL proxy, for every client and engine.
+summary: Guardrails shape SQL. Row filters and column masks decide what leaves the warehouse — once, in the proxy, for every client and every engine behind QueryFlux.
 authors: [amit]
 tags: [Guides]
 keywords:

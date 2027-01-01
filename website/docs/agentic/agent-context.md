@@ -1,7 +1,7 @@
 ---
 sidebar_label: Setting agent context
-title: Set agent context
-description: Attach agent id, conversation, and step to every query with HTTP headers, SQL session parameters, or MCP tool arguments.
+title: Set AI agent context on SQL queries
+description: Attach an agent ID, conversation, step and tool call to every SQL query, using HTTP headers, session parameters over MySQL or PostgreSQL, or MCP arguments.
 image: img/queryflux-hero-banner.png
 ---
 

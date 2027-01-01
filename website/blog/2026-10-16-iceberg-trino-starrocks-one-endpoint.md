@@ -1,7 +1,8 @@
 ---
 slug: iceberg-trino-starrocks-one-endpoint
 title: "One endpoint for Iceberg on Trino and StarRocks"
-description: Run Trino and StarRocks on the same Iceberg tables behind one QueryFlux SQL endpoint — route BI and notebooks without client rewrites.
+description: Run Trino and StarRocks on the same Iceberg tables behind one SQL endpoint, and route BI dashboards and notebooks to the right engine without changing them.
+summary: Run Trino and StarRocks on the same Iceberg tables behind one QueryFlux SQL endpoint — route BI and notebooks without client rewrites.
 authors: [amit]
 tags: [Guides]
 keywords:

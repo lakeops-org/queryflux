@@ -1,6 +1,7 @@
 ---
-title: Routing & Cluster Groups
-description: Router chain, routingFallback, cluster groups, load-balancing strategies, concurrency limits, and proxy-side queueing.
+sidebar_label: Routing & Cluster Groups
+title: SQL query routing and load balancing
+description: Route SQL queries by protocol, header, regex, tags or a Python script, then balance them across the clusters of a group with limits, queues and health checks.
 image: img/queryflux-hero-banner.png
 ---
 # Routing, cluster groups, and clusters

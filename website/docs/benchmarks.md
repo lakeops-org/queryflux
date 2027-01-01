@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Proxy and capacity benchmarks
-description: QueryFlux benchmarks — proxy overhead against mock backends (~0.1 ms p50) and per feature, and the capacity admission benchmark for shared maxRunningQueries leases.
+sidebar_label: Proxy and capacity benchmarks
+title: SQL proxy latency and capacity benchmarks
+description: How much latency QueryFlux adds to a query, in total and for each feature, against mock backends, and what a shared maxRunningQueries limit costs.
 image: img/queryflux-hero-banner.png
 ---
 

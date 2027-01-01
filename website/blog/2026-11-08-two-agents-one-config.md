@@ -1,6 +1,7 @@
 ---
 slug: two-agents-one-config
 title: "Two agents edited the same config. Both got a 200."
+seo_title: Stop AI agents from overwriting shared config
 description: Agents now operate the data stack too. We gave two of them QueryFlux admin tokens, let them edit the same group, and watched one quietly undo the other.
 authors: [amit]
 tags: [Guides]
