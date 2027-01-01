@@ -218,7 +218,7 @@ export default function HomeHero(): ReactNode {
               <dd>client protocols, incl. MCP</dd>
             </div>
             <div>
-              <dt>8 routers</dt>
+              <dt>7 routers</dt>
               <dd>protocol → Python</dd>
             </div>
           </dl>

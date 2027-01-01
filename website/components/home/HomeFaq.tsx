@@ -21,12 +21,12 @@ const FAQS: Faq[] = [
   {
     q: "Which engines and clients does it work with?",
     plain:
-      "Clients connect over Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL or MCP. Queries run on Trino, DuckDB, StarRocks, ClickHouse, Athena and MySQL, and through ADBC on Snowflake, BigQuery, Databricks, Redshift, PostgreSQL and more.",
+      "Clients connect over Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL or MCP. Queries run on Trino, DuckDB, StarRocks, ClickHouse and Athena, and through ADBC on Snowflake, BigQuery, Databricks, Redshift, PostgreSQL, MySQL and more.",
     a: (
       <>
         Clients connect over Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL or MCP.
-        Queries run on Trino, DuckDB, StarRocks, ClickHouse, Athena and MySQL, and through ADBC on
-        Snowflake, BigQuery, Databricks, Redshift, PostgreSQL and more.
+        Queries run on Trino, DuckDB, StarRocks, ClickHouse and Athena, and through ADBC on
+        Snowflake, BigQuery, Databricks, Redshift, PostgreSQL, MySQL and more.
       </>
     ),
   },
@@ -84,8 +84,8 @@ const FAQS: Faq[] = [
   {
     q: "Where does it run?",
     plain:
-      "In your environment. QueryFlux is Apache-2.0 open source: run it with Docker or Helm, as one proxy, a set of replicas, or workers next to your applications.",
-    a: "In your environment. QueryFlux is Apache-2.0 open source: run it with Docker or Helm, as one proxy, a set of replicas, or workers next to your applications.",
+      "In your environment. QueryFlux is Apache-2.0 open source: run it with Docker or Helm, as one proxy or a set of replicas. Workers next to your applications are coming in 0.5.0.",
+    a: "In your environment. QueryFlux is Apache-2.0 open source: run it with Docker or Helm, as one proxy or a set of replicas. Workers next to your applications are coming in 0.5.0.",
   },
   {
     q: "How much latency does it add?",

@@ -262,17 +262,19 @@ export default function Navbar() {
       document.body.style.overflow = "visible";
     };
   }, [drawerRendered, shown]);
-  // Escape closes the drawer and returns focus to the button that opened it.
+  // Closing the drawer returns focus to the button that opened it.
+  const close = useCallback(() => {
+    setShown(false);
+    toggleRef.current?.focus();
+  }, []);
   useEffect(() => {
     if (!shown) return undefined;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setShown(false);
-      toggleRef.current?.focus();
+      if (event.key === "Escape") close();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [shown]);
+  }, [shown, close]);
   useBackToClose(
     shown,
     useCallback(() => setShown(false), [])
@@ -335,7 +337,7 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-      <div role="presentation" className="navbar-sidebar__backdrop" onClick={toggle} />
+      <div role="presentation" className="navbar-sidebar__backdrop" onClick={close} />
       {drawerRendered && (
         <div className="layout-navbar-sidebar navbar-sidebar">
           <div className="navbar-sidebar__brand">
@@ -344,7 +346,7 @@ export default function Navbar() {
               type="button"
               aria-label="Close navigation bar"
               className="clean-btn navbar-sidebar__close"
-              onClick={toggle}
+              onClick={close}
             >
               <CloseIcon />
             </button>

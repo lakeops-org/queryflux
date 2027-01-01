@@ -38,7 +38,7 @@ function OpenPanelInit() {
     });
     if (isLocalDev) {
       console.info(
-        "[OpenPanel] Local dev: add %s to your project CORS allowlist in the OpenPanel dashboard (Settings). Browser tracking uses clientId only — not clientSecret.",
+        "[OpenPanel] Add %s to the allowed origins in the OpenPanel dashboard.",
         window.location.origin
       );
     }

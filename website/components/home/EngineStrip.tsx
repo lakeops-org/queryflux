@@ -16,7 +16,7 @@ const ENGINES = [
   "StarRocks",
   "Athena",
   "ClickHouse",
-  "MySQL",
+  "MySQL (ADBC)",
   "Snowflake (ADBC)",
   "Databricks (ADBC)",
   "BigQuery (ADBC)",

@@ -41,10 +41,10 @@ const CARDS: Card[] = [
   },
   {
     title: "One limit across the whole fleet",
-    tag: "capacity quotas · fair queueing",
+    tag: "capacity quotas · fair queueing in 0.5.0",
     body: (
       <>
-        A cluster’s concurrency limit holds across every replica and worker. Queries that have to
+        A cluster’s concurrency limit holds across every replica. From 0.5.0, queries that have to
         wait are served first come, first served: in our capacity benchmark, waits dropped from 3–14
         s to about 0.1 s at p99.
       </>
@@ -53,7 +53,7 @@ const CARDS: Card[] = [
   },
   {
     title: "A worker next to every app",
-    tag: "worker mode · Helm",
+    tag: "worker mode · coming in 0.5.0",
     body: (
       <>
         Run one proxy, a set of replicas, or a QueryFlux worker beside each application, as a

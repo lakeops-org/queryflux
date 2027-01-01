@@ -65,23 +65,22 @@ const PHASES: PhaseMeta[] = [
     label: "Ask",
     caption: "The agent asks over MCP",
     detail:
-      "The AI agent calls queryflux.run_query — one endpoint, no warehouse credentials on the client.",
+      "The AI agent calls the execute_query tool: one endpoint, and no warehouse credentials on the client.",
   },
   {
     id: "guardrails",
     ms: 2200,
     label: "Guardrails",
-    caption: "Guardrails check the query first",
+    caption: "Guardrails check the query",
     detail:
-      "Read-only, row limits, and policy checks run in QueryFlux — agents cannot talk their way around them.",
+      "Read-only mode, row limits and policy checks run in QueryFlux, before the query reaches an engine.",
   },
   {
     id: "translate",
     ms: 3200,
     label: "Translate",
     caption: "Dialect translation",
-    detail:
-      "sqlglot rewrites Trino-shaped SQL for DuckDB — date_add becomes interval arithmetic before dispatch.",
+    detail: "sqlglot rewrites Trino SQL for DuckDB: here, date_add becomes interval arithmetic.",
   },
   {
     id: "route",
@@ -97,15 +96,14 @@ const PHASES: PhaseMeta[] = [
     label: "Cache",
     caption: "Result cache lookup",
     detail:
-      "Deterministic repeats can hit the result cache. This query misses — so it continues to the engine.",
+      "Deterministic repeats can hit the result cache. This one misses, so it continues to the engine.",
   },
   {
     id: "engine",
     ms: 2600,
     label: "Engine",
     caption: "Isolated DuckDB scratchpad",
-    detail:
-      "DuckDB gives the agent a dedicated analytical pad — query and verify locally without leaning on shared warehouses.",
+    detail: "DuckDB runs the agent's query away from the shared warehouses.",
   },
   {
     id: "trail",
@@ -113,7 +111,7 @@ const PHASES: PhaseMeta[] = [
     label: "Trail",
     caption: "Studio keeps the trail",
     detail:
-      "12,480 rows in 48 ms — with route, guards, translation, and agent context ready to replay.",
+      "12,480 events, answered in 48 ms. The route, guardrails, translation and agent context are ready to replay.",
   },
   {
     id: "hold",
@@ -121,7 +119,7 @@ const PHASES: PhaseMeta[] = [
     label: "Trail",
     caption: "Studio keeps the trail",
     detail:
-      "12,480 rows in 48 ms — with route, guards, translation, and agent context ready to replay.",
+      "12,480 events, answered in 48 ms. The route, guardrails, translation and agent context are ready to replay.",
   },
 ];
 
@@ -312,14 +310,13 @@ export default function HomeAgentFlow(): ReactNode {
   const [phaseIndex, setPhaseIndex] = useState(reduced ? REST_INDEX : 0);
   const [engineTick, setEngineTick] = useState(0);
   // With reduced motion the diagram rests on the "trail" phase, and the loop
-  // resumes from there if motion is allowed again.
+  // resumes from there if motion is allowed again. The step buttons still work.
   const [prevReduced, setPrevReduced] = useState(reduced);
   if (reduced !== prevReduced) {
     setPrevReduced(reduced);
     if (reduced) setPhaseIndex(REST_INDEX);
   }
-  const shownIndex = reduced ? REST_INDEX : phaseIndex;
-  const phase = PHASES[shownIndex];
+  const phase = PHASES[phaseIndex];
   const pickIndex = ENGINE_DEFS.findIndex((e) => e.id === PICK);
 
   const duckLogo = "/img/engines/duckdb.png";
@@ -422,7 +419,7 @@ export default function HomeAgentFlow(): ReactNode {
   const activeEngine =
     phase.id === "route" && !routingSettled ? engineTick % engines.length : pickIndex;
 
-  const showAnswer = phase.id === "trail" || phase.id === "hold" || reduced;
+  const showAnswer = phase.id === "trail" || phase.id === "hold";
   const showTranslate = phase.id === "translate";
   const linesActive = phaseAtOrAfter("route", phase.id);
 
@@ -440,8 +437,8 @@ export default function HomeAgentFlow(): ReactNode {
 
   const showEngineFlow = phase.id === "engine";
 
-  const proxyLit = phase.id !== "ask" || reduced;
-  const agentLit = phase.id === "ask" || phase.id === "trail" || phase.id === "hold" || reduced;
+  const proxyLit = phase.id !== "ask";
+  const agentLit = phase.id === "ask" || phase.id === "trail" || phase.id === "hold";
 
   const sqlLabel =
     phase.id === "ask"
@@ -740,11 +737,11 @@ export default function HomeAgentFlow(): ReactNode {
         </ul>
       </div>
 
-      <div className={styles.diagramCaption} aria-live="polite">
+      <div className={styles.diagramCaption}>
         <ol className={styles.diagramSteps} aria-label="QueryFlux feature steps">
           {STEP_BOXES.map((p, i) => {
             const active = phase.id === p.id || (phase.id === "hold" && p.id === "trail");
-            const done = !active && (phase.id === "hold" || i < shownIndex);
+            const done = !active && (phase.id === "hold" || i < phaseIndex);
             return (
               <li key={p.id}>
                 <button

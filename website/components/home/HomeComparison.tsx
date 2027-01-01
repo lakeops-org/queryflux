@@ -83,8 +83,7 @@ export default function HomeComparison(): ReactNode {
                   A control plane in front of your engines
                 </Heading>
                 <p className={styles.taxAfterSub}>
-                  Topology becomes config, not code. Add an engine, change a rule, or swap a backend
-                  without touching a single client.
+                  Add an engine, change a rule, or swap a backend without touching a single client.
                 </p>
               </div>
               <ul className={styles.taxAfterList}>

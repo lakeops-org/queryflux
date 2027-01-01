@@ -21,7 +21,7 @@ const PILLARS: Pillar[] = [
   },
   {
     title: "Contain",
-    body: "Cap running queries per engine across every replica and worker, and queue the rest. Block writes, cap rows, require a WHERE clause on chosen tables, and apply row filters and column masks from OPA or Cerbos.",
+    body: "Cap running queries per engine across every replica, and queue the rest. Block writes, cap rows, require a WHERE clause on chosen tables, and apply row filters and column masks from OPA or Cerbos.",
     basis: "Capacity limits · guardrails · access control",
     to: "/docs/architecture/guardrails",
   },
