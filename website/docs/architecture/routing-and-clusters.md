@@ -37,12 +37,13 @@ Configured under `routers:` in YAML (`queryflux_core::config::RouterConfig`). Wi
 |--------|----------|
 | `protocolBased` | Maps the active frontend (`trinoHttp`, `postgresWire`, `mysqlWire`, `flightSql`, `clickhouseHttp`) to a group name. |
 | `header` | Matches a header value to a group (useful for Trino HTTP and similar). |
+| `userGroup` | Maps a username to a group (`userToGroup`). It uses the authenticated user when authentication is on. |
 | `queryRegex` | Ordered rules: first regex match on the SQL text wins. |
 | `tags` | Routes based on query tags attached to the session. Each rule specifies one or more tag key/value conditions (AND logic); first matching rule wins. See [Tags router](#tags-router-tags) below. |
 | `pythonScript` | Embedded or file-backed Python `route(query, ctx)` returning a group name or `None`. See [Python script router](#python-script-router-pythonscript) below. |
 | `compound` | Multiple conditions combined with `all` (AND) or `any` (OR). Supported condition types: `protocol`, `header` (name + value), `user`, `clientTag`, `queryRegex`. |
 
-All six router types are implemented. Unknown `type` values in config are skipped at startup with a warning.
+All seven router types are implemented. Unknown `type` values in config are skipped at startup with a warning.
 
 ## Tags router (`tags`)
 
