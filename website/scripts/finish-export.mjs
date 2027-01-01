@@ -5,7 +5,8 @@
 //   - the latest release by number     /docs/0.4.0/studio -> /docs/studio
 //   - docs that moved                  see MOVED_DOCS
 // Also moves the Markdown version of each page next to it (markdown/docs/intro.md -> docs/intro.md),
-// and removes _not-found, a copy of the 404 page under a URL of its own.
+// and removes _not-found, a copy of the 404 page under a URL of its own, and static/, which Next.js
+// copies although the site serves public/.
 //
 // Usage: node scripts/finish-export.mjs [--dir out]
 import {
@@ -87,7 +88,7 @@ for (const [from, to] of redirects) {
 cpSync(path.join(dir, "markdown"), dir, { recursive: true });
 rmSync(path.join(dir, "markdown"), { recursive: true });
 
-for (const name of ["_not-found", "_not-found.html", "_not-found.txt"]) {
+for (const name of ["_not-found", "_not-found.html", "_not-found.txt", "static"]) {
   rmSync(path.join(dir, name), { recursive: true, force: true });
 }
 console.log(`✓ ${redirects.size} redirects`);

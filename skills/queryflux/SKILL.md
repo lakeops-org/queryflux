@@ -39,7 +39,7 @@ queryflux:
       enabled: true
       port: 8080
   persistence:
-    type: inMemory # postgres for query history and more than one replica
+    type: inMemory # postgres keeps query history across restarts, and allows more than one replica
   adminApi:
     port: 9000
 
@@ -72,7 +72,7 @@ routingFallback: trino-default
 ```
 
 - Frontends: `trinoHttp`, `postgresWire`, `mysqlWire`, `snowflakeHttp`, `flightSql`, `mcp`.
-- Router types: `protocolBased`, `header`, `tags`, `queryRegex`, `compound`, `pythonScript`. Details: https://queryflux.dev/docs/architecture/routing-and-clusters.md
+- Router types: `protocolBased`, `header`, `userGroup`, `tags`, `queryRegex`, `compound`, `pythonScript`. Details: https://queryflux.dev/docs/architecture/routing-and-clusters.md
 - Every key with its default: https://queryflux.dev/docs/configuration.md
 - QueryFlux doesn't expand environment variables in `config.yaml`. Never commit a file with real credentials in it.
 
@@ -98,7 +98,7 @@ curl -s http://localhost:9000/health
 curl -X POST http://localhost:8080/v1/statement -H "X-Trino-User: dev" -d "SELECT 42"
 ```
 
-Studio, the web UI, is a separate image, `ghcr.io/lakeops-org/queryflux-studio`. Start it with `ADMIN_API_URL` set to an address where it can reach the admin port, and publish port 3000. Examples: https://queryflux.dev/docs/installation/docker.md. In a container, an engine's `endpoint` must be an address the container can reach, not `localhost`.
+Studio, the web UI, is a separate image, `ghcr.io/lakeops-org/queryflux-studio`. Start it with `ADMIN_API_URL` set to an address where it can reach the admin port, and publish port 3000. Examples: https://queryflux.dev/docs/installation/docker.md. In a container, an engine's `endpoint` must be an address the container can reach, not `localhost`. If the engine runs in Docker too, add `--network` with its network's name.
 
 ## Connect an AI agent
 

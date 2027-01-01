@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Checks that everything the exported site links to exists: pages, #anchors, images, scripts and
-// stylesheets on every page, and the links in the feeds, llms.txt and the Markdown versions of pages. Links must lead to the
-// page itself and not to a redirect, and redirects must lead to a page. External links are not
-// requested. Every page must also have a Content-Security-Policy that allows its inline scripts.
+// Checks the exported site: links, #anchors, images, scripts and stylesheets on every page, the
+// links in the feeds, llms.txt and the .md pages, and each page's Content-Security-Policy. Links must
+// not go through a redirect. External links are not requested.
 //
 // Usage: node scripts/site-check.mjs [--dir out]
 import { createHash } from "node:crypto";
