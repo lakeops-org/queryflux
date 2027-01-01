@@ -1,6 +1,7 @@
 ---
 slug: ossie-iceberg-playbook
 title: "Iceberg didn't win because it was a file format"
+seo_title: Apache Ossie and the Iceberg path to a standard
 description: Apache Ossie is retracing Iceberg's path to an open standard. Iceberg won on defined behavior and many implementations. Here's why we built ossiec.
 authors: [amit]
 tags: [Vision]

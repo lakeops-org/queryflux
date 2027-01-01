@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2
 sidebar_label: Roles reference
-title: Configuration by role
-description: Every config key for each QueryFlux role (standalone, control plane, worker, hub), with its default and the rules queryflux validate checks.
+title: "Configuration by role: every config key"
+description: Every config key for each QueryFlux role (standalone, control plane, worker and hub), with its default value and the rules that queryflux validate checks.
 image: img/queryflux-hero-banner.png
 ---
 # Configuration by role

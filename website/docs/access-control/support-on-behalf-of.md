@@ -1,7 +1,7 @@
 ---
 sidebar_label: Support on-behalf-of
-title: Support — query on behalf of an account
-description: A support agent authenticates as themselves, passes a verified account_id, and policy returns a row filter plus masked payment fields.
+title: "Support access: query on behalf of an account"
+description: "Let support agents query one customer account at a time: the agent signs in, the app passes the account ID, and policy adds the row filter and masks."
 image: img/queryflux-hero-banner.png
 ---
 

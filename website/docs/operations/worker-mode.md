@@ -1,6 +1,7 @@
 ---
-title: Worker mode
-description: Run QueryFlux workers next to your applications. They take config, capacity limits and query history from a control plane and never connect to the database.
+sidebar_label: Worker mode
+title: "Worker mode: run the proxy next to your app"
+description: Run QueryFlux workers next to your applications. They get config, limits and query history from a control plane and never connect to its Postgres database.
 image: img/queryflux-hero-banner.png
 ---
 

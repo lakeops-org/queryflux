@@ -1,6 +1,7 @@
 ---
-title: Adapters, proxies, and the ecosystem
-description: Why QueryFlux is a SQL adapter rather than a fork of Nginx, Envoy, or ProxySQL, and how it composes with existing gateways.
+sidebar_label: Adapters, proxies, and the ecosystem
+title: "SQL adapter or proxy: Envoy, Nginx, ProxySQL"
+description: Why QueryFlux is a SQL adapter and not a fork of Nginx, Envoy or ProxySQL, which work each of them does well, and how to run it together with a gateway.
 image: img/queryflux-hero-banner.png
 ---
 

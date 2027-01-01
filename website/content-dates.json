@@ -1,0 +1,562 @@
+{
+  "blog/2026-10-07-why-queryflux.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "d6b4d7cae0b2b26a171de58fd63f0aa88d36d7a9"
+  },
+  "blog/2026-10-12-agents-sql-not-keys.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "4f939c1d57a436be6085a0770f1befae940ae7d7"
+  },
+  "blog/2026-10-16-iceberg-trino-starrocks-one-endpoint.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "700c01df47b3c905994c0e52a3251617b9da88e4"
+  },
+  "blog/2026-10-21-offload-snowflake-queries.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "0ea26d5995b864b09595fea3803bfe419ba8bee9"
+  },
+  "blog/2026-10-25-row-filters-above-the-engines.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "90f17a874012c5a157e8fdac87a0043d04788e9b"
+  },
+  "blog/2026-11-01-apache-ossie-why-metrics-need-a-standard.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "0177a19d3e1fc786a8df7a9824c05548be79b4b3"
+  },
+  "blog/2026-11-02-apache-ossie-semantic-layer.md": {
+    "date": "2026-11-10T10:21:20Z",
+    "blob": "d8390fc1e2903246dd69976cf6d579d0ba5fd463"
+  },
+  "blog/2026-11-03-busiest-sql-user-has-amnesia.md": {
+    "date": "2026-11-10T10:21:20Z",
+    "blob": "e8965872806638760c65704e07fa4fa76a2b5b1d"
+  },
+  "blog/2026-11-05-your-llm-speaks-postgres.md": {
+    "date": "2026-11-10T10:21:20Z",
+    "blob": "d3a88def03b7569f5f8fd095294b9befffe2b01f"
+  },
+  "blog/2026-11-08-two-agents-one-config.md": {
+    "date": "2026-11-10T10:21:20Z",
+    "blob": "f27505a080f28731f3a1d54d18a8932be8fb11b8"
+  },
+  "blog/2026-11-10-ossie-iceberg-playbook.md": {
+    "date": "2026-11-10T10:21:20Z",
+    "blob": "447aa3688b0777d478ff9a4ea27a77af3b5cbeab"
+  },
+  "blog/2026-11-30-agent-context-ontology.md": {
+    "date": "2026-11-30T08:53:11Z",
+    "blob": "32c34891ec019d28861f3a7abafbe3b6d60bc0d7"
+  },
+  "docs/access-control/cerbos.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "1ef21abbdee82b0535ccb5998fa7493ad548d902"
+  },
+  "docs/access-control/customer-api-row-filters.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "f2206fb80089462d02ff6dd45314b00dbe712824"
+  },
+  "docs/access-control/internal-analysts.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "ac206509ee575d5a6ce5d2c3004b426b056403e0"
+  },
+  "docs/access-control/opa.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "1e1cac5e7e7d3323b8140b4aca9efd12e5476411"
+  },
+  "docs/access-control/overview.md": {
+    "date": "2026-11-02T19:22:53Z",
+    "blob": "32398406ef842d11a0d390cb216b1c3c38d78816"
+  },
+  "docs/access-control/support-on-behalf-of.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "f3775d80765c14aa27bcc7804a5102fe06450157"
+  },
+  "docs/agentic/agent-context.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "de0451a7b6fc738de6666c8da9edb2ad67e54f36"
+  },
+  "docs/agentic/overview.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "b7200fc81a625dd00c4b710e1c1fd8ba3163281d"
+  },
+  "docs/agentic/session-replay.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "fa252796decc456f9fdb1cc482e479538b324d70"
+  },
+  "docs/architecture/adapters-proxies-and-ecosystem.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "f2e05cf38fba911e9a7b6cc8514f3158a84b5f93"
+  },
+  "docs/architecture/adding-support/backend.md": {
+    "date": "2026-09-10T17:01:28Z",
+    "blob": "ad74993fdb12309079b443ce457bb40f1c958c1f"
+  },
+  "docs/architecture/adding-support/frontend.md": {
+    "date": "2026-09-10T17:01:28Z",
+    "blob": "c2aa2ece9916013c3c99eeac9a2e639d07ec66dc"
+  },
+  "docs/architecture/adding-support/overview.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "8fd99db064e7257fab54c5c0a44ab594398c3ad3"
+  },
+  "docs/architecture/auth-authz-design.md": {
+    "date": "2026-08-24T10:01:14Z",
+    "blob": "dbe78abfb931b3a9d290f3ae468d0c104e80ddbd"
+  },
+  "docs/architecture/caching.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "275e4748f56047a2c4c8988a930ea08231f54bb1"
+  },
+  "docs/architecture/capacity-and-throughput.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "bd09349aca732d4e0e6296a7bc05a65750968901"
+  },
+  "docs/architecture/catalog-integration.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "45602f36833ecf9f1f290ad4760f9f3e325b58f2"
+  },
+  "docs/architecture/cluster-variants-and-health.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "02e3891cde1644a393e7c77c59cfedabfded91d8"
+  },
+  "docs/architecture/frontends/flight-sql.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "a3b9ae48a684be07c561479bbb8649150f188f25"
+  },
+  "docs/architecture/frontends/mcp.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "49bd0a97972724c245a8b10cf764eba09c71d56b"
+  },
+  "docs/architecture/frontends/mysql-wire.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "9366c43072cf29592b614c3b00813a65c4d39116"
+  },
+  "docs/architecture/frontends/overview.md": {
+    "date": "2026-08-25T18:32:35Z",
+    "blob": "c843f7f800f174879caff1e687e1d24b9796f5b4"
+  },
+  "docs/architecture/frontends/postgres-wire.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "dd077517f6be930f96d5cb8eda780dd74bc4f100"
+  },
+  "docs/architecture/frontends/snowflake.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "f6eab4883eecc65ee417471e79bbfd15064db397"
+  },
+  "docs/architecture/frontends/trino-http.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "6aac671f1ab140eda36b9dd87c9b3a445c1695e7"
+  },
+  "docs/architecture/guardrails.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "807f8b85521eed8b1cb0994bbc4a4028b2891122"
+  },
+  "docs/architecture/motivation-and-goals.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "e1ea2aa0eff61afaa8501d02b206ae896775406d"
+  },
+  "docs/architecture/observability.md": {
+    "date": "2026-09-10T17:01:28Z",
+    "blob": "68bb33b2f5cdb49cf66ba37bf862059caa482fb6"
+  },
+  "docs/architecture/overview.md": {
+    "date": "2026-10-18T20:30:06Z",
+    "blob": "75e2aec5c904b84a76d0ac85251bab8be649da10"
+  },
+  "docs/architecture/query-params.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "17b610729787d1a183caabe6ab417b0b43eb80c9"
+  },
+  "docs/architecture/query-tags.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "9ffd6c822df541691b8d788d9f38ec541b7bdea1"
+  },
+  "docs/architecture/query-translation.md": {
+    "date": "2026-10-25T15:34:37Z",
+    "blob": "8fd23488cc89e9a6373cbd9b14ed8e4929ce592c"
+  },
+  "docs/architecture/routing-and-clusters.md": {
+    "date": "2026-10-09T20:04:37Z",
+    "blob": "8d509bd755642ec11b93259058bcbbc534b5a838"
+  },
+  "docs/architecture/system-map.md": {
+    "date": "2026-10-25T15:34:37Z",
+    "blob": "0a975df24abfcb2baea2b753e665640897816083"
+  },
+  "docs/architecture/worker-mode.md": {
+    "date": "2026-10-25T21:00:47Z",
+    "blob": "01b528962fefbbe148be4c752993035b60687b85"
+  },
+  "docs/authentication.md": {
+    "date": "2026-11-03T21:49:22Z",
+    "blob": "9e55d7a69537ca69f48fe07c406bc5fe1fdda460"
+  },
+  "docs/benchmarks.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "1b6c133f1edb02a95471fac22860e1fca8972269"
+  },
+  "docs/clients.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "231a19c7b00adf7f5d4a5408dbdcfa064394350a"
+  },
+  "docs/configuration.md": {
+    "date": "2026-11-03T20:27:49Z",
+    "blob": "9a5db4e01aa99736c47f714d2e5d0431c9b28e70"
+  },
+  "docs/contribute.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "d9b73998b06aafc01769fbfa6e3975ebe7703e33"
+  },
+  "docs/development.md": {
+    "date": "2026-10-25T15:34:37Z",
+    "blob": "1e9ad039c4e5148b74b985f86dfb982c12a744e9"
+  },
+  "docs/getting-started.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "d9bfd801ab46c21b1e8851dc2cbd3224a88997a2"
+  },
+  "docs/installation/binary.md": {
+    "date": "2026-10-19T07:36:46Z",
+    "blob": "d27b0e7f0741b066a9cf148276902bf00804cd00"
+  },
+  "docs/installation/docker.md": {
+    "date": "2026-11-11T17:12:19Z",
+    "blob": "aff9d88a885a97eae2e65cd396092273aa50b1a7"
+  },
+  "docs/installation/kubernetes.md": {
+    "date": "2026-11-11T17:12:19Z",
+    "blob": "41bc8f1f420e001f525408252e13da1b50f4f037"
+  },
+  "docs/installation/overview.md": {
+    "date": "2026-11-11T17:12:19Z",
+    "blob": "f897284a1be8ad4912a4e82bde71d80224691ac2"
+  },
+  "docs/intro.md": {
+    "date": "2026-11-30T08:03:13Z",
+    "blob": "c9af0186a9dd8689b0845ba899237baec47cb00c"
+  },
+  "docs/operations/adbc-drivers.md": {
+    "date": "2026-10-15T18:38:20Z",
+    "blob": "a99f3f8fc5a08101ac3fc58be60ad647a274b702"
+  },
+  "docs/operations/hub.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "744ab25712a796a78139997284953f0e14a0233b"
+  },
+  "docs/operations/multi-replica.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "e3624a892c709c399e9ed3da79e5467412f3b409"
+  },
+  "docs/operations/sizing.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "5b9d981d1f033271796d4747f9912b0ed4154d4b"
+  },
+  "docs/operations/worker-mode.md": {
+    "date": "2026-11-07T21:31:25Z",
+    "blob": "0294971c71da0f42a3e8d188db96312a67bb03d7"
+  },
+  "docs/operations/worker-sidecar.md": {
+    "date": "2026-10-25T21:00:47Z",
+    "blob": "82687563857722e6f3b8084bc69959eb3112c125"
+  },
+  "docs/project-structure.md": {
+    "date": "2026-10-25T15:34:37Z",
+    "blob": "1bf9945af545710b4933f45cccef3c9641faef86"
+  },
+  "docs/quickstart/ai-agent-mcp.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "8ac92a43c6a222cd5b9eced73f12046fa4164d89"
+  },
+  "docs/quickstart/first-query.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "85d6eb24d15d8a4b0c22ddbfbcc5a623aa905de9"
+  },
+  "docs/quickstart/local-duckdb.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "0c159fed5e5c9ea1f6fa871c8214ce8e221ef330"
+  },
+  "docs/quickstart/multi-engine.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "6b457d64a467ee5785ea00036a6b4e7ce3b11aa5"
+  },
+  "docs/quickstart/observability.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "c0fb1d045d1d30e218bf5a90d5b1b51e9e275a85"
+  },
+  "docs/quickstart/oidc.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "25f357ffbe598efe375750baf47fb6352440b36b"
+  },
+  "docs/roadmap.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "adfbf409e4395d70a6355c8945900bffb2b66a43"
+  },
+  "docs/role-configuration.md": {
+    "date": "2026-10-25T21:16:58Z",
+    "blob": "2ceb2fae363000d8a454a915d46e27c4b900cd62"
+  },
+  "docs/studio.md": {
+    "date": "2026-09-23T17:24:48Z",
+    "blob": "878444e495964e7816a0e1516a3f2d5f4ffb3da3"
+  },
+  "versioned_docs/version-0.1.0/architecture/overview.md": {
+    "date": "2026-04-15T16:37:53Z",
+    "blob": "39bf0d0720cfa72c4ed03385b048c6354d0f90b2"
+  },
+  "versioned_docs/version-0.1.0/intro.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "f63c3e113c8636957bf9dc9b7cc04f4886901184"
+  },
+  "versioned_docs/version-0.1.0/project-structure.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "1e0c21341c3a441024210e6b392e9edffb23f121"
+  },
+  "versioned_docs/version-0.1.2/architecture/overview.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "530eeca6e58966ac3659bf81fd222a0e7be3f36c"
+  },
+  "versioned_docs/version-0.1.2/intro.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "e952e3a1734745c9c92f0103f6b0dc9a45349b0f"
+  },
+  "versioned_docs/version-0.1.2/project-structure.md": {
+    "date": "2026-05-26T11:19:25Z",
+    "blob": "02fad7097f5f02a4ea71ffe780b6431dfedccc4b"
+  },
+  "versioned_docs/version-0.3.0/architecture/overview.md": {
+    "date": "2026-08-19T20:32:09Z",
+    "blob": "530eeca6e58966ac3659bf81fd222a0e7be3f36c"
+  },
+  "versioned_docs/version-0.3.0/intro.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "4916b060c054e58d7a8699d198e696fdc1e65bd6"
+  },
+  "versioned_docs/version-0.3.0/project-structure.md": {
+    "date": "2026-08-19T20:32:09Z",
+    "blob": "b046f99ac3932415c2768e78a99359e40db1f1f0"
+  },
+  "versioned_docs/version-0.4.0/access-control/cerbos.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "1ef21abbdee82b0535ccb5998fa7493ad548d902"
+  },
+  "versioned_docs/version-0.4.0/access-control/customer-api-row-filters.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "f2206fb80089462d02ff6dd45314b00dbe712824"
+  },
+  "versioned_docs/version-0.4.0/access-control/internal-analysts.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "ac206509ee575d5a6ce5d2c3004b426b056403e0"
+  },
+  "versioned_docs/version-0.4.0/access-control/opa.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "1e1cac5e7e7d3323b8140b4aca9efd12e5476411"
+  },
+  "versioned_docs/version-0.4.0/access-control/overview.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "4c0d84c5fe8144c865ac3b43c92f49bd34ea2144"
+  },
+  "versioned_docs/version-0.4.0/access-control/support-on-behalf-of.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "f3775d80765c14aa27bcc7804a5102fe06450157"
+  },
+  "versioned_docs/version-0.4.0/agentic/agent-context.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "de0451a7b6fc738de6666c8da9edb2ad67e54f36"
+  },
+  "versioned_docs/version-0.4.0/agentic/overview.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "b7200fc81a625dd00c4b710e1c1fd8ba3163281d"
+  },
+  "versioned_docs/version-0.4.0/agentic/session-replay.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "fa252796decc456f9fdb1cc482e479538b324d70"
+  },
+  "versioned_docs/version-0.4.0/architecture/adding-support/backend.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "ad74993fdb12309079b443ce457bb40f1c958c1f"
+  },
+  "versioned_docs/version-0.4.0/architecture/adding-support/frontend.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "c2aa2ece9916013c3c99eeac9a2e639d07ec66dc"
+  },
+  "versioned_docs/version-0.4.0/architecture/adding-support/overview.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "8fd99db064e7257fab54c5c0a44ab594398c3ad3"
+  },
+  "versioned_docs/version-0.4.0/architecture/auth-authz-design.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "dbe78abfb931b3a9d290f3ae468d0c104e80ddbd"
+  },
+  "versioned_docs/version-0.4.0/architecture/caching.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "275e4748f56047a2c4c8988a930ea08231f54bb1"
+  },
+  "versioned_docs/version-0.4.0/architecture/catalog-integration.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "45602f36833ecf9f1f290ad4760f9f3e325b58f2"
+  },
+  "versioned_docs/version-0.4.0/architecture/cluster-variants-and-health.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "4c5cd854ac69ae37b287262a2515a75a28b7e70a"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/flight-sql.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "a306872213e6fb460e2b51cc7bd462be65aab408"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/mcp.md": {
+    "date": "2026-11-09T14:50:16Z",
+    "blob": "e66a77dd37be7b5840017f7318bf14ef564399af"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/mysql-wire.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "d5d08e5355294ecf6ad19297fe0ee02e22eadae3"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/overview.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "c843f7f800f174879caff1e687e1d24b9796f5b4"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/postgres-wire.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "212cecf61c478a9ad32b5b292b0ae463dd744302"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/snowflake.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "a83eb44549ba20ccb07da3f9ed9b4bf77669b405"
+  },
+  "versioned_docs/version-0.4.0/architecture/frontends/trino-http.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "6c6622b8ee34a98e2edf10f14294f564c518b780"
+  },
+  "versioned_docs/version-0.4.0/architecture/guardrails.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "807f8b85521eed8b1cb0994bbc4a4028b2891122"
+  },
+  "versioned_docs/version-0.4.0/architecture/motivation-and-goals.md": {
+    "date": "2026-10-20T21:27:44Z",
+    "blob": "e06ad060e005a790238dec3bc081ef97c4539a56"
+  },
+  "versioned_docs/version-0.4.0/architecture/observability.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "68bb33b2f5cdb49cf66ba37bf862059caa482fb6"
+  },
+  "versioned_docs/version-0.4.0/architecture/overview.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "3f03ba749cc68a404ad02dae1486eacf5bfed70b"
+  },
+  "versioned_docs/version-0.4.0/architecture/query-params.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "17b610729787d1a183caabe6ab417b0b43eb80c9"
+  },
+  "versioned_docs/version-0.4.0/architecture/query-tags.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "9ffd6c822df541691b8d788d9f38ec541b7bdea1"
+  },
+  "versioned_docs/version-0.4.0/architecture/query-translation.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "dc2b5316ba175cfea95df4b1bba8cf126e9d0b70"
+  },
+  "versioned_docs/version-0.4.0/architecture/routing-and-clusters.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "8d509bd755642ec11b93259058bcbbc534b5a838"
+  },
+  "versioned_docs/version-0.4.0/architecture/system-map.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "be0422ef6f0013a9f112a99e6a8d7c051bc2ba84"
+  },
+  "versioned_docs/version-0.4.0/authentication.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "9b38156e4e695c6ace892ae13b3fc5c6f6158cca"
+  },
+  "versioned_docs/version-0.4.0/benchmarks.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "276941b44dbaf328c7abe543b95f00be186a8508"
+  },
+  "versioned_docs/version-0.4.0/configuration.md": {
+    "date": "2026-10-19T07:36:46Z",
+    "blob": "6e70377d78dd9d6dd0ecf7da41b4f72944498aeb"
+  },
+  "versioned_docs/version-0.4.0/contribute.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "d9b73998b06aafc01769fbfa6e3975ebe7703e33"
+  },
+  "versioned_docs/version-0.4.0/development.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "c19c3bba2a6054adbf9b2a59b29443030e27d727"
+  },
+  "versioned_docs/version-0.4.0/getting-started.md": {
+    "date": "2026-10-19T07:36:46Z",
+    "blob": "68ee45d0c509ecb12f7c52bc51c2ab882b59196c"
+  },
+  "versioned_docs/version-0.4.0/installation/binary.md": {
+    "date": "2026-10-19T07:36:46Z",
+    "blob": "d27b0e7f0741b066a9cf148276902bf00804cd00"
+  },
+  "versioned_docs/version-0.4.0/installation/docker.md": {
+    "date": "2026-10-19T07:36:46Z",
+    "blob": "2590ad0780a940f352397e0f19fa68f79aef464b"
+  },
+  "versioned_docs/version-0.4.0/installation/kubernetes.md": {
+    "date": "2026-10-19T07:36:46Z",
+    "blob": "495258035e59b4505ab482ded2165e09d4860214"
+  },
+  "versioned_docs/version-0.4.0/installation/overview.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "ed43b1407a83fa480c99cc042ce7836e695d7657"
+  },
+  "versioned_docs/version-0.4.0/intro.md": {
+    "date": "2026-10-25T18:43:22Z",
+    "blob": "da434d6026496291f11bdd939fd11690271fbc37"
+  },
+  "versioned_docs/version-0.4.0/operations/adbc-drivers.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "a99f3f8fc5a08101ac3fc58be60ad647a274b702"
+  },
+  "versioned_docs/version-0.4.0/operations/multi-replica.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "94804e474af080eeea1f23f3177b129a061b5708"
+  },
+  "versioned_docs/version-0.4.0/project-structure.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "485ee157ce82fd066f212d94e92d8886384dfbe5"
+  },
+  "versioned_docs/version-0.4.0/quickstart/ai-agent-mcp.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "8ac92a43c6a222cd5b9eced73f12046fa4164d89"
+  },
+  "versioned_docs/version-0.4.0/quickstart/first-query.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "85d6eb24d15d8a4b0c22ddbfbcc5a623aa905de9"
+  },
+  "versioned_docs/version-0.4.0/quickstart/local-duckdb.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "0c159fed5e5c9ea1f6fa871c8214ce8e221ef330"
+  },
+  "versioned_docs/version-0.4.0/quickstart/multi-engine.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "6b457d64a467ee5785ea00036a6b4e7ce3b11aa5"
+  },
+  "versioned_docs/version-0.4.0/quickstart/observability.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "c0fb1d045d1d30e218bf5a90d5b1b51e9e275a85"
+  },
+  "versioned_docs/version-0.4.0/quickstart/oidc.md": {
+    "date": "2026-10-21T20:50:26Z",
+    "blob": "25f357ffbe598efe375750baf47fb6352440b36b"
+  },
+  "versioned_docs/version-0.4.0/roadmap.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "32bfe75d7eeef01590acb3b9103f3127dcf591c5"
+  },
+  "versioned_docs/version-0.4.0/studio.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "878444e495964e7816a0e1516a3f2d5f4ffb3da3"
+  },
+  "docs/architecture/adding-engine-support.md": {
+    "date": "2026-05-26T14:19:25+03:00",
+    "blob": "2f0270b8e92177d7fdfc75a0e0081d7526a20965"
+  },
+  "versioned_docs/version-0.4.0/architecture/adding-engine-support.md": {
+    "date": "2026-10-15T20:00:39Z",
+    "blob": "2f0270b8e92177d7fdfc75a0e0081d7526a20965"
+  }
+}
