@@ -1,13 +1,12 @@
 # QueryFlux + OPA data access control
 
-Local walkthrough of table allow/deny, row filters, and column masks from
-[PR #234](https://github.com/lakeops-org/queryflux/pull/234). Full docs:
+Local walkthrough of table allow/deny, row filters, and column masks. Full docs:
 **[Access control](../../website/docs/access-control/overview.md)** ·
 **[OPA provider](../../website/docs/access-control/opa.md)**.
 
 Compose runs **Lakekeeper**, **RustFS**, **Trino**, and **OPA**; QueryFlux runs
-**on the host from this branch** (the published `ghcr.io/lakeops-org/queryflux:latest`
-image does not include `accessControl` yet).
+**on the host from this checkout**. The published `ghcr.io/lakeops-org/queryflux` image
+also includes `accessControl`, since 0.4.0.
 
 QueryFlux resolves table schema from the **Lakekeeper Iceberg REST catalog** —
 there is no static schema in the demo UI. Without a catalog (`config-no-catalog.yaml`),
@@ -49,7 +48,7 @@ docker compose --profile seed run --rm data-seed
 cd ../..
 queryflux --install-deps   # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# 3. QueryFlux from this branch — Postgres on :5434, catalogProvider at Lakekeeper :8181
+# 3. QueryFlux from this checkout — Postgres on :5434, catalogProvider at Lakekeeper :8181
 #    (trino-1 uses queryAuth: impersonate — alice/bob auth is gateway-only)
 cargo run -p queryflux -- --config examples/with-opa/config.yaml
 ```

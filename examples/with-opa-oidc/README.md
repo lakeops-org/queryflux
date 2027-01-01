@@ -10,9 +10,8 @@ byte-for-byte identical — only `auth:` differs. Full docs:
 **[Authentication](../../website/docs/authentication.md)**.
 
 Compose runs **Keycloak**, **Lakekeeper**, **RustFS**, **Trino**, and **OPA**;
-QueryFlux runs **on the host from this branch** (the published
-`ghcr.io/lakeops-org/queryflux:latest` image does not include `accessControl`
-yet).
+QueryFlux runs **on the host from this checkout**. The published
+`ghcr.io/lakeops-org/queryflux` image also includes `accessControl`, since 0.4.0.
 
 QueryFlux resolves table schema from the **Lakekeeper Iceberg REST catalog**.
 Without a catalog (`config-no-catalog.yaml`), column masks and `SELECT *`
@@ -53,7 +52,7 @@ docker compose --profile seed run --rm data-seed
 cd ../..
 queryflux --install-deps   # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# 3. QueryFlux from this branch — verifies Keycloak JWTs, Postgres on :5434,
+# 3. QueryFlux from this checkout — verifies Keycloak JWTs, Postgres on :5434,
 #    catalogProvider at Lakekeeper :8181
 cargo run -p queryflux -- --config examples/with-opa-oidc/config-no-catalog.yaml
 ```

@@ -1,8 +1,8 @@
 # OPA + Keycloak + Lakekeeper/RustFS + Trino for the QueryFlux data-access-control
 # demo, with identity from Keycloak (OIDC) instead of a static user list.
 #
-# QueryFlux runs on the host from this branch (ghcr.io ... :latest does not
-# include accessControl yet). See README.md.
+# QueryFlux runs on the host from this checkout. The published image
+# includes accessControl since 0.4.0. See README.md.
 #
 #   docker compose up -d --wait
 #   docker compose --profile seed run --rm data-seed   # if tables are missing
@@ -66,7 +66,7 @@ services:
     restart: unless-stopped
 
   opa:
-    image: openpolicyagent/opa:1.10.1
+    image: openpolicyagent/opa:1.23.3
     command:
       - run
       - --server

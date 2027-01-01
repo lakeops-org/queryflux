@@ -299,9 +299,10 @@ table_decision(r) := {
 	}],
 } if {
 	"customer_portal" in input.identity.groups
-	input.context.sessionParams.customer_id != ""
+
 	# Optional: call into data.entitlements or an external check
 	# customer_allowed(input.identity.user, input.context.sessionParams.customer_id)
+	input.context.sessionParams.customer_id != ""
 }
 ```
 

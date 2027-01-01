@@ -11,6 +11,7 @@
 # alice (group engineers): full rows, unmasked SSN, payroll allowed
 # bob   (group analysts):  EU customers only, SSN SHOW_LAST_4, payroll denied
 
+# regal ignore:directory-package-mismatch
 package queryflux.access
 
 import rego.v1
