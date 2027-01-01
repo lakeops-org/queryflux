@@ -1,6 +1,7 @@
 ---
-title: System Map
-description: End-to-end QueryFlux architecture — frontends, router chain, cluster manager, translation, engine adapters, and persistence.
+sidebar_label: System Map
+title: "System map: how a query moves through the proxy"
+description: Follow a query through QueryFlux, from client protocol to router, cluster manager, SQL translation and engine adapter, and see which Rust crate does what.
 image: img/queryflux-hero-banner.png
 ---
 # QueryFlux — Architecture Overview

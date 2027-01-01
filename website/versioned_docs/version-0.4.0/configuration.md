@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
 sidebar_label: YAML reference
-title: YAML Configuration Reference
-description: Complete config.yaml reference — frontends, cluster groups, routing rules, persistence, translation, and admin API settings.
+title: "YAML configuration reference: config.yaml"
+description: "Write a QueryFlux config.yaml: frontends, clusters, cluster groups, routers, SQL translation, authentication, access control, persistence and query cache."
 image: img/queryflux-hero-banner.png
 ---
 # Configuration

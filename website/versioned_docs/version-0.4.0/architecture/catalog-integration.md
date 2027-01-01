@@ -1,6 +1,7 @@
 ---
-title: Catalog provider
-description: Load table and column metadata from a catalog so schema-aware translation can qualify columns and types, not only SQL syntax.
+sidebar_label: Catalog provider
+title: "Catalog provider: Glue, Hive, Iceberg REST"
+description: Connect AWS Glue, a Hive Metastore or an Iceberg REST catalog so QueryFlux knows table columns and types when it translates SQL from one dialect to another.
 image: img/queryflux-hero-banner.png
 ---
 

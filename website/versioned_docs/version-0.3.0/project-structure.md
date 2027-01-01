@@ -35,7 +35,7 @@ queryflux/
 │   ├── fixtures/                 # SQL init, TPCH helpers, test data seeds
 │   ├── queryflux/                # QueryFlux container build
 │   └── queryflux-studio/         # Studio container build
-├── website/                      # Docusaurus documentation site
+├── website/                      # Documentation site
 ├── grafana/                      # Dashboards & provisioning
 ├── prometheus/                   # Example scrape config (host-oriented)
 └── .github/workflows/            # CI (tests, benchmarks, images, etc.)
@@ -70,4 +70,4 @@ Authoritative workspace membership is **`Cargo.toml`** `[workspace] members`.
 | `examples/` | **Self-contained** compose files; run from each subdirectory |
 | `docker/` | Compose for **repo development** (`make env` / `make test-e2e`) and **Dockerfile** trees |
 | `grafana/` · `prometheus/` | Dashboards and sample Prometheus config |
-| `website/` | Docusaurus documentation site; edit **`website/docs/`** for published content |
+| `website/` | Documentation site; edit **`website/docs/`** for published content |

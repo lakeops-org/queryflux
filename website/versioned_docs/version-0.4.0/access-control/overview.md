@@ -1,7 +1,7 @@
 ---
 sidebar_label: Overview
-title: Access Control Overview
-description: Data-level access control in QueryFlux — table allow/deny, row filters, and column masks via OPA or Cerbos, enforced before dialect translation.
+title: "Access control: row filters and column masks"
+description: "Row-level security and column masking in the SQL proxy: OPA or Cerbos decides, QueryFlux rewrites or denies the query before it reaches the engine."
 image: img/queryflux-hero-banner.png
 ---
 # Access control

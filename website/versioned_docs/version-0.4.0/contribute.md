@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Contributing
-description: Contribution guidelines for QueryFlux — PR conventions, code style, tests, documentation updates, and Apache 2.0 license.
+sidebar_label: Contributing
+title: "Contributing: pull requests and code style"
+description: "How to contribute to QueryFlux: what to read first, how to scope a pull request, what reviewers expect, which changes are welcome and which need discussion."
 image: img/queryflux-hero-banner.png
 ---
 # Contributing to QueryFlux
