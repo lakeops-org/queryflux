@@ -11,6 +11,8 @@ export const dynamic = "force-static";
 const KEY_DOCS: Record<string, number> = {
   "/docs/intro": 0.9,
   "/docs/getting-started": 0.9,
+  "/docs/when-to-use": 0.9,
+  "/docs/trino-gateway-alternative": 0.8,
   "/docs/configuration": 0.8,
   "/docs/access-control/overview": 0.8,
   "/docs/agentic/overview": 0.8,

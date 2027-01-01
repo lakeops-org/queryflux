@@ -43,6 +43,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     pathname: doc.path,
     keywords: doc.keywords?.join(","),
     noindex: !isIndexed(doc),
+    markdown: isIndexed(doc),
   });
 }
 

@@ -35,6 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     description: post.description,
     pathname: post.path,
     keywords: post.keywords?.join(","),
+    markdown: true,
     article: {
       publishedTime: post.date.toISOString(),
       modifiedTime: dateModified(post).toISOString(),

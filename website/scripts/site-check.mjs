@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Checks that everything the exported site links to exists: pages, #anchors, images, scripts and
-// stylesheets on every page, and the pages listed in the feeds and llms.txt. Links must lead to the
+// stylesheets on every page, and the links in the feeds, llms.txt and the Markdown versions of pages. Links must lead to the
 // page itself and not to a redirect, and redirects must lead to a page. External links are not
 // requested. Every page must also have a Content-Security-Policy that allows its inline scripts.
 //
 // Usage: node scripts/site-check.mjs [--dir out]
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import {
   ORIGIN,
@@ -90,14 +90,18 @@ for (const { route, $ } of [...pages, ...redirects]) {
   }
 }
 
-for (const file of ["blog/rss.xml", "blog/atom.xml", "llms.txt"]) {
+const markdown = readdirSync(dir, { recursive: true, encoding: "utf8" })
+  .map((file) => file.split(path.sep).join("/"))
+  .filter((file) => file.endsWith(".md"));
+
+for (const file of ["blog/rss.xml", "blog/atom.xml", "llms.txt", ...markdown]) {
   if (!existsSync(path.join(dir, file))) {
     problems.push(`/${file} is missing`);
     continue;
   }
   const text = readFileSync(path.join(dir, file), "utf8");
   const urls = new Set(text.match(/https:\/\/queryflux\.dev\b[^\s<>")\]`]*/g));
-  for (const url of urls) checkUrl(`/${file}`, url);
+  for (const url of urls) checkUrl(`/${file}`, url.replace(/[.,:]+$/, ""));
 }
 
 finish(

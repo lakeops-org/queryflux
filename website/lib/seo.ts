@@ -24,6 +24,8 @@ export type PageSeoInput = {
   pathname: string;
   keywords?: string;
   noindex?: boolean;
+  /** The page has a Markdown version at its URL plus ".md" (see lib/page-markdown.ts). */
+  markdown?: boolean;
   /** Makes the page an og:type "article" with these article:* tags. */
   article?: { publishedTime: string; modifiedTime: string; authors: string[]; tags: string[] };
   /**
@@ -51,7 +53,15 @@ export function pageMetadata(input: PageSeoInput): Metadata {
     robots: input.noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX,
     // The site root keeps its trailing slash ("https://queryflux.dev/"), which
     // Next.js metadata would drop: RootPageUrls renders those tags instead.
-    ...(isRoot ? {} : { alternates: { canonical: url, languages: { en: url, "x-default": url } } }),
+    ...(isRoot
+      ? {}
+      : {
+          alternates: {
+            canonical: url,
+            languages: { en: url, "x-default": url },
+            ...(input.markdown ? { types: { "text/markdown": `${url}.md` } } : {}),
+          },
+        }),
     openGraph: {
       siteName: SITE_NAME,
       locale: "en_US",

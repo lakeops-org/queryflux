@@ -8,11 +8,12 @@ export function GET() {
 # versions, blog tags/archive/authors) carry a noindex meta tag, and Google
 # only sees that tag on pages it is allowed to crawl. The other .txt files hold
 # the data the site loads when you move between pages, not pages of their own.
-# LLM index: ${absoluteUrl("/llms.txt")}
+# LLM index: ${absoluteUrl("/llms.txt")}, full text: ${absoluteUrl("/llms-full.txt")}
 
 User-agent: *
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /*.txt
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}

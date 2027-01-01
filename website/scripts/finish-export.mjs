@@ -4,10 +4,19 @@
 //   - the root of each docs version    /docs, /docs/next, /docs/0.3.0
 //   - the latest release by number     /docs/0.4.0/studio -> /docs/studio
 //   - docs that moved                  see MOVED_DOCS
-// Also removes _not-found, a copy of the 404 page under a URL of its own.
+// Also moves the Markdown version of each page next to it (markdown/docs/intro.md -> docs/intro.md),
+// and removes _not-found, a copy of the 404 page under a URL of its own.
 //
 // Usage: node scripts/finish-export.mjs [--dir out]
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { ORIGIN, SITE_DIR, exportDir } from "./lib/export.mjs";
 
@@ -74,6 +83,9 @@ for (const [from, to] of redirects) {
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, redirectPage(to));
 }
+
+cpSync(path.join(dir, "markdown"), dir, { recursive: true });
+rmSync(path.join(dir, "markdown"), { recursive: true });
 
 for (const name of ["_not-found", "_not-found.html", "_not-found.txt"]) {
   rmSync(path.join(dir, name), { recursive: true, force: true });
