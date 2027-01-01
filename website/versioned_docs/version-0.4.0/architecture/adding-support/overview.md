@@ -1,7 +1,7 @@
 ---
 sidebar_label: Overview
 title: "Extending QueryFlux: engines and protocols"
-description: Decide whether you need a new backend engine or a new client protocol in QueryFlux, and find the guide for each: Rust code, Studio changes, tests and docs.
+description: "Decide whether you need a new backend engine or a new client protocol in QueryFlux, and find the guide for each: Rust code, Studio changes, tests and docs."
 image: img/queryflux-hero-banner.png
 ---
 # Extending QueryFlux
