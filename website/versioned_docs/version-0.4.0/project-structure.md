@@ -2,7 +2,7 @@
 sidebar_position: 3
 sidebar_label: Project Structure
 title: "Project structure: repository and Rust crates"
-description: "A map of the QueryFlux repository: what each Rust crate is responsible for, and where to find the examples, Docker files, Helm chart, dashboards and docs."
+description: "A map of the QueryFlux repository: what each Rust crate is responsible for, and where to find the examples, Docker files, dashboards and docs."
 image: img/queryflux-hero-banner.png
 ---
 # Project structure
