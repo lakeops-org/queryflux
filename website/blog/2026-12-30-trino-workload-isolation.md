@@ -25,7 +25,7 @@ Two of them use [QueryFlux](/docs/intro), our open-source SQL proxy. It sits bet
 
 > **A limit on ETL decides when the next big query starts. It does nothing about the big query that's already running, and that's the one your dashboard is waiting for.**
 
-On the shared cluster, the median dashboard query went from 40 ms to 1.6 s. Limiting ETL to one query at a time got it down to 660 ms, but the slow ones still took 2.9 s. With a separate lane for each workload it was 70 ms, and ETL finished about 18% fewer joins per minute than with the limit. The rest of this post is how we got there, what it costs, and the config to copy.
+On the shared cluster, the median dashboard query went from 40 ms to 1.6 s. Limiting ETL to one query at a time got it down to 660 ms, but the slow ones still took 2.9 s. With a separate lane for each workload it was 70 ms, and ETL finished about 17% fewer joins per minute than with the limit. The rest of this post is how we got there, what it costs, and the config to copy.
 
 <!-- truncate -->
 

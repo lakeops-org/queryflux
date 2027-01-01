@@ -123,8 +123,8 @@ version being read, blog posts and the other pages.
 - Each of those pages is also Markdown at its URL plus `.md`, and `llms-full.txt` has them all in one
   file (`lib/page-markdown.ts`). `/.well-known/agent-skills/` publishes the skill in `skills/` at the
   root of the repository, for `npx skills add https://queryflux.dev`.
-- `robots.txt` blocks nothing. Pages kept out of search have a `noindex` tag, which crawlers can read
-  only on pages they may visit.
+- `robots.txt` blocks only the `.txt` data files. Pages kept out of search have a `noindex` tag, which
+  crawlers can read only on pages they may visit.
 - GitHub Pages has no server-side redirects, so `scripts/finish-export.mjs` writes small pages that lead
   from `/docs`, the root of each version, the number of the latest release (`/docs/X.Y.Z/…`) and moved
   docs to the right page. When you move or remove a doc, add it to `MOVED_DOCS` there.

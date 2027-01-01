@@ -14,7 +14,7 @@ QueryFlux is an open-source SQL proxy and query router. Clients connect to one e
 
 | What you run into | What QueryFlux does | Where to start |
 | --- | --- | --- |
-| Every tool has its own connection to every engine | One endpoint that speaks Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL and MCP | [Connect a client](/docs/architecture/frontends/overview) |
+| Every tool has its own connection to every engine | One endpoint that speaks Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL and MCP | [Connect a client](./architecture/frontends/overview.md) |
 | Dashboards wait behind heavy ETL queries | Separate groups, each with its own clusters and queue, and a limit on running queries per cluster | [Trino workload isolation](/blog/trino-workload-isolation) |
 | Small queries use an expensive warehouse | Rules that send them to Trino, DuckDB or StarRocks on the same Iceberg tables | [Offload Snowflake queries](/blog/offload-snowflake-queries) |
 | Moving to another engine means rewriting SQL | Dialect translation with sqlglot, in the proxy | [Query translation](./architecture/query-translation.md) |
@@ -32,7 +32,7 @@ QueryFlux is an open-source SQL proxy and query router. Clients connect to one e
 ## Check these before you start
 
 - **PostgreSQL clients must use simple-query mode.** The PostgreSQL frontend doesn't support the extended protocol yet, which many drivers and ORMs use for prepared statements. See [the limits of this frontend](./architecture/frontends/postgres-wire.md).
-- **Translation is good, not perfect.** sqlglot covers more than 30 dialects, but test the queries you care about before you move a workload to an engine with another dialect.
+- **Translation doesn't cover everything.** sqlglot covers more than 30 dialects, but test the queries you care about before you move a workload to an engine with another dialect.
 - **More than one replica needs Postgres.** It holds the shared limits, config and query history. See [multi-replica operations](./operations/multi-replica.md).
 
 ## Try it

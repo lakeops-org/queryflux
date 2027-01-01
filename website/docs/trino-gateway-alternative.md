@@ -24,7 +24,7 @@ image: img/queryflux-hero-banner.png
 | Health checks | Yes | Yes, and an optional circuit breaker for each cluster |
 | Sign-in for queries | Passed through to Trino, with an optional client-certificate bridge | Static users, OIDC or LDAP in the proxy, or passed through to Trino |
 | Row filters and masks | Not described in its docs. Trino's own access control applies. | Policies from OPA or Cerbos, for every engine |
-| Web UI and query history | Yes | Yes. History needs Postgres. |
+| Web UI and query history | Yes | Yes. Postgres keeps the history across restarts. |
 | Needs | Java 25, and a MySQL, PostgreSQL or Oracle database | One binary or container. Postgres is optional for a single instance. |
 | License | Apache 2.0 | Apache 2.0 |
 
