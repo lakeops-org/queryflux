@@ -43,6 +43,20 @@ const FAQS: Faq[] = [
     ),
   },
   {
+    q: "How is it different from Trino Gateway?",
+    plain:
+      "Trino Gateway balances and routes queries between Trino clusters. QueryFlux does that too, and also routes to engines such as DuckDB, StarRocks, ClickHouse, Athena and Snowflake, accepts clients that don't speak Trino, translates the SQL dialect, and limits and queues queries for each group.",
+    a: (
+      <>
+        Trino Gateway balances and routes queries between Trino clusters. QueryFlux does that too,
+        and also routes to engines such as DuckDB, StarRocks, ClickHouse, Athena and Snowflake,
+        accepts clients that don&apos;t speak Trino, translates the SQL dialect, and limits and
+        queues queries for each group. See{" "}
+        <Link to="/docs/trino-gateway-alternative">the comparison</Link>.
+      </>
+    ),
+  },
+  {
     q: "How do I stop an agent from doing damage?",
     plain:
       "Turn on guardrails (read-only, row limits, a required WHERE clause on chosen tables, or your own Python or webhook checks) and access policies with row filters and column masks. They run in the query path for every protocol. Route agents to their own group with its own concurrency limit so they cannot crowd out other work.",
