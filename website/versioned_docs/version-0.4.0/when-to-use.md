@@ -15,7 +15,7 @@ QueryFlux is an open-source SQL proxy and query router. Clients connect to one e
 | What you run into | What QueryFlux does | Where to start |
 | --- | --- | --- |
 | Every tool has its own connection to every engine | One endpoint that speaks Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL and MCP | [Connect a client](/docs/architecture/frontends/overview) |
-| Dashboards wait behind heavy ETL queries | Separate groups, each with its own concurrency limit and queue | [Trino workload isolation](/blog/trino-workload-isolation) |
+| Dashboards wait behind heavy ETL queries | Separate groups, each with its own clusters and queue, and a limit on running queries per cluster | [Trino workload isolation](/blog/trino-workload-isolation) |
 | Small queries use an expensive warehouse | Rules that send them to Trino, DuckDB or StarRocks on the same Iceberg tables | [Offload Snowflake queries](/blog/offload-snowflake-queries) |
 | Moving to another engine means rewriting SQL | Dialect translation with sqlglot, in the proxy | [Query translation](./architecture/query-translation.md) |
 | AI agents need data, but not credentials for every engine | One MCP or SQL endpoint with guardrails, limits and a record of each query | [Query from an AI agent](./quickstart/ai-agent-mcp.md) |

@@ -20,7 +20,7 @@ image: img/queryflux-hero-banner.png
 | Clients | Trino clients | Trino, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL and MCP clients |
 | Routing rules | A routing group header, MVEL rules on the request and query, or an external service | Protocol, header, tags, a regex on the SQL, compound rules or a Python function |
 | SQL translation | Not described in its docs | Yes, with sqlglot, when the client and the engine use different dialects |
-| Limits and queueing | Not described in its docs. Trino's resource groups do this inside each cluster. | A limit and a queue for each group, in the proxy |
+| Limits and queueing | Not described in its docs. Trino's resource groups do this inside each cluster. | In the proxy: a queue for each group, and a limit on running queries for each cluster in it |
 | Health checks | Yes | Yes, and an optional circuit breaker for each cluster |
 | Sign-in for queries | Passed through to Trino, with an optional client-certificate bridge | Static users, OIDC or LDAP in the proxy, or passed through to Trino |
 | Row filters and masks | Not described in its docs. Trino's own access control applies. | Policies from OPA or Cerbos, for every engine |

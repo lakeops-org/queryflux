@@ -127,7 +127,7 @@ clusterGroups:
     members: [trino-bi]
   etl:
     enabled: true
-    maxRunningQueries: 2 # start low, then tune
+    maxRunningQueries: 1 # as in our test; raise it if ETL has room
     maxQueuedQueries: 20
     members: [trino-etl]
 
