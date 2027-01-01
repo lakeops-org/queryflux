@@ -10,7 +10,7 @@ Open-source SQL proxy and router in Rust — one endpoint for tools and AI agent
 
 <a href="https://queryflux.dev/" title="QueryFlux documentation">
   <img
-    src="website/static/img/queryflux-hero-banner.svg"
+    src="website/public/img/queryflux-hero-banner.svg"
     alt="QueryFlux — One query, any engine. Rust mascot with fiber cables connecting Trino, DuckDB, Snowflake, DataFusion, Databricks, Presto, Spark, and ClickHouse"
     width="820"
   />
@@ -49,7 +49,7 @@ The future of data platforms is not one engine — it is a **control plane** ove
 
 <p align="center">
   <img
-    src="website/static/img/docs/readme-architecture.svg"
+    src="website/public/img/docs/readme-architecture.svg"
     alt="Clients connect with native protocols to QueryFlux; QueryFlux routes, queues, and translates SQL; specialized engines execute"
     width="900"
   />
@@ -290,8 +290,7 @@ queryflux/
 │   ├── fixtures/                   # SQL init, test data (shared with examples)
 │   ├── test/                       # E2E stack: docker-compose.test.yml, fakesnow helpers
 │   └── queryflux/                  # QueryFlux Dockerfile
-├── docs/                           # Architecture markdown
-├── website/                        # Docusaurus documentation site
+├── website/                        # queryflux.dev: documentation, blog and landing pages (Next.js)
 ```
 
 QueryFlux Studio is maintained separately in the [queryflux-studio](https://github.com/lakeops-org/queryflux-studio) repository.
@@ -312,7 +311,7 @@ See [development.md](development.md) for environment variables, workspace layout
 
 - **[queryflux.dev](https://queryflux.dev/)** — full documentation site
 - **[Motivation and goals](website/docs/architecture/motivation-and-goals.md)** · **[System map](website/docs/architecture/system-map.md)** · **[Worker mode](website/docs/operations/worker-mode.md)**
-- Local docs: [`website/`](website/README.md) → `npm install && npm start`
+- Local docs: [`website/`](website/README.md) → `npm ci && npm run dev`
 
 ## License
 

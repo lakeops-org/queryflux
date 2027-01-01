@@ -1,0 +1,41 @@
+/*
+ * QueryFlux brand and layout tokens: violet primary, orange "Flux", black canvas.
+ *
+ * Typography: Manrope for headings, Inter for body and UI, JetBrains Mono for
+ * code, all self-hosted.
+ */
+
+:root {
+  --qf-font-heading: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --qf-font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --qf-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --brand-flux: #ff7619;
+  --brand-query: #fafafa;
+  --brand-query-hover: #e9d5ff;
+
+  /*
+   * Site grid: one max width + horizontal rhythm. The page container, navbar
+   * and footer all use --qf-page-max + --qf-page-gutter.
+   * Homepage features use nested 12-column grids with --qf-grid-gap.
+   */
+  --qf-page-max: 72rem;
+  --qf-page-gutter: 1.25rem;
+  --qf-grid-gap: 1.5rem;
+  --qf-content-max: 56rem;
+  --qf-leadin-max: 52rem;
+  --qf-section-sub-max: 40rem;
+
+  /* Navbar row: vertical padding and the shared height of its controls */
+  --qf-navbar-pad-y: 0.625rem;
+  --qf-navbar-target: 2.875rem;
+}
+
+@media (max-width: 996px) {
+  :root {
+    --qf-page-gutter: 1rem;
+    --qf-grid-gap: 1.25rem;
+    --ui-navbar-height: 4rem;
+    --qf-navbar-pad-y: 0.5625rem;
+  }
+}
