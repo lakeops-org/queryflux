@@ -8,8 +8,8 @@ const canonicalPath = (pathname: string) =>
   pagePath(
     pathname
       .toLowerCase()
-      .replace(/(%20)+$/, "")
       .replace(/\/{2,}/g, "/")
+      .replace(/(?:%20|\/)+$/, "") || "/"
   );
 
 /**

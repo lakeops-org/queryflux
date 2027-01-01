@@ -1,6 +1,7 @@
 const FENCE = /^\s*(`{3,}|~{3,})/;
 const ADMONITION_WITH_TITLE = /^(\s*:{3,}[a-z]+)[ \t]+(\S.*?)\s*$/;
-const HTML_COMMENT = /<!--.*?-->/g;
+// Inline code comes first, so a comment shown as code stays.
+const HTML_COMMENT = /(`+)(?!`).*?[^`]\1(?!`)|<!--.*?-->/g;
 
 /**
  * Rewrites the syntax MDX does not read: `:::tip A title` becomes `:::tip[A title]`, and one-line
@@ -20,7 +21,7 @@ export function preprocess(source: string): string {
         fence = marker;
         return line;
       }
-      return line.replace(ADMONITION_WITH_TITLE, "$1[$2]").replace(HTML_COMMENT, "");
+      return line.replace(ADMONITION_WITH_TITLE, "$1[$2]").replace(HTML_COMMENT, (match) => (match.startsWith("`") ? match : ""));
     })
     .join("\n");
 }

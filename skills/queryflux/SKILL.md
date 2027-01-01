@@ -89,7 +89,7 @@ queryflux --config config.yaml --validate
 Or run it in Docker. Ask the user for the admin password, or generate one. Don't leave the default.
 
 ```bash
-docker run -d --name queryflux -p 8080:8080 -p 9000:9000 -p 3000:3000 \
+docker run -d --name queryflux -p 8080:8080 -p 9000:9000 \
   -v "$PWD/config.yaml:/etc/queryflux/config.yaml:ro" \
   -e QUERYFLUX_ADMIN_USER=admin -e QUERYFLUX_ADMIN_PASSWORD="$QUERYFLUX_ADMIN_PASSWORD" \
   ghcr.io/lakeops-org/queryflux:latest
@@ -98,7 +98,7 @@ curl -s http://localhost:9000/health
 curl -X POST http://localhost:8080/v1/statement -H "X-Trino-User: dev" -d "SELECT 42"
 ```
 
-Port 3000 is Studio, the web UI. In a container, an engine's `endpoint` must be an address the container can reach, not `localhost`.
+Studio, the web UI, is a separate image, `ghcr.io/lakeops-org/queryflux-studio`. Start it with `ADMIN_API_URL` set to an address where it can reach the admin port, and publish port 3000. Examples: https://queryflux.dev/docs/installation/docker.md. In a container, an engine's `endpoint` must be an address the container can reach, not `localhost`.
 
 ## Connect an AI agent
 

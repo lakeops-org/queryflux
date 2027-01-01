@@ -18,6 +18,15 @@ const ADMONITION = /^\s*:{3,}([a-z]+)[ \t]*(?:\[(.*)\]|(.*?))\s*$/;
 const attribute = (tag: string, name: string) =>
   tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? "";
 
+const INLINE_CODE = /(?<!`)(`+)(?!`)(?:(?!\n\s*\n)[\s\S])*?[^`]\1(?!`)/g;
+
+/** Runs `edit` on the text around inline code, and leaves the code as it is. */
+function outsideInlineCode(text: string, edit: (text: string) => string): string {
+  const spans: string[] = [];
+  const marked = text.replace(INLINE_CODE, (span) => `\0${spans.push(span) - 1}\0`);
+  return edit(marked).replace(/\0(\d+)\0/g, (_, index) => spans[Number(index)]);
+}
+
 /** Runs `edit` on the text between code blocks, and leaves the code as it is. */
 function outsideCode(source: string, edit: (text: string) => string): string {
   const parts: { code: boolean; lines: string[] }[] = [{ code: false, lines: [] }];
@@ -36,7 +45,7 @@ function outsideCode(source: string, edit: (text: string) => string): string {
     }
   }
   return parts
-    .map(({ code, lines }) => (code ? lines.join("\n") : edit(lines.join("\n"))))
+    .map(({ code, lines }) => (code ? lines.join("\n") : outsideInlineCode(lines.join("\n"), edit)))
     .join("\n");
 }
 
@@ -49,11 +58,11 @@ function toMarkdown(body: string, sourcePath: string): string {
   const markdown = outsideCode(body, (text) =>
     text
       .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/<DocCard\b([^>]*)>([\s\S]*?)<\/DocCard>/g, (_, attributes, children) => {
+      .replace(/(?:^[ \t]+)?<DocCard\b([^>]*)>([\s\S]*?)<\/DocCard>/gm, (_, attributes, children) => {
         const link = `[${attribute(attributes, "title")}](${attribute(attributes, "to")})`;
         return `- ${link}: ${children.replace(/\s+/g, " ").trim()}`;
       })
-      .replace(/<img\b[^>]*>/g, (tag) => `![${attribute(tag, "alt")}](${attribute(tag, "src")})`)
+      .replace(/(?:^[ \t]+)?<img\b[^>]*>/gm, (tag) => `![${attribute(tag, "alt")}](${attribute(tag, "src")})`)
       .replace(/<a\s[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)")
       .replace(/<code>([\s\S]*?)<\/code>/g, "`$1`")
       .replace(/<\/?(?:DocCards|figure|figcaption|div|span|p|br|center)\b[^>]*>/g, "")
@@ -65,12 +74,18 @@ function toMarkdown(body: string, sourcePath: string): string {
         return `**${bracketed || title || type[0].toUpperCase() + type.slice(1)}**\n`;
       })
       .join("\n")
-      .replace(/^[ \t]+(?=(?:!\[|- \[))/gm, "")
       .replace(/(\]\()([^()\s]+)((?:\s+"[^"]*")?\))/g, (_, open, target, close) =>
         [open, url(target), close].join("")
       )
+      .replace(
+        /^( {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*)(\S+)/gm,
+        (_, label, target) => label + url(target)
+      )
+      // One blank line at most, also next to a code block, which is joined with a line break.
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/^\n{2,}|\n{2,}$/g, "\n")
   );
-  return markdown.replace(/\n{3,}/g, "\n\n").trim();
+  return markdown.trim();
 }
 
 export function docToMarkdown(doc: Doc): string {

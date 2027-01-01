@@ -22,7 +22,10 @@ const isRelative = (url: string) => !/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url);
 export function resolveLink(url: string, sourcePath: string): string {
   if (!isRelative(url)) return url;
   const [, target, suffix] = url.match(/^([^?#]*)(.*)$/s)!;
-  const file = path.posix.join(path.posix.dirname(sourcePath), decodeURI(target));
+  // Only a query or nothing at all ("?view=raw") points at the page itself.
+  const file = target
+    ? path.posix.join(path.posix.dirname(sourcePath), decodeURI(target))
+    : sourcePath;
   const page = findPage(file) ?? findPage(`${file}.md`);
   if (!page) throw new Error(`${sourcePath}: broken link "${url}" (no page is made from ${file})`);
   return page + suffix;
