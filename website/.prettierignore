@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+public
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+
+# Content: a reformatted page would get a new "last updated" date.
+/blog
+/docs
+/versioned_docs
+/versioned_sidebars
+/sidebars.json
+/versions.json
