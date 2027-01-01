@@ -120,6 +120,9 @@ version being read, blog posts and the other pages.
 - A blog post's `description` is for search results. An optional `summary` replaces it on the blog index and in the feeds.
 - `sitemap.xml` (`app/sitemap.ts`) and `llms.txt` (`app/llms.txt/route.ts`) are generated from the
   content. They list the latest docs and the posts, not drafts, unlisted pages or other versions.
+- Each of those pages is also Markdown at its URL plus `.md`, and `llms-full.txt` has them all in one
+  file (`lib/page-markdown.ts`). `/.well-known/agent-skills/` publishes the skill in `skills/` at the
+  root of the repository, for `npx skills add https://queryflux.dev`.
 - `robots.txt` blocks nothing. Pages kept out of search have a `noindex` tag, which crawlers can read
   only on pages they may visit.
 - GitHub Pages has no server-side redirects, so `scripts/finish-export.mjs` writes small pages that lead
