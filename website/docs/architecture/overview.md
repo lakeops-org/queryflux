@@ -1,7 +1,7 @@
 ---
 sidebar_label: Overview
-title: Architecture Overview
-description: Index of QueryFlux architecture docs — system design, SQL translation, routing, observability, and extending engine support.
+title: SQL proxy architecture documentation
+description: "Find the architecture page you need: the path of a query, SQL translation, routing and clusters, tags, parameters, guardrails, access control, frontends."
 image: img/queryflux-hero-banner.png
 ---
 # QueryFlux architecture documentation
@@ -27,4 +27,4 @@ This section describes how QueryFlux is put together: why it exists, how SQL is 
 
 Start with [Motivation and goals](motivation-and-goals.md) if you are new to the project; use [System map](system-map.md) as the single-page map of the system.
 
-The canonical Markdown sources live under [`docs/`](https://github.com/lakeops-org/queryflux/tree/main/docs) in the repository.
+The canonical Markdown sources live under [`website/docs/`](https://github.com/lakeops-org/queryflux/tree/main/website/docs) in the repository.

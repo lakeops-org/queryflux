@@ -70,11 +70,11 @@ The Cargo workspace lives under `crates/`. Common places to touch code:
 | `queryflux-persistence` | In-memory and PostgreSQL stores |
 | `queryflux-e2e-tests` | Integration tests behind Docker |
 
-Architecture narrative: [docs/architecture.md](docs/architecture.md) and [docs/README.md](docs/README.md).
+Architecture narrative: [system map](website/docs/architecture/system-map.md) and [motivation and goals](website/docs/architecture/motivation-and-goals.md).
 
 ## Configuration reference
 
-Authoritative shapes are the serde types in `queryflux-core` (`config.rs`) and working examples such as `config.local.yaml`. The snippet in the root `README.md` may lag; prefer `config.local.yaml` and `docs/routing-and-clusters.md` for group `members` and top-level `clusters`.
+Authoritative shapes are the serde types in `queryflux-core` (`config.rs`) and working examples such as `config.local.yaml`. The snippet in the root `README.md` may lag; prefer `config.local.yaml` and [routing and clusters](website/docs/architecture/routing-and-clusters.md) for group `members` and top-level `clusters`.
 
 ## Troubleshooting
 

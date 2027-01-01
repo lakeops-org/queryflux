@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2
 sidebar_label: Local (binary)
-title: Install the QueryFlux binary
-description: Build QueryFlux from source with Cargo, install the sqlglot Python dependency, validate a config, and run the server natively.
+title: Install the binary from source with Cargo
+description: Build QueryFlux from source with Cargo, install the Python packages that sqlglot needs, validate your config and run the server as a systemd service.
 image: img/queryflux-hero-banner.png
 ---
 

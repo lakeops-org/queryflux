@@ -2,7 +2,7 @@
 sidebar_position: 3
 sidebar_label: Docker
 title: Run QueryFlux with Docker
-description: Run the QueryFlux server image with your config.yaml, ports, Postgres persistence, and Docker Compose — Studio is a separate image.
+description: "Run the QueryFlux server from its Docker image: mount config.yaml, publish the ports, add Postgres with Docker Compose, and run Studio as its own image."
 image: img/queryflux-hero-banner.png
 ---
 

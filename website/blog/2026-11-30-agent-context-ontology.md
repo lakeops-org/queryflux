@@ -1,7 +1,9 @@
 ---
 slug: agent-context-ontology
 title: "Your agent has the schema. It doesn't know the business."
-description: Data agents get schemas as context. What they miss is the business — what things are, how they're identified, which values exist. That's what an ontology adds.
+seo_title: "Context engineering for data agents: ontology"
+description: Data agents get a schema as context, but a schema does not say what things mean or which values exist. What an ontology adds, and what you can use today.
+summary: Data agents get schemas as context. What they miss is the business — what things are, how they're identified, which values exist. That's what an ontology adds.
 authors: [amit]
 tags: [Vision]
 keywords:

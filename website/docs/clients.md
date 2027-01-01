@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
 sidebar_label: Connect a client
-title: Connect a SQL client
-description: Copy-paste connection recipes for Trino HTTP, PostgreSQL wire, MySQL wire, Snowflake HTTP, and Arrow Flight SQL — ports, auth, and client gotchas in one place.
+title: "Connect a SQL client: Trino, Postgres, MySQL"
+description: Connection examples to copy for Trino HTTP, PostgreSQL, MySQL, Snowflake and Arrow Flight SQL clients, with ports, authentication and common problems.
 image: img/queryflux-hero-banner.png
 ---
 

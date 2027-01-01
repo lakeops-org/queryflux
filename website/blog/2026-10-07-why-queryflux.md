@@ -1,7 +1,9 @@
 ---
 slug: why-queryflux
 title: "Why QueryFlux: the missing layer above query engines"
-description: Open table formats made data interoperable. Query engines are still islands. Why QueryFlux exists as a neutral SQL layer above the engines.
+seo_title: "Why QueryFlux: a layer above query engines"
+description: Iceberg made tables readable by many engines, but each engine still has its own protocol and SQL dialect. Why we built QueryFlux as one layer above them.
+summary: Open table formats made data interoperable. Query engines are still islands. Why QueryFlux exists as a neutral SQL layer above the engines.
 authors: [amit]
 tags: [Vision]
 keywords:

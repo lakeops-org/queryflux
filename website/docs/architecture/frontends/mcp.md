@@ -1,6 +1,7 @@
 ---
-title: MCP frontend for agents
-description: MCP frontend for AI agents over streamable HTTP. Same routing, auth, guardrails, and query history as every other QueryFlux client.
+sidebar_label: MCP frontend for agents
+title: "MCP frontend: a SQL server for AI agents"
+description: Give AI agents SQL access through one MCP server. Six tools to run queries, list schemas and describe tables, with the same guardrails as other clients.
 image: img/queryflux-hero-banner.png
 ---
 

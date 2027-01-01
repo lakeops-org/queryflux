@@ -8,7 +8,7 @@ By contributing, you agree that your contributions will be licensed under the sa
 
 ## Before you start
 
-- Skim [docs/README.md](docs/README.md) (especially [architecture.md](docs/architecture.md)) so changes fit the existing layers: frontends → routing → cluster manager → translation → engine adapters → persistence.
+- Skim the [system map](website/docs/architecture/system-map.md) so changes fit the existing layers: frontends → routing → cluster manager → translation → engine adapters → persistence.
 - For local builds and tests, follow [development.md](development.md).
 
 ## Pull requests
@@ -19,7 +19,7 @@ By contributing, you agree that your contributions will be licensed under the sa
 4. **Test your change.**
    - Run `make clippy` (same flags as CI: `-D warnings`, exclude `queryflux-bench`) and `make test`. Do not open or update a Rust PR until Clippy exits 0.
    - If you touch integration behavior (routing, Trino HTTP, adapters), run `make test-e2e` when you can (Docker required).
-5. **Update docs when behavior changes.** Config keys, router types, or public HTTP/admin behavior should be reflected in `README.md`, `docs/`, or `config.example.yaml` as appropriate.
+5. **Update docs when behavior changes.** Config keys, router types, or public HTTP/admin behavior should be reflected in `README.md`, `website/docs/`, or `config.example.yaml` as appropriate.
 
 ## Code review expectations
 

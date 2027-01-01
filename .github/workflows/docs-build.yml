@@ -1,4 +1,4 @@
-# Verify the website (Docusaurus in website/, Next.js in website/site) builds — main CI ignores website/** via paths-ignore.
+# Verify the website (website/) builds and passes its checks — main CI ignores website/** via paths-ignore.
 name: Docs build
 
 on:
@@ -11,6 +11,7 @@ on:
     paths:
       - 'website/**'
       - '.github/workflows/docs-build.yml'
+      - '.github/scripts/**'
   workflow_dispatch:
 
 # New pushes to the same PR cancel an in-progress docs build.
@@ -22,8 +23,8 @@ permissions:
   contents: read
 
 jobs:
-  docusaurus:
-    name: Docusaurus build
+  website:
+    name: Website build
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     defaults:
@@ -31,54 +32,63 @@ jobs:
         working-directory: website
     steps:
       - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: website/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build docs site
-        run: npm run build
+          persist-credentials: false
+          # The Docusaurus site may have to come from an earlier commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: website/site/package-lock.json
+          cache-dependency-path: website/package-lock.json
 
-      - name: Install Next.js site dependencies
-        working-directory: website/site
+      # Until every part of the Next.js site is merged, the Docusaurus site is built.
+      - name: Choose the site to build
+        id: site
+        working-directory: .
+        run: |
+          stage=$(.github/scripts/website-stage.sh)
+          echo "stage=$stage" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Build and check the Docusaurus site
+        if: steps.site.outputs.stage == 'previous'
+        working-directory: .
+        run: .github/scripts/build-previous-website.sh
+
+      - name: Install dependencies
+        if: steps.site.outputs.stage == 'new'
         run: npm ci
 
-      - name: Check Next.js site code (format, lint)
-        working-directory: website/site
+      # Signatures: every package is the one its registry published. Audit: no known serious
+      # vulnerability in what the site ships.
+      - name: Check dependencies
+        if: steps.site.outputs.stage == 'new'
         run: |
-          npm run format:check
-          npm run lint
+          npm audit signatures
+          npm audit --omit=dev --audit-level=high
 
-      # next build type-checks too; typecheck runs after it because it needs
-      # the next-env.d.ts that the build generates.
-      - name: Build Next.js site
-        working-directory: website/site
-        run: |
-          npm run build
-          npm run typecheck
+      - name: Check formatting
+        if: steps.site.outputs.stage == 'new'
+        run: npm run format:check
 
-      - name: Merge Next.js routes into the site
-        working-directory: website/site
-        run: npm run hybrid:merge
+      - name: Lint
+        if: steps.site.outputs.stage == 'new'
+        run: npm run lint
 
-      - name: Build the search index
-        working-directory: website/site
-        run: npm run search:index
+      - name: Build website
+        if: steps.site.outputs.stage == 'new'
+        run: npm run build
 
-      - name: Check SEO (robots, sitemap, llms.txt, page metadata)
+      # After the build, which generates next-env.d.ts and the route types.
+      - name: Check types
+        if: steps.site.outputs.stage == 'new'
+        run: npm run typecheck
+
+      - name: Check SEO (page metadata, sitemap, robots.txt, llms.txt)
+        if: steps.site.outputs.stage == 'new'
         run: npm run seo:check
 
-      - name: Check links, anchors, head tags and sitemap URLs
-        working-directory: website/site
-        run: npm run site:check -- --no-baseline
+      - name: Check links, anchors and assets
+        if: steps.site.outputs.stage == 'new'
+        run: npm run site:check

@@ -1,6 +1,7 @@
 ---
-title: ADBC drivers
-description: Declare the ADBC drivers QueryFlux installs when the container starts — with an environment variable, a dbc.toml file, or your own driver files.
+sidebar_label: ADBC drivers
+title: "ADBC drivers: install them at container start"
+description: List the ADBC drivers your clusters need, such as Snowflake or PostgreSQL, and the QueryFlux container installs them at start. Docker, Helm and offline setups.
 image: img/queryflux-hero-banner.png
 ---
 

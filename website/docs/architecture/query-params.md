@@ -1,6 +1,7 @@
 ---
-title: Query Parameters
-description: Typed positional ? placeholders from Snowflake and other frontends through dispatch to native backend binding.
+sidebar_label: Query Parameters
+title: "Query parameters: ? placeholders per engine"
+description: How QueryFlux carries typed ? parameters from Snowflake and other clients to each engine, with native binding where it exists and safe interpolation elsewhere.
 image: img/queryflux-hero-banner.png
 ---
 # Query parameters

@@ -87,7 +87,7 @@ jobs:
           raw="${{ needs.release_please.outputs.tag_name }}"
           echo "base=${raw#queryflux-}" >> "$GITHUB_OUTPUT"
 
-  # Snapshot website/docs into a new Docusaurus version so the published site tracks
+  # Snapshot website/docs into a new docs version so the published site tracks
   # releases instead of drifting (docs stayed pinned at 0.1.2 while the crate moved past
   # 0.2.0 — nothing cut a new version automatically). Pushing with RELEASE_PLEASE_TOKEN
   # (not GITHUB_TOKEN) is required so this commit actually triggers deploy-website.yml —
@@ -97,50 +97,85 @@ jobs:
     needs: [release_please, docker_tag_base]
     if: ${{ needs.release_please.outputs.releases_created == 'true' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
         with:
           ref: main
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          # The token is given to the push step only, so npm packages never see it.
+          persist-credentials: false
+          # The new version keeps the dates of its pages, which come from git history.
+          fetch-depth: 0
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: website/package-lock.json
 
+      # While only some parts of the Next.js site are merged, docs can be versioned only if the
+      # Docusaurus site is still whole.
+      - name: Choose the site to version
+        id: site
+        run: |
+          stage=$(.github/scripts/website-stage.sh)
+          if [ "$stage" = previous ]; then
+            for part in docusaurus.config.ts site/package.json src/theme/Root.tsx static/CNAME; do
+              [ -e "website/$part" ] || stage=none
+            done
+          fi
+          if [ "$stage" = none ]; then
+            echo "::warning::The move to Next.js is half merged, so no docs version was cut. Run npm run docs:version once it is complete."
+          fi
+          echo "stage=$stage" | tee -a "$GITHUB_OUTPUT"
+
       - name: Install website dependencies
+        if: steps.site.outputs.stage != 'none'
         working-directory: website
         run: npm ci
 
-      - name: Cut Docusaurus version
+      - name: Cut docs version
+        if: steps.site.outputs.stage != 'none'
         working-directory: website
         env:
           VERSION: ${{ needs.docker_tag_base.outputs.base }}
         run: |
           set -eu
           version="${VERSION#v}"
-          npx docusaurus docs:version "$version"
+          npm run docs:version -- "$version"
 
-      - name: Verify the new version builds
-        working-directory: website
-        run: npm run build
+      - name: Verify the new version builds and passes the deploy checks
+        if: steps.site.outputs.stage != 'none'
+        env:
+          STAGE: ${{ steps.site.outputs.stage }}
+        run: |
+          set -eu
+          if [ "$STAGE" = previous ]; then
+            .github/scripts/build-previous-website.sh
+          else
+            cd website && npm run build && npm run seo:check && npm run site:check
+          fi
 
       - name: Commit and push
+        if: steps.site.outputs.stage != 'none'
         env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           VERSION: ${{ needs.docker_tag_base.outputs.base }}
         run: |
           set -eu
+          git config core.hooksPath /dev/null
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add website/versioned_docs website/versioned_sidebars website/versions.json
+          if [ -e website/content-dates.json ]; then git add website/content-dates.json; fi
           if git diff --cached --quiet; then
             echo "No docs version changes to commit"
             exit 0
           fi
           version="${VERSION#v}"
           git commit -m "docs: cut versioned docs snapshot for ${version}"
-          git push origin HEAD:main
+          git push "https://x-access-token:${RELEASE_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
 
   build:
     name: Build queryflux image (${{ matrix.suffix }})
