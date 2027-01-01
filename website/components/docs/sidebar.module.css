@@ -1,0 +1,29 @@
+.externalLink {
+  align-items: center;
+}
+
+.externalIcon {
+  margin-left: 0.3rem;
+}
+
+.categoryLink {
+  overflow: hidden;
+}
+
+.categoryLink:global(.menu__link--sublist-caret)::after {
+  margin-left: var(--ui-menu-link-padding-vertical);
+}
+
+/* Long labels are cut after two lines. */
+.linkLabel,
+.categoryLinkLabel {
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.categoryLinkLabel {
+  flex: 1;
+}

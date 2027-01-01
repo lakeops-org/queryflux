@@ -1,0 +1,9 @@
+/* Search field height and dark-mode text alpha for the autocomplete theme. */
+
+:root {
+  --aa-search-input-height: 36px;
+}
+
+body[data-theme="dark"] {
+  --aa-muted-color-alpha: 1;
+}

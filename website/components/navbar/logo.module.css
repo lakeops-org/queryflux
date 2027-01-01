@@ -1,0 +1,50 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  text-decoration: none;
+  min-height: var(--qf-navbar-target);
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--ui-color-primary);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* One step larger on desktop */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+@media (min-width: 997px) {
+  .wordmark {
+    font-size: 1.25rem;
+  }
+}
+
+/* "Query" — shifts to a violet tint on hover */
+.query {
+  color: var(--brand-query);
+  transition: color 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand:hover .query {
+  color: var(--brand-query-hover);
+}
+
+/* "Flux" — brand orange, stable on hover */
+.flux {
+  color: var(--brand-flux);
+  transition: filter 0.2s ease;
+}
+
+.brand:hover .flux {
+  filter: brightness(1.08);
+}

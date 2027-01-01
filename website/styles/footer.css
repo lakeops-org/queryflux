@@ -1,0 +1,205 @@
+/* Footer — spacing scale + grid alignment (4 columns → 2 → 1) */
+
+footer.footer {
+  --qf-footer-pt: 2.75rem;
+  --qf-footer-pb: 2.25rem;
+  --qf-footer-title-fs: 0.6875rem;
+  --qf-footer-title-lh: 1.35;
+  --qf-footer-title-mb: 0.8125rem;
+  --qf-footer-link-stack: 0.4375rem;
+  --qf-footer-cols-gap-x: var(--qf-grid-gap);
+  --qf-footer-cols-gap-y: 2rem;
+  --qf-footer-links-mb: 2.25rem;
+  --qf-footer-bottom-pt: 1.875rem;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: #000000;
+  padding: var(--qf-footer-pt) 0 var(--qf-footer-pb);
+}
+
+footer.footer .container.container-fluid {
+  max-width: var(--qf-page-max);
+  padding-left: var(--qf-page-gutter);
+  padding-right: var(--qf-page-gutter);
+}
+
+footer.footer .footer__links.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--qf-footer-cols-gap-x);
+  row-gap: var(--qf-footer-cols-gap-y);
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: var(--qf-footer-links-mb);
+  text-align: left;
+  align-items: start;
+}
+
+@media (max-width: 996px) {
+  footer.footer .footer__links.row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 1.75rem;
+  }
+}
+
+@media (max-width: 576px) {
+  footer.footer .footer__links.row {
+    grid-template-columns: 1fr;
+    row-gap: 1.625rem;
+  }
+}
+
+footer.footer .footer__col {
+  flex: unset;
+  min-width: 0;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (max-width: 996px) {
+  footer.footer .footer__col {
+    margin-bottom: 0;
+  }
+}
+
+footer.footer .footer__title {
+  font-size: var(--qf-footer-title-fs);
+  font-weight: 700;
+  line-height: var(--qf-footer-title-lh);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--qf-footer-title-mb);
+  margin-top: 0;
+  opacity: 0.92;
+}
+
+footer.footer .footer__items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qf-footer-link-stack);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer.footer .footer__item {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+footer.footer .footer__link-item {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.5;
+  padding: 0.1875rem 0;
+  border-radius: 0.25rem;
+}
+
+footer.footer .footer__bottom {
+  padding-top: var(--qf-footer-bottom-pt);
+  margin-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+footer.footer .footer__copyright {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: #a1a1aa;
+  max-width: var(--qf-section-sub-max);
+  margin: 0 auto;
+  padding: 0 0.5rem;
+}
+
+.footer__link-item {
+  transition: color 0.18s ease;
+}
+
+html[data-theme="dark"] .footer__link-item:hover {
+  color: var(--brand-flux);
+}
+
+/* Footer link row + icons */
+
+.footer__link-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer__link-icon {
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+/* Brand column — top-aligned with the other footer columns */
+
+.footer__col--lakeops {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.footer__lakeops-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 12rem;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: none;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.footer__lakeops-brand:hover {
+  text-decoration: none;
+  transform: scale(1.04);
+  filter: brightness(1.12);
+}
+
+.footer__lakeops-brand:active {
+  transform: scale(0.97);
+}
+
+html[data-theme="dark"] .footer__lakeops-brand:hover,
+html[data-theme="dark"] .footer__lakeops-brand:active {
+  box-shadow: none;
+  background: transparent;
+}
+
+.footer__lakeops-brand:focus-visible {
+  outline: 2px solid var(--ui-color-primary);
+  outline-offset: 4px;
+  border-radius: 1.25rem;
+}
+
+.footer__lakeops-logo {
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 1.25rem;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 46%, #000 40%, transparent 72%);
+}
