@@ -1,6 +1,9 @@
 use async_trait::async_trait;
 use polyglot_sql::expressions::{Expression, Literal};
-use queryflux_sql::classify::{is_read_like_fallback, is_read_stmt, to_polyglot_dialect};
+use queryflux_sql::classify::{
+    explain_split, is_read_like_fallback, is_read_stmt, to_polyglot_dialect, ExplainSplit,
+    SqlParseCache,
+};
 
 use crate::context::{GuardContext, GuardLayer, GuardResult};
 
@@ -51,6 +54,37 @@ impl Guard for ReadOnlyGuard {
         GuardLayer::Plan
     }
     async fn check(&self, ctx: &GuardContext<'_>) -> GuardResult {
+        // `EXPLAIN [ANALYZE] <statement>` is opaque to the SQL parser, but
+        // `ANALYZE` executes the statement it wraps: a write hidden behind
+        // it would sail through `is_read_stmt` (or the `EXPLAIN` prefix
+        // fallback) and change data. Classify the wrapped statement instead.
+        // Plain `EXPLAIN` only plans its statement, so it keeps the
+        // existing behavior below; an `EXPLAIN` whose wrapped statement
+        // can't be located is denied rather than guessed at.
+        match explain_split(ctx.sql) {
+            ExplainSplit::NotExplain => {}
+            ExplainSplit::Unrecognized => {
+                return GuardResult::deny(
+                    "write operations are not permitted",
+                    "READ_ONLY_VIOLATION",
+                );
+            }
+            ExplainSplit::Inner { offset, analyzes } => {
+                if analyzes {
+                    let inner = &ctx.sql[offset..];
+                    let cache = std::sync::Arc::new(SqlParseCache::new(
+                        inner.to_string(),
+                        ctx.dialect.clone(),
+                    ));
+                    let inner_ctx = GuardContext {
+                        sql: inner,
+                        sql_parse: Some(&cache),
+                        ..*ctx
+                    };
+                    return self.check(&inner_ctx).await;
+                }
+            }
+        }
         match guard_statements(ctx).await {
             Ok(stmts) => {
                 for stmt in stmts.iter() {
@@ -417,6 +451,57 @@ mod tests {
         let tc = TestCtx::new(sql);
         let r = ReadOnlyGuard.check(&tc.ctx()).await;
         assert!(!r.is_deny());
+    }
+
+    #[tokio::test]
+    async fn read_only_blocks_explain_analyze_delete() {
+        // Issue #401: EXPLAIN ANALYZE executes the statement it explains.
+        let sql = "EXPLAIN ANALYZE DELETE FROM t WHERE id = 1";
+        let tc = TestCtx::new(sql);
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(r.is_deny());
+    }
+
+    #[tokio::test]
+    async fn read_only_allows_explain_analyze_select() {
+        let sql = "EXPLAIN ANALYZE SELECT * FROM t WHERE id = 1";
+        let tc = TestCtx::new(sql);
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(!r.is_deny());
+    }
+
+    #[tokio::test]
+    async fn read_only_blocks_explain_analyze_options_delete() {
+        let sql = "EXPLAIN (ANALYZE, BUFFERS) DELETE FROM t WHERE id = 1";
+        let tc = TestCtx::new(sql);
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(r.is_deny());
+    }
+
+    #[tokio::test]
+    async fn read_only_allows_plain_explain_delete() {
+        // Plain EXPLAIN only plans the statement; it never executes it.
+        let sql = "EXPLAIN DELETE FROM t WHERE id = 1";
+        let tc = TestCtx::new(sql);
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(!r.is_deny());
+    }
+
+    #[tokio::test]
+    async fn read_only_blocks_unrecognized_explain() {
+        for sql in ["EXPLAIN", "EXPLAIN mystery SELECT 1"] {
+            let tc = TestCtx::new(sql);
+            let r = ReadOnlyGuard.check(&tc.ctx()).await;
+            assert!(r.is_deny(), "{sql}");
+        }
+    }
+
+    #[tokio::test]
+    async fn read_only_blocks_commented_explain_analyze_delete() {
+        let sql = "/* block */ EXPLAIN ANALYZE DELETE FROM t WHERE id = 1";
+        let tc = TestCtx::new(sql);
+        let r = ReadOnlyGuard.check(&tc.ctx()).await;
+        assert!(r.is_deny());
     }
 
     #[tokio::test]

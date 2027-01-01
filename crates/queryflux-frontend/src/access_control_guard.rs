@@ -22,7 +22,9 @@ use queryflux_guardrails::context::{GuardContext, GuardLayer, GuardResult};
 use queryflux_guardrails::result_to_action;
 use queryflux_persistence::GuardAction;
 use queryflux_sql::{
-    apply_write_filters, render_mask, rewrite_table_scans_parsed, ExtractedResource, TablePolicy,
+    apply_write_filters,
+    classify::{explain_split, ExplainSplit},
+    render_mask, rewrite_table_scans_parsed, ExtractedResource, TablePolicy,
 };
 
 use queryflux_auth::AuthContext;
@@ -225,7 +227,7 @@ impl Guard for OpaAccessGuard {
         // statement.
         match explain_split(ctx.sql) {
             ExplainSplit::NotExplain => {}
-            ExplainSplit::Inner(offset) => {
+            ExplainSplit::Inner { offset, .. } => {
                 let inner = &ctx.sql[offset..];
                 let cache = Arc::new(queryflux_sql::classify::SqlParseCache::new(
                     inner.to_string(),
@@ -733,85 +735,11 @@ fn evaluates_anything(controller: &AccessController) -> bool {
         .any(|o| controller.evaluates(&Operation((*o).to_string())))
 }
 
-/// How an `EXPLAIN` statement wraps the statement it explains.
-#[derive(Debug, PartialEq, Eq)]
-enum ExplainSplit {
-    NotExplain,
-    /// Byte offset where the explained statement starts.
-    Inner(usize),
-    /// Starts with `EXPLAIN` but the wrapped statement can't be located.
-    Unrecognized,
-}
-
-const STATEMENT_STARTERS: &[&str] = &[
-    "select", "with", "insert", "update", "delete", "merge", "create", "values", "table", "copy",
-    "call",
-];
-const EXPLAIN_MODIFIERS: &[&str] = &[
-    "analyze",
-    "analyse",
-    "verbose",
-    "plan",
-    "for",
-    "ast",
-    "syntax",
-    "pipeline",
-    "estimate",
-    "extended",
-    "formatted",
-    "logical",
-    "distributed",
-    "io",
-    "validate",
-    "local",
-];
-
 fn word_at(s: &str) -> &str {
     let end = s
         .find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
         .unwrap_or(s.len());
     &s[..end]
-}
-
-/// Locate the statement inside `EXPLAIN [ANALYZE|VERBOSE|PLAN FOR|(options)…] <statement>`.
-fn explain_split(sql: &str) -> ExplainSplit {
-    // Not just whitespace: a leading `/* ... */` or `-- ...` comment before `EXPLAIN` must not
-    // defeat detection — `word_at` on an untrimmed comment returns "" (its first byte, `/` or
-    // `-`, isn't alphanumeric), which `NotExplain`s the whole statement. The wrapped statement
-    // then never gets classified as anything the guard checks, and — since `ANALYZE` runs
-    // it — executes unauthorized.
-    let first = queryflux_sql::classify::strip_leading_sql_comments(sql);
-    let start = sql.len() - first.len();
-    let head = word_at(first);
-    if !head.eq_ignore_ascii_case("explain") {
-        return ExplainSplit::NotExplain;
-    }
-    let mut pos = start + head.len();
-    loop {
-        let rest = queryflux_sql::classify::strip_leading_sql_comments(&sql[pos..]);
-        pos = sql.len() - rest.len();
-        let rest = &sql[pos..];
-        if let Some(open) = rest.strip_prefix('(') {
-            let first = word_at(open.trim_start()).to_ascii_lowercase();
-            if STATEMENT_STARTERS.contains(&first.as_str()) {
-                return ExplainSplit::Inner(pos); // `EXPLAIN (SELECT …)`: a parenthesized query
-            }
-            match rest.find(')') {
-                Some(close) => pos += close + 1, // an option list: `(ANALYZE, BUFFERS)`
-                None => return ExplainSplit::Unrecognized,
-            }
-            continue;
-        }
-        let word = word_at(rest).to_ascii_lowercase();
-        if STATEMENT_STARTERS.contains(&word.as_str()) {
-            return ExplainSplit::Inner(pos);
-        }
-        if EXPLAIN_MODIFIERS.contains(&word.as_str()) {
-            pos += word.len();
-            continue;
-        }
-        return ExplainSplit::Unrecognized;
-    }
 }
 
 /// The operations a statement's write targets are evaluated under: its own, plus — for a
@@ -920,66 +848,6 @@ mod tests {
             ("SET search_path = s", "statement.other"),
         ] {
             assert_eq!(classify(sql).await.as_str(), expected, "{sql}");
-        }
-    }
-
-    #[test]
-    fn explain_split_finds_the_wrapped_statement() {
-        let inner = |sql: &str| match explain_split(sql) {
-            ExplainSplit::Inner(at) => Some(sql[at..].to_string()),
-            _ => None,
-        };
-        for (sql, expected) in [
-            ("EXPLAIN SELECT 1", "SELECT 1"),
-            ("  explain analyze select * from t", "select * from t"),
-            ("EXPLAIN (ANALYZE, BUFFERS) SELECT 1", "SELECT 1"),
-            ("EXPLAIN ANALYZE VERBOSE DELETE FROM t", "DELETE FROM t"),
-            ("EXPLAIN PLAN FOR SELECT 1", "SELECT 1"),
-            (
-                "EXPLAIN (TYPE DISTRIBUTED) WITH c AS (SELECT 1) SELECT * FROM c",
-                "WITH c AS (SELECT 1) SELECT * FROM c",
-            ),
-            ("EXPLAIN (SELECT 1)", "(SELECT 1)"),
-        ] {
-            assert_eq!(inner(sql).as_deref(), Some(expected), "{sql}");
-        }
-        assert_eq!(explain_split("SELECT 1"), ExplainSplit::NotExplain);
-        assert_eq!(
-            explain_split("SELECT explain FROM t"),
-            ExplainSplit::NotExplain
-        );
-        assert_eq!(
-            explain_split("EXPLAINED SELECT 1"),
-            ExplainSplit::NotExplain
-        );
-        assert_eq!(explain_split("EXPLAIN"), ExplainSplit::Unrecognized);
-        assert_eq!(
-            explain_split("EXPLAIN mystery SELECT 1"),
-            ExplainSplit::Unrecognized
-        );
-        assert_eq!(
-            explain_split("EXPLAIN (ANALYZE SELECT 1"),
-            ExplainSplit::Unrecognized
-        );
-    }
-
-    /// Regression: a `--` or `/* */` comment before `EXPLAIN` (or before the wrapped
-    /// statement) must not defeat detection — `EXPLAIN`'s own leading-whitespace trim
-    /// doesn't strip comments, so a commented `EXPLAIN ANALYZE DELETE ...` used to fall
-    /// through as `NotExplain` and skip authorization for the statement it wraps and runs.
-    #[test]
-    fn explain_split_skips_leading_comments() {
-        let inner = |sql: &str| match explain_split(sql) {
-            ExplainSplit::Inner(at) => Some(sql[at..].to_string()),
-            _ => None,
-        };
-        for (sql, expected) in [
-            ("-- who reads this\nEXPLAIN SELECT 1", "SELECT 1"),
-            ("/* block */ EXPLAIN ANALYZE DELETE FROM t", "DELETE FROM t"),
-            ("EXPLAIN /* inline */ ANALYZE SELECT 1", "SELECT 1"),
-            ("EXPLAIN -- trailing\nSELECT 1", "SELECT 1"),
-        ] {
-            assert_eq!(inner(sql).as_deref(), Some(expected), "{sql}");
         }
     }
 
