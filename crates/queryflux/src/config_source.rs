@@ -7,7 +7,6 @@
 //! [`AdminStoreConfigSource`] (YAML mode, where only settings stored through the admin API
 //! can change at runtime). Worker mode adds a remote source on the same loop.
 
-use std::collections::HashMap;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -229,9 +228,7 @@ impl ConfigSource for AdminStoreConfigSource {
                 w.group_guard_chains = groups;
             }
             Ok(None) => {
-                let mut w = live.write().await;
-                w.guard_chain = None;
-                w.group_guard_chains = HashMap::new();
+                // No stored row: keep startup YAML chains (same as Postgres `apply_settings`).
             }
             Err(e) => {
                 metrics.on_config_reload_failure("guard_reload");
@@ -722,6 +719,7 @@ impl RemoteConfigSource {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashMap;
     use std::time::Duration;
 
     async fn triggers(revisions: Option<mpsc::Receiver<u64>>) -> (ReloadTriggers, Arc<Notify>) {
@@ -773,6 +771,142 @@ mod tests {
                 .await
                 .is_err(),
             "the rest of the burst must not trigger a second reload"
+        );
+    }
+
+    /// YAML `guardrails:` are loaded at startup into `LiveConfig`. With in-memory
+    /// persistence there is no `guardrails_config` row until Studio saves one; periodic
+    /// reload must not wipe startup chains (same contract as Postgres `apply_settings`).
+    #[tokio::test]
+    async fn yaml_guardrails_still_deny_after_admin_reload_with_no_stored_config() {
+        use std::collections::{BTreeMap, HashMap};
+
+        use queryflux_core::config::ProxyConfig;
+        use queryflux_core::query::{ClusterGroupName, EngineType, SqlDialect};
+        use queryflux_core::tags::QueryTags;
+        use queryflux_guardrails::context::{GuardChainOutcome, GuardContext, GuardLayer};
+        use queryflux_persistence::in_memory::InMemoryPersistence;
+        use queryflux_persistence::ProxySettingsStore;
+
+        use crate::guards::build_guard_chains;
+
+        let yaml: ProxyConfig = serde_yaml::from_str(
+            r#"
+queryflux: {}
+guardrails:
+  global:
+    - kind: built_in
+      name: read_only
+"#,
+        )
+        .unwrap();
+        let (global, groups) = build_guard_chains(&yaml, &HashMap::new());
+        assert!(global.is_some(), "startup YAML builds a global chain");
+
+        let h = handles();
+        {
+            let mut live = h.live.write().await;
+            live.guard_chain = global;
+            live.group_guard_chains = groups;
+        }
+
+        let store = Arc::new(InMemoryPersistence::new());
+        assert!(
+            store
+                .get_proxy_setting("guardrails_config")
+                .await
+                .unwrap()
+                .is_none(),
+            "in-memory admin store starts without a guardrails row"
+        );
+        let (triggers, _notify) = triggers(None).await;
+        let src = AdminStoreConfigSource::new(Some(store as Arc<dyn AdminStore>), triggers);
+        src.reload(&h).await;
+
+        let chain = h
+            .live
+            .read()
+            .await
+            .guard_chain
+            .clone()
+            .expect("YAML guard chain must survive reload when nothing is stored");
+
+        static EMPTY_S: Vec<String> = Vec::new();
+        static GENERIC_DIALECT: SqlDialect = SqlDialect::Generic;
+        static EMPTY_ATTRS: std::sync::LazyLock<BTreeMap<String, serde_json::Value>> =
+            std::sync::LazyLock::new(BTreeMap::new);
+        static EMPTY_EXTRA: std::sync::LazyLock<HashMap<String, String>> =
+            std::sync::LazyLock::new(HashMap::new);
+        let engine = EngineType::DuckDb;
+        let group = ClusterGroupName("agents".to_string());
+        let tags = QueryTags::new();
+        let ctx = GuardContext {
+            sql: "DELETE FROM t WHERE id > 0",
+            original_sql: None,
+            dialect: &GENERIC_DIALECT,
+            engine_type: &engine,
+            cluster_group: &group,
+            user: Some("alice"),
+            groups: &EMPTY_S,
+            roles: &EMPTY_S,
+            attributes: &EMPTY_ATTRS,
+            agent_context: None,
+            query_tags: &tags,
+            session_extra: &EMPTY_EXTRA,
+            schema: None,
+            sql_parse: None,
+        };
+        let (_, outcome) = chain.run(&ctx, GuardLayer::Plan).await;
+        assert!(
+            matches!(outcome, GuardChainOutcome::Blocked { .. }),
+            "read_only must still block writes after reload, got {outcome:?}"
+        );
+    }
+
+    #[tokio::test]
+    async fn stored_empty_guardrails_clear_chains_on_admin_reload() {
+        use std::collections::HashMap;
+
+        use queryflux_core::config::ProxyConfig;
+        use queryflux_persistence::in_memory::InMemoryPersistence;
+        use queryflux_persistence::ProxySettingsStore;
+
+        use crate::guards::build_guard_chains;
+
+        let yaml: ProxyConfig = serde_yaml::from_str(
+            r#"
+queryflux: {}
+guardrails:
+  global:
+    - kind: built_in
+      name: read_only
+"#,
+        )
+        .unwrap();
+        let (global, groups) = build_guard_chains(&yaml, &HashMap::new());
+        let h = handles();
+        {
+            let mut live = h.live.write().await;
+            live.guard_chain = global;
+            live.group_guard_chains = groups;
+        }
+
+        let store = Arc::new(InMemoryPersistence::new());
+        store
+            .set_proxy_setting(
+                "guardrails_config",
+                serde_json::json!({ "global": [], "groups": {} }),
+            )
+            .await
+            .unwrap();
+        let (triggers, _notify) = triggers(None).await;
+        let src = AdminStoreConfigSource::new(Some(store as Arc<dyn AdminStore>), triggers);
+        src.reload(&h).await;
+
+        // An explicit Studio clear stores an empty global list — no guards at runtime.
+        assert!(
+            h.live.read().await.guard_chain.is_none(),
+            "stored empty global clears the chain"
         );
     }
 
