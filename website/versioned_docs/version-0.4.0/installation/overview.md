@@ -1,12 +1,10 @@
 ---
 sidebar_position: 1
 sidebar_label: Overview
-title: Installation & Deployment
-description: QueryFlux deployment building blocks — server, Studio, Postgres, engines, and optional add-ons — and how to deploy them locally, with Docker, or on Kubernetes.
+title: Installation and deployment options
+description: "What a QueryFlux deployment consists of: the server, Studio, Postgres and your engines, and how to run it as a binary, with Docker or on Kubernetes."
 image: img/queryflux-hero-banner.png
 ---
-
-import {DocCards, DocCard} from '@site/src/components/DocCards';
 
 # Installation & Deployment
 

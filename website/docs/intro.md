@@ -1,15 +1,14 @@
 ---
 sidebar_position: 1
 sidebar_label: Overview
-title: Documentation Overview
-description: QueryFlux docs — multi-engine SQL proxy for Trino, PostgreSQL, MySQL, Snowflake, and Flight. Routing, dialect translation, and observability in one place.
+title: "Documentation: SQL proxy and query router"
+description: "Start here: QueryFlux is a SQL proxy that accepts Trino, PostgreSQL, MySQL, Snowflake and Arrow Flight clients and routes each query to the right engine."
 image: img/queryflux-hero-banner.png
 keywords:
   - QueryFlux
   - SQL proxy
   - documentation
 ---
-import {DocCards, DocCard} from '@site/src/components/DocCards';
 
 # QueryFlux documentation
 
