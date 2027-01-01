@@ -5,6 +5,8 @@
       "id": "intro",
       "label": "Overview"
     },
+    "when-to-use",
+    "trino-gateway-alternative",
     {
       "type": "category",
       "label": "Quickstarts",
