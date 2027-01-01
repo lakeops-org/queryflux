@@ -151,6 +151,7 @@ pub fn cluster_config_from_persisted_json(
         schema: None,
         tls: None,
         max_result_buffer_bytes: None,
+        enable_external_access: None,
         driver: json_str(config, "driver"),
         auth,
         query_auth,

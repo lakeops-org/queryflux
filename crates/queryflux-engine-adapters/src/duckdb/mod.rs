@@ -4,7 +4,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use duckdb::Connection;
+use duckdb::{Config, Connection};
 use queryflux_core::{
     catalog::TableSchema,
     config::{ClusterAuth, ClusterConfig},
@@ -27,12 +27,49 @@ use queryflux_core::engine_registry::{
 pub const DEFAULT_MAX_RESULT_BUFFER_BYTES: usize = 1 << 30;
 const DEFAULT_DUCKDB_POOL_SIZE: usize = 1;
 
+impl Default for DuckDbConfig {
+    fn default() -> Self {
+        Self {
+            database_path: None,
+            motherduck_token: None,
+            pool_size: DEFAULT_DUCKDB_POOL_SIZE,
+            max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
+            enable_external_access: false,
+        }
+    }
+}
+
 /// Parsed and validated configuration for a DuckDB cluster.
 pub struct DuckDbConfig {
     pub database_path: Option<String>,
     pub motherduck_token: Option<String>,
     pub pool_size: usize,
     pub max_result_buffer_bytes: usize,
+    /// When false (default), DuckDB cannot read arbitrary host paths or call HTTP(S) via table functions.
+    pub enable_external_access: bool,
+}
+
+fn parse_enable_external_access_from_json(
+    json: &serde_json::Value,
+    cluster_name: &str,
+) -> Result<bool> {
+    match json.get("enableExternalAccess") {
+        None => Ok(false),
+        Some(v) => v.as_bool().ok_or_else(|| {
+            QueryFluxError::Engine(format!(
+                "cluster '{cluster_name}': enableExternalAccess must be a boolean"
+            ))
+        }),
+    }
+}
+
+/// DuckDB connection flags applied when QueryFlux opens embedded DuckDB.
+pub(crate) fn embedded_duckdb_connection_config(enable_external_access: bool) -> Result<Config> {
+    Config::default()
+        .enable_external_access(enable_external_access)
+        .map_err(|e| QueryFluxError::Engine(format!("DuckDB config failed: {e}")))?
+        .with("lock_configuration", "true")
+        .map_err(|e| QueryFluxError::Engine(format!("DuckDB config failed: {e}")))
 }
 
 fn parse_pool_size(raw: Option<usize>, cluster_name: &str) -> Result<usize> {
@@ -118,6 +155,7 @@ impl crate::EngineConfigParseable for DuckDbConfig {
             motherduck_token,
             pool_size: parse_pool_size_from_json(json, cluster_name)?,
             max_result_buffer_bytes: parse_max_result_buffer_from_json(json, cluster_name)?,
+            enable_external_access: parse_enable_external_access_from_json(json, cluster_name)?,
         })
     }
 
@@ -139,6 +177,7 @@ impl crate::EngineConfigParseable for DuckDbConfig {
                 cfg.max_result_buffer_bytes,
                 cluster_name,
             )?,
+            enable_external_access: cfg.enable_external_access.unwrap_or(false),
         })
     }
 }
@@ -163,13 +202,14 @@ pub struct DuckDbAdapter {
 }
 
 fn open_duckdb_connection(config: &DuckDbConfig) -> Result<Connection> {
+    let flags = embedded_duckdb_connection_config(config.enable_external_access)?;
     let resolved_path = build_connection_string(
         config.database_path.clone(),
         config.motherduck_token.clone(),
     );
     match resolved_path.as_deref() {
-        Some(path) => Connection::open(path),
-        None => Connection::open_in_memory(),
+        Some(path) => Connection::open_with_flags(path, flags),
+        None => Connection::open_in_memory_with_flags(flags),
     }
     .map_err(|e| QueryFluxError::Engine(format!("DuckDB open failed: {e}")))
 }
@@ -580,6 +620,14 @@ impl DuckDbAdapter {
                     required: false,
                     example: Some("1073741824"),
                 },
+                ConfigField {
+                    key: "enableExternalAccess",
+                    label: "Enable external access",
+                    description: "When false (default), embedded DuckDB cannot read arbitrary host files or make outbound HTTP(S) requests via table functions (read_text, read_csv, glob, …). Set true only when the cluster must reach external URLs (for example remote Parquet without a local databasePath). Configuration is locked at open time.",
+                    field_type: FieldType::Boolean,
+                    required: false,
+                    example: Some("false"),
+                },
             ],
         }
     }
@@ -728,6 +776,72 @@ mod tests {
         assert_eq!(query_param_to_duckdb(&QueryParam::Null), Value::Null);
     }
 
+    #[test]
+    fn parse_enable_external_access_defaults_false() {
+        let json = serde_json::json!({});
+        assert!(!parse_enable_external_access_from_json(&json, "c").unwrap());
+        let json = serde_json::json!({ "enableExternalAccess": true });
+        assert!(parse_enable_external_access_from_json(&json, "c").unwrap());
+        let json = serde_json::json!({ "enableExternalAccess": "yes" });
+        assert!(parse_enable_external_access_from_json(&json, "c").is_err());
+    }
+
+    fn duckdb_setting(conn: &Connection, name: &str) -> String {
+        let sql = "SELECT value::VARCHAR FROM duckdb_settings() WHERE name = ?";
+        conn.query_row(sql, [name], |row| row.get(0))
+            .unwrap_or_else(|e| panic!("read setting {name}: {e}"))
+    }
+
+    #[test]
+    fn embedded_duckdb_opens_with_external_access_disabled_by_default() {
+        let config = embedded_duckdb_connection_config(false).expect("config");
+        let conn = Connection::open_in_memory_with_flags(config).expect("open");
+        assert_eq!(duckdb_setting(&conn, "enable_external_access"), "false");
+        assert_eq!(duckdb_setting(&conn, "lock_configuration"), "true");
+    }
+
+    #[test]
+    fn embedded_duckdb_blocks_host_file_table_functions_by_default() {
+        let conn = open_duckdb_connection(&DuckDbConfig::default()).expect("open");
+
+        let dir = tempfile::tempdir().expect("tempdir");
+        let secret = dir.path().join("secret.txt");
+        std::fs::write(&secret, "leaked").expect("write decoy file");
+        let path = secret.to_string_lossy();
+        let glob_pattern = format!("{}/*", dir.path().to_string_lossy());
+        for sql in [
+            format!("SELECT content FROM read_text('{path}')"),
+            format!("SELECT * FROM read_csv('{path}', header := false)"),
+            format!("SELECT file FROM glob('{glob_pattern}')"),
+        ] {
+            let err = conn.execute_batch(&sql).expect_err("expected deny: {sql}");
+            let msg = err.to_string().to_lowercase();
+            assert!(
+                msg.contains("external access")
+                    || msg.contains("access is disabled")
+                    || msg.contains("permission"),
+                "unexpected error for {sql}: {err}"
+            );
+        }
+    }
+
+    #[test]
+    fn enable_external_access_opt_in_allows_host_file_reads() {
+        let conn = open_duckdb_connection(&DuckDbConfig {
+            enable_external_access: true,
+            ..Default::default()
+        })
+        .expect("open");
+
+        let dir = tempfile::tempdir().expect("tempdir");
+        let secret = dir.path().join("secret.txt");
+        std::fs::write(&secret, "allowed").expect("write decoy file");
+        let path = secret.to_string_lossy();
+        let sql = format!("SELECT content FROM read_text('{path}')");
+        conn.execute_batch(&sql)
+            .unwrap_or_else(|e| panic!("{sql}: {e}"));
+    }
+
     #[tokio::test]
     async fn interrupt_stops_a_long_query() {
         use futures::StreamExt;
@@ -737,12 +851,7 @@ mod tests {
         let adapter = DuckDbAdapter::new(
             ClusterName("duck".into()),
             ClusterGroupName("g".into()),
-            DuckDbConfig {
-                database_path: None,
-                motherduck_token: None,
-                pool_size: 1,
-                max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-            },
+            DuckDbConfig::default(),
         )
         .expect("open in-memory duckdb");
 
@@ -813,12 +922,7 @@ mod tests {
             DuckDbAdapter::new(
                 ClusterName("duck".into()),
                 ClusterGroupName("g".into()),
-                DuckDbConfig {
-                    database_path: None,
-                    motherduck_token: None,
-                    pool_size: 1,
-                    max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-                },
+                DuckDbConfig::default(),
             )
             .expect("open in-memory duckdb"),
         );
@@ -908,12 +1012,7 @@ mod tests {
         let adapter = DuckDbAdapter::new(
             ClusterName("duck".into()),
             ClusterGroupName("g".into()),
-            DuckDbConfig {
-                database_path: None,
-                motherduck_token: None,
-                pool_size: 1,
-                max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-            },
+            DuckDbConfig::default(),
         )
         .expect("open in-memory duckdb");
 
@@ -959,12 +1058,7 @@ mod tests {
         let adapter = DuckDbAdapter::new(
             ClusterName("duck".into()),
             ClusterGroupName("g".into()),
-            DuckDbConfig {
-                database_path: None,
-                motherduck_token: None,
-                pool_size: 1,
-                max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-            },
+            DuckDbConfig::default(),
         )
         .expect("open in-memory duckdb");
 
@@ -1009,10 +1103,8 @@ mod tests {
             ClusterName("duck".into()),
             ClusterGroupName("g".into()),
             DuckDbConfig {
-                database_path: None,
-                motherduck_token: None,
-                pool_size: 1,
                 max_result_buffer_bytes: 4096,
+                ..Default::default()
             },
         )
         .expect("open in-memory duckdb");

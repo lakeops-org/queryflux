@@ -1110,6 +1110,7 @@ mod tests {
             database: None,
             schema: None,
             max_result_buffer_bytes: None,
+            enable_external_access: None,
             driver: None,
             auth: None,
             query_auth: None,

@@ -5619,6 +5619,7 @@ dependencies = [
  "serde_json",
  "serde_yaml",
  "snowflake-connector-rs",
+ "tempfile",
  "tokio",
  "tokio-stream",
  "tracing",

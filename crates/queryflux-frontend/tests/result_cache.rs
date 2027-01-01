@@ -18,7 +18,7 @@ use queryflux_core::{
     session::SessionContext,
 };
 use queryflux_engine_adapters::{
-    duckdb::{DuckDbAdapter, DuckDbConfig, DEFAULT_MAX_RESULT_BUFFER_BYTES},
+    duckdb::{DuckDbAdapter, DuckDbConfig},
     AdapterKind,
 };
 use queryflux_frontend::{
@@ -237,12 +237,7 @@ async fn test_state(cache: Arc<dyn QueryResultCache>, metrics: Arc<Metrics>) -> 
         DuckDbAdapter::new(
             cluster_name.clone(),
             group_name.clone(),
-            DuckDbConfig {
-                database_path: None,
-                motherduck_token: None,
-                pool_size: 1,
-                max_result_buffer_bytes: DEFAULT_MAX_RESULT_BUFFER_BYTES,
-            },
+            DuckDbConfig::default(),
         )
         .unwrap(),
     ));
