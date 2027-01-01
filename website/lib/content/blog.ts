@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { load } from "js-yaml";
 import { SITE_DIR, listMarkdown, readList, readSource } from "./files";
 import { lastUpdated } from "./git-dates";
 
@@ -42,9 +42,8 @@ const TRUNCATE = /<!--\s*truncate\s*-->/;
 
 function readAuthors(): Map<string, Author> {
   const yaml = readFileSync(path.join(SITE_DIR, "blog/authors.yml"), "utf8");
-  const { data } = matter(`---\n${yaml}\n---\n`);
   return new Map(
-    Object.entries(data as Record<string, Record<string, string>>).map(([key, a]) => [
+    Object.entries(load(yaml) as Record<string, Record<string, string>>).map(([key, a]) => [
       key,
       { key, name: a.name, title: a.title, url: a.url, imageUrl: a.image_url },
     ])

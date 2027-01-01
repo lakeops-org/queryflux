@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { parseFrontMatter } from "./front-matter.mjs";
 
 /** The folder holding docs/, versioned_docs/, blog/ and public/. */
 export const SITE_DIR = process.cwd();
@@ -27,8 +27,7 @@ export function listMarkdown(dir: string): string[] {
 export function readSource(sourcePath: string): SourceFile {
   const source = readFileSync(path.join(SITE_DIR, sourcePath), "utf8");
   try {
-    const { data, content } = matter(source);
-    return { sourcePath, data, body: content };
+    return { sourcePath, ...parseFrontMatter(source) };
   } catch (error) {
     throw new Error(`${sourcePath}: the front matter is not valid YAML: ${error}`);
   }

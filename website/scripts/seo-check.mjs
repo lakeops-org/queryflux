@@ -8,9 +8,9 @@
 // Usage: node scripts/seo-check.mjs [--dir out]
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
 import sharp from "sharp";
 import { ORIGIN, SITE_DIR, exportDir, finish, parseMarkup, readPages } from "./lib/export.mjs";
+import { parseFrontMatter } from "../lib/content/front-matter.mjs";
 
 const TITLE_MAX = 70; // with " | QueryFlux"
 const POST_TITLE_MAX = 60; // without it
@@ -191,7 +191,7 @@ if (/^Disallow:\s*(?!\/\*\.txt$)\S/m.test(robots)) {
 if (!robots.includes(`\nSitemap: ${ORIGIN}/sitemap.xml\n`)) fail("/robots.txt", "no Sitemap line");
 
 for (const name of readdirSync(path.join(SITE_DIR, "blog")).filter((f) => /\.mdx?$/.test(f))) {
-  const post = matter(readFileSync(path.join(SITE_DIR, "blog", name), "utf8")).data;
+  const post = parseFrontMatter(readFileSync(path.join(SITE_DIR, "blog", name), "utf8")).data;
   const where = `blog/${name}`;
   checkLength(where, "title", post.title ?? "", { max: POST_TITLE_MAX });
   checkLength(where, "description", post.description ?? "", DESCRIPTION);
