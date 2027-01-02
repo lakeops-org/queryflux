@@ -1,12 +1,10 @@
 ---
 sidebar_position: 1
 sidebar_label: Overview
-title: Installation & Deployment
-description: QueryFlux deployment building blocks — server, Studio, Postgres, engines, and optional add-ons — and how to deploy them locally, with Docker, or on Kubernetes.
+title: Installation and deployment options
+description: "What a QueryFlux deployment consists of: the server, Studio, Postgres and your engines, and how to run it as a binary, with Docker or on Kubernetes."
 image: img/queryflux-hero-banner.png
 ---
-
-import {DocCards, DocCard} from '@site/src/components/DocCards';
 
 # Installation & Deployment
 
@@ -28,7 +26,7 @@ One QueryFlux server sits between your clients and your engines. Everything arou
 | **Admin API** | Health, readiness, `/metrics`, and the API behind Studio. Runs inside the server on port `9000`. | Yes | — |
 | **QueryFlux Studio** | Web UI for clusters, routing, query history, and access control. | No | Separate image (`queryflux-studio`); Compose service or Helm sidecar |
 | **Postgres** | Persistence for config, query history, the shared queue, and capacity limits. Required for more than one replica. | Production | Any Postgres; see [Multi-replica operations](../operations/multi-replica.md) |
-| **Query engines** | Where queries actually run. | Yes | Trino, StarRocks, DuckDB (embedded), Athena, ClickHouse, MySQL, ADBC ([Snowflake, Databricks, BigQuery, Redshift](../operations/adbc-drivers.md)) |
+| **Query engines** | Where queries actually run. | Yes | Trino, StarRocks, DuckDB (embedded), Athena, ClickHouse, ADBC ([Snowflake, Databricks, BigQuery, Redshift, MySQL](../operations/adbc-drivers.md)) |
 | **Identity provider** | Authenticates clients. | No | Static users, OIDC, LDAP — see [Authentication](../authentication.md) |
 | **Policy engine** | Row filters, column masks, allow/deny. | No | [OPA](../access-control/opa.md), [Cerbos](../access-control/cerbos.md) |
 | **Metrics** | Scrapes `/metrics` on the admin port. | No | Prometheus + the repo's Grafana dashboards — see [Observability](../architecture/observability.md) |

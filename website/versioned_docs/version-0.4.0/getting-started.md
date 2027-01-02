@@ -1,12 +1,10 @@
 ---
 sidebar_position: 1
 sidebar_label: Overview
-title: Quickstarts
-description: Hands-on QueryFlux tutorials — route your first query, run locally, build a multi-engine lakehouse, add monitoring, connect AI agents, and secure with OIDC.
+title: "Quickstarts: run the SQL proxy on a laptop"
+description: "Six tutorials to run on a laptop: a first query, DuckDB without Docker, Trino with StarRocks, Prometheus and Grafana, AI agents over MCP, and Keycloak."
 image: img/queryflux-hero-banner.png
 ---
-
-import {DocCards, DocCard} from '@site/src/components/DocCards';
 
 # Quickstarts
 
