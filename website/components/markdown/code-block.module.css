@@ -1,0 +1,41 @@
+.codeBlockContainer {
+  background: var(--prism-background-color);
+  color: var(--prism-color);
+  margin-bottom: var(--ui-leading);
+  box-shadow: var(--ui-global-shadow-lw);
+  border-radius: var(--ui-code-border-radius);
+}
+
+.codeBlockTitle {
+  border-bottom: 1px solid var(--ui-color-emphasis-300);
+  font-size: var(--ui-code-font-size);
+  font-weight: 500;
+  padding: 0.75rem var(--ui-pre-padding);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.codeBlockContent {
+  position: relative;
+  direction: ltr;
+  border-radius: inherit;
+}
+
+.codeBlock {
+  --ui-pre-background: var(--prism-background-color);
+  margin: 0;
+  padding: 0;
+}
+
+.codeBlockLines {
+  font: inherit;
+  float: left;
+  min-width: 100%;
+  padding: var(--ui-pre-padding);
+}
+
+@media print {
+  .codeBlockLines {
+    white-space: pre-wrap;
+  }
+}

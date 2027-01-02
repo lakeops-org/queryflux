@@ -1,0 +1,70 @@
+.tag {
+  --tag-border: var(--ui-color-emphasis-300);
+  border: 1px solid var(--tag-border);
+  transition: border var(--ui-transition-fast);
+}
+
+.tag:hover {
+  --tag-border: var(--ui-link-color);
+  text-decoration: none;
+}
+
+.box {
+  border-radius: var(--ui-global-radius);
+  padding: 0.2rem 0.5rem 0.3rem;
+  font-size: 90%;
+}
+
+/* A luggage label: ::before is the pointed left edge, ::after the hole. */
+.label {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 0.5rem 0 1rem;
+  border-left: 0;
+}
+
+.label::before,
+.label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  border: 1px solid var(--tag-border);
+  transition: inherit;
+}
+
+.label::before {
+  right: 100%;
+  transform: translate(50%, -50%) rotate(-45deg);
+  width: 1.18rem;
+  height: 1.18rem;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.label::after {
+  left: 0;
+  transform: translateY(-50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.label span {
+  background: var(--ui-color-secondary);
+  color: var(--ui-color-black);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  border-radius: var(--ui-global-radius);
+  padding: 0.1rem 0.4rem;
+  margin-left: 0.3rem;
+}
+
+.inlineList {
+  display: inline;
+}
+
+.inlineItem {
+  display: inline-block;
+  margin: 0 0.4rem 0.5rem 0;
+}

@@ -1,0 +1,13 @@
+.box {
+  margin: 1.5rem 0;
+}
+
+.box > .table {
+  margin: 0;
+}
+
+@media (max-width: 996px) {
+  .box {
+    overflow-x: auto;
+  }
+}

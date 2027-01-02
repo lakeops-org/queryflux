@@ -1,0 +1,17 @@
+.title {
+  font-size: 3rem;
+}
+
+.info {
+  font-size: 0.9rem;
+}
+
+.author {
+  max-width: inherit !important;
+}
+
+@media (max-width: 576px) {
+  .title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,68 @@
+.tocDesktop {
+  max-height: calc(100vh - (var(--ui-navbar-height) + 2rem));
+  overflow-y: auto;
+  position: sticky;
+  top: calc(var(--ui-navbar-height) + 1rem);
+}
+
+.tocMobile {
+  background-color: var(--ui-menu-color-background-active);
+  border-radius: var(--ui-global-radius);
+  margin: 1rem 0;
+}
+
+.tocMobileButton {
+  font-size: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  width: 100%;
+}
+
+.tocMobileButton::after {
+  content: "";
+  background: var(--ui-menu-link-sublist-icon) 50% 50% / 2rem 2rem no-repeat;
+  filter: var(--ui-menu-link-sublist-icon-filter);
+  height: 1.25rem;
+  width: 1.25rem;
+  transform: rotate(180deg);
+  transition: transform var(--ui-transition-fast);
+}
+
+.tocMobileButtonExpanded::after {
+  transform: none;
+}
+
+.tocMobileContent > ul {
+  border-left: none;
+  border-top: 1px solid var(--ui-color-emphasis-300);
+  padding: 0.2rem 0;
+  font-size: 15px;
+}
+
+.tocMobileContent ul li {
+  margin: 0.4rem 0.8rem;
+}
+
+.tocMobileContent a {
+  display: block;
+}
+
+@media (max-width: 996px) {
+  .tocDesktop {
+    display: none;
+  }
+}
+
+@media (min-width: 997px) {
+  .tocMobile {
+    display: none;
+  }
+}
+
+@media print {
+  .tocMobile {
+    display: none;
+  }
+}

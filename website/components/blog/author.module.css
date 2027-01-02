@@ -1,0 +1,58 @@
+.photo {
+  --ui-avatar-photo-size: 3.6rem;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+
+/* Keeps the name and title slightly above the photo's center. */
+.details::after {
+  content: "";
+  height: 1rem;
+}
+
+.name {
+  font-size: 1.1rem;
+  line-height: 1.1rem;
+  display: flex;
+  flex-direction: row;
+}
+
+.title {
+  font-size: 0.8rem;
+  line-height: 1rem;
+  display: -webkit-box;
+  overflow: hidden;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.postCount {
+  background: var(--ui-color-secondary);
+  color: var(--ui-color-black);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  border-radius: var(--ui-global-radius);
+  padding: 0.1rem 0.4rem;
+  margin-left: 0.3rem;
+}
+
+.large .photo {
+  --ui-avatar-photo-size: 5.4rem;
+}
+
+.large .name {
+  font-size: 1.4rem;
+  line-height: 1.4rem;
+  display: inline;
+}
+
+.large .title {
+  font-size: 1rem;
+  line-height: 1.3rem;
+}
