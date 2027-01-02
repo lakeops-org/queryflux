@@ -3,18 +3,41 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-/** The current history entry. Its number is kept in its state; later entries have higher ones. */
-let current = { position: 0, href: "" };
+/**
+ * The current history entry. Its number is kept in its state; later entries have higher ones.
+ * `guessed` marks a number this script worked out rather than read from the browser, which is
+ * only right for entries it saw being added.
+ */
+let current = { position: 0, href: "", guessed: true };
+
+/** The browser's own number for the current entry, where it has the Navigation API. */
+function browserPosition(): number | undefined {
+  const index = (window as { navigation?: { currentEntry?: { index?: number } } }).navigation
+    ?.currentEntry?.index;
+  return typeof index === "number" && index >= 0 ? index : undefined;
+}
 
 /** Numbers the current entry if it is new, and keeps the router's state in it. */
 function numberEntry() {
   const { href } = window.location;
   const { state } = window.history;
+  const fromBrowser = browserPosition();
+  if (fromBrowser !== undefined) {
+    if (state?.position !== fromBrowser || state?.guessed !== false) {
+      window.history.replaceState({ ...state, position: fromBrowser, guessed: false }, "");
+    }
+    current = { position: fromBrowser, href, guessed: false };
+    return;
+  }
   // A link to the current #anchor replaces the entry and its state.
   const next = href === current.href ? current.position : current.position + 1;
   const position = state?.position ?? next;
-  if (state?.position === undefined) window.history.replaceState({ ...state, position }, "");
-  current = { position, href };
+  if (state?.position === undefined) {
+    window.history.replaceState({ ...state, position, guessed: true }, "");
+    current = { position, href, guessed: true };
+    return;
+  }
+  current = { position, href, guessed: state.guessed !== false };
 }
 
 let closeMenu: (() => void) | undefined;
@@ -54,8 +77,14 @@ export default function BrowserHistory() {
       close?.();
 
       if (event.state !== null) {
-        const moved = event.state.position - current.position;
-        if (close && moved) {
+        const fromBrowser = browserPosition();
+        const position = fromBrowser ?? event.state.position;
+        const moved = position - current.position;
+        // Two guessed numbers can be apart by more than the move that was made, so moving back by
+        // their difference could leave the page. Then the menu just closes and the move stands.
+        const exact =
+          fromBrowser !== undefined || (!current.guessed && event.state.guessed === false);
+        if (close && moved && exact) {
           event.stopImmediatePropagation();
           // The router handles the event of this second move, back to the page it still shows.
           window.history.go(-moved);
@@ -87,7 +116,10 @@ export default function BrowserHistory() {
 
   useEffect(() => {
     numberEntry();
-    shown.current = { pathname: window.location.pathname, state: window.history.state };
+    shown.current = {
+      pathname: window.location.pathname,
+      state: window.history.state,
+    };
     // The browser restored the scroll before this page was there: go to its #anchor instead.
     if (late.current && window.location.hash) {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
