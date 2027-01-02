@@ -86,10 +86,10 @@ Check the file without starting the server:
 queryflux --config config.yaml --validate
 ```
 
-Or run it in Docker. Ask the user for the admin password, or generate one. Don't leave the default.
+Or run it in Docker. Ask the user for the admin password, or generate one. Don't leave the default. The ports below are bound to `127.0.0.1`, because the query frontend accepts any user name until authentication is on. Drop the `127.0.0.1:` prefix only after you have turned authentication on.
 
 ```bash
-docker run -d --name queryflux -p 8080:8080 -p 9000:9000 \
+docker run -d --name queryflux -p 127.0.0.1:8080:8080 -p 127.0.0.1:9000:9000 \
   -v "$PWD/config.yaml:/etc/queryflux/config.yaml:ro" \
   -e QUERYFLUX_ADMIN_USER=admin -e QUERYFLUX_ADMIN_PASSWORD="$QUERYFLUX_ADMIN_PASSWORD" \
   ghcr.io/lakeops-org/queryflux:latest
