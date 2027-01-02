@@ -57,7 +57,7 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
 
 # OpenTelemetry (optional distributed tracing)
 opentelemetry = "0.30"
-opentelemetry_sdk = { version = "0.30", features = ["rt-tokio"] }
+opentelemetry_sdk = { version = "0.32", features = ["rt-tokio"] }
 opentelemetry-otlp = { version = "0.30", features = ["grpc-tonic"] }
 tracing-opentelemetry = "0.31"
 
