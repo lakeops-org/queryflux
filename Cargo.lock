@@ -3276,7 +3276,7 @@ dependencies = [
  "opendal 0.54.1",
  "ordered-float 4.6.0",
  "parquet",
- "rand 0.8.5",
+ "rand 0.8.8",
  "reqsign",
  "reqwest 0.12.28",
  "roaring",
@@ -3690,7 +3690,7 @@ dependencies = [
  "p256",
  "p384",
  "pem",
- "rand 0.8.5",
+ "rand 0.8.8",
  "rsa",
  "serde",
  "serde_json",
@@ -4270,7 +4270,7 @@ dependencies = [
  "mysql-common-derive 0.31.2",
  "num-bigint",
  "num-traits",
- "rand 0.8.5",
+ "rand 0.8.8",
  "regex",
  "rust_decimal",
  "saturating",
@@ -4381,7 +4381,7 @@ dependencies = [
  "num-integer",
  "num-iter",
  "num-traits",
- "rand 0.8.5",
+ "rand 0.8.8",
  "smallvec",
  "zeroize",
 ]
@@ -4691,7 +4691,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7bb71e1b3fa6ca1c61f383464aaf2bb0e2f8e772a1f01d486832464de363b951"
 dependencies = [
  "num-traits",
- "rand 0.8.5",
+ "rand 0.8.8",
  "serde",
 ]
 
@@ -5541,7 +5541,7 @@ dependencies = [
  "ed25519-dalek",
  "indexmap 2.14.2",
  "lru",
- "rand 0.8.5",
+ "rand 0.10.2",
  "serde",
  "serde_json",
  "serde_yaml",
@@ -5612,7 +5612,7 @@ dependencies = [
  "queryflux-sql",
  "r2d2",
  "r2d2_adbc",
- "rand 0.8.5",
+ "rand 0.10.2",
  "reqwest 0.12.28",
  "rsa",
  "serde",
@@ -5891,9 +5891,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.8.5"
+version = "0.8.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+checksum = "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c"
 dependencies = [
  "libc",
  "rand_chacha 0.3.1",
@@ -6128,7 +6128,7 @@ dependencies = [
  "log",
  "percent-encoding",
  "quick-xml 0.37.5",
- "rand 0.8.5",
+ "rand 0.8.8",
  "reqwest 0.12.28",
  "rsa",
  "rust-ini",
@@ -6410,7 +6410,7 @@ dependencies = [
  "borsh",
  "bytes",
  "num-traits",
- "rand 0.8.5",
+ "rand 0.8.8",
  "rkyv 0.7.46",
  "serde",
  "serde_json",
@@ -6422,7 +6422,7 @@ version = "2.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "357703d41365b4b27c590e3ed91eabb1b663f07c4c084095e60cbed4362dff0d"
 dependencies = [
- "rand 0.8.5",
+ "rand 0.8.8",
 ]
 
 [[package]]
@@ -7242,7 +7242,7 @@ dependencies = [
  "memchr",
  "once_cell",
  "percent-encoding",
- "rand 0.8.5",
+ "rand 0.8.8",
  "rsa",
  "serde",
  "sha1",
@@ -7282,7 +7282,7 @@ dependencies = [
  "md-5 0.10.6",
  "memchr",
  "once_cell",
- "rand 0.8.5",
+ "rand 0.8.8",
  "serde",
  "serde_json",
  "sha2 0.10.9",
