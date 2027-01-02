@@ -1,5 +1,5 @@
 # QueryFlux + OPA data access control demo.
-# Compose: Lakekeeper + MinIO + Trino + OPA. QueryFlux runs on the host from this branch.
+# Compose: Lakekeeper + MinIO + Trino + OPA. QueryFlux runs on the host from this checkout.
 
 queryflux:
   externalAddress: http://localhost:8080

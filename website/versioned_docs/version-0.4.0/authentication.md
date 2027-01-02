@@ -1,8 +1,8 @@
 ---
 sidebar_position: 3
 sidebar_label: Authentication & identity
-title: Authentication, Authorization & Backend Identity
-description: Configure who can reach QueryFlux, what they can do, and which identity your queries run as on Trino, ClickHouse, StarRocks, and Snowflake.
+title: "Authentication: OIDC, LDAP, backend identity"
+description: Set up OIDC, LDAP or static users, decide which cluster groups they may use, and choose the identity Trino, ClickHouse, StarRocks or Snowflake sees.
 image: img/queryflux-hero-banner.png
 ---
 # Authentication, authorization & backend identity

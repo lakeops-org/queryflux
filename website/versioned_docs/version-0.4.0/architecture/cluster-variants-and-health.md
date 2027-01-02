@@ -1,6 +1,7 @@
 ---
-title: Cluster Variants, Health Checks & Reconciliation
-description: Multi-warehouse cluster expansion, built-in ADBC introspection, optional custom health/reconcile SQL, and distributed capacity reconciliation.
+sidebar_label: Cluster Variants, Health Checks & Reconciliation
+title: Cluster variants and engine health checks
+description: Turn one cluster config into several runtime clusters, such as one per Snowflake warehouse, and see how health checks and running counts stay correct.
 image: img/queryflux-hero-banner.png
 ---
 # Cluster variants, health checks, and reconciliation

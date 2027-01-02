@@ -148,6 +148,13 @@ is_agent if "support" in input.identity.groups
 
 account := input.context.sessionParams.account_id
 
+# Agents who aren't leads see one account at a time.
+account_filter := sprintf("account_id = '%s'", [input.context.sessionParams.account_id]) if {
+	is_agent
+	not is_lead
+	regex.match(`^acct_[a-z0-9]+$`, account)
+}
+
 support_tables := {"subscriptions", "invoices", "support_notes"}
 
 table_decision(r) := {
@@ -171,14 +178,9 @@ table_decision(r) := {
 table_decision(r) := {
 	"table": r.table,
 	"allow": true,
-	"rowFilters": [{
-		"expression": sprintf("account_id = '%s'", [account]),
-	}],
+	"rowFilters": [{"expression": account_filter}],
 	"columnMasks": [{"column": "iban", "type": "SHOW_LAST_4"}],
 } if {
-	is_agent
-	not is_lead
-	regex.match(`^acct_[a-z0-9]+$`, account)
 	bare(r.table) in support_tables
 }
 

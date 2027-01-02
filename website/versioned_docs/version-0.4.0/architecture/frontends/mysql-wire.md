@@ -1,6 +1,7 @@
 ---
-title: MySQL Wire Frontend
-description: MySQL wire protocol frontend — handshake, COM_QUERY, session variables, schema switching, and mysql client support.
+sidebar_label: MySQL Wire Frontend
+title: MySQL wire protocol frontend
+description: Connect the mysql CLI, JDBC, Python or Go MySQL drivers to QueryFlux, the usual entry point for StarRocks. Handshake, session variables and limitations.
 image: img/queryflux-hero-banner.png
 ---
 # MySQL wire

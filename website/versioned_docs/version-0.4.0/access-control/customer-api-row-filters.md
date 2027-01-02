@@ -1,7 +1,7 @@
 ---
 sidebar_label: Customer API row filters
-title: Customer API Row Filters
-description: Per-tenant row filters for a customer API — service-account identity, session params, and OPA/Cerbos predicates in the QueryFlux path.
+title: Per-tenant row filters for a customer API
+description: "Multi-tenant row-level security for an API: connect with a service account, pass the customer ID as a session parameter, and let policy add the filter."
 image: img/queryflux-hero-banner.png
 ---
 # Customer API — per-tenant row filters
@@ -103,6 +103,12 @@ is_portal if input.identity.user == "api-service-a"
 
 customer := input.context.sessionParams.customer
 
+# Treat the value as an opaque id: digits only (adjust for UUIDs).
+customer_filter := sprintf("customer_id = '%s'", [input.context.sessionParams.customer]) if {
+	is_portal
+	regex.match(`^[0-9]+$`, customer)
+}
+
 # Deny the whole query if the portal did not attach a customer.
 table_decision(r) := {
 	"table": r.table,
@@ -116,14 +122,9 @@ table_decision(r) := {
 table_decision(r) := {
 	"table": r.table,
 	"allow": true,
-	"rowFilters": [{
-		"expression": sprintf("customer_id = '%s'", [customer]),
-	}],
+	"rowFilters": [{"expression": customer_filter}],
 } if {
-	is_portal
-	customer != ""
-	# Treat the value as an opaque id: digits only (adjust for UUIDs).
-	regex.match(`^[0-9]+$`, customer)
+	customer_filter
 }
 
 table_decision(r) := {

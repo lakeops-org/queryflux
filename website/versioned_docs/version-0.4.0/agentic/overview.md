@@ -1,7 +1,7 @@
 ---
-title: Agentic AI
+title: "Agentic AI: SQL context, replay, guardrails"
 sidebar_label: Overview
-description: How QueryFlux supports AI agent workloads — attaching agent identity to queries, replaying sessions, and applying guardrails to agent traffic.
+description: "How QueryFlux handles SQL from AI agents: attach the agent and conversation to each query, replay a session step by step, and apply guardrails to it."
 image: img/queryflux-hero-banner.png
 ---
 # Agentic AI

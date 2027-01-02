@@ -1,6 +1,7 @@
 ---
-title: PostgreSQL Wire Frontend
-description: PostgreSQL v3 wire protocol frontend — startup, simple query flow, session context, and psql compatibility.
+sidebar_label: PostgreSQL Wire Frontend
+title: PostgreSQL wire protocol frontend
+description: Connect psql and PostgreSQL drivers in simple query mode to QueryFlux and run the SQL on another engine. Startup, session settings and known limitations.
 image: img/queryflux-hero-banner.png
 ---
 # PostgreSQL wire

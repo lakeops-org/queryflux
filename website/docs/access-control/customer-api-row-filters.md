@@ -103,6 +103,12 @@ is_portal if input.identity.user == "api-service-a"
 
 customer := input.context.sessionParams.customer
 
+# Treat the value as an opaque id: digits only (adjust for UUIDs).
+customer_filter := sprintf("customer_id = '%s'", [input.context.sessionParams.customer]) if {
+	is_portal
+	regex.match(`^[0-9]+$`, customer)
+}
+
 # Deny the whole query if the portal did not attach a customer.
 table_decision(r) := {
 	"table": r.table,
@@ -116,14 +122,9 @@ table_decision(r) := {
 table_decision(r) := {
 	"table": r.table,
 	"allow": true,
-	"rowFilters": [{
-		"expression": sprintf("customer_id = '%s'", [customer]),
-	}],
+	"rowFilters": [{"expression": customer_filter}],
 } if {
-	is_portal
-	customer != ""
-	# Treat the value as an opaque id: digits only (adjust for UUIDs).
-	regex.match(`^[0-9]+$`, customer)
+	customer_filter
 }
 
 table_decision(r) := {

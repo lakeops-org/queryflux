@@ -9,7 +9,7 @@ Several stacks for **QueryFlux** + **Trino** (and optional add-ons). Run command
 | [`minimal/`](minimal-trino/) | Yes | Full Studio (query history, persisted clusters/groups/routing via API), production-like persistence |
 | [`minimal-inmemory/`](minimal-inmemory/) | No | Fastest local tryout; config only in `config.yaml`; no shared query history |
 | [`with-mcp/`](with-mcp/) | No | MCP frontend + embedded DuckDB — point an AI agent (Cursor, Claude Code, MCP Inspector, ...) at QueryFlux with zero external services |
-| [`with-opa/`](with-opa/) | Yes (host **5434**) | OPA data access control (allow/deny, row filters, column masks) + Lakekeeper/Trino; QueryFlux from this branch on the host — see [docs](../website/docs/access-control/opa.md) |
+| [`with-opa/`](with-opa/) | Yes (host **5434**) | OPA data access control (allow/deny, row filters, column masks) + Lakekeeper/Trino; QueryFlux from this checkout on the host — see [docs](../website/docs/access-control/opa.md) |
 | [`with-opa-oidc/`](with-opa-oidc/) | No | Same OPA demo as `with-opa/`, identity from **Keycloak (OIDC)** instead of a static user list; LDAP config shape documented too |
 | [`with-keycloak-oidc/`](with-keycloak-oidc/) | Yes | OIDC authentication with Keycloak as the identity provider — no access control, just auth |
 | [`with-prometheus-grafana/`](with-prometheus-grafana/) | Yes | Same workload as minimal + **Prometheus** + **Grafana** (repo [`grafana/`](../grafana/), local scrape config); **no Studio** |
@@ -78,7 +78,7 @@ docker compose up -d --wait
 
 ## With OPA (`with-opa/`)
 
-**Lakekeeper** + **RustFS** + **Trino** + **OPA** + **QueryFlux Postgres** (`:5434`) in Compose + **QueryFlux on the host** from this branch (the published image does not include `accessControl` yet). Postgres persistence enables query history and Studio **Access Control** saves. QueryFlux resolves Iceberg schema from Lakekeeper for OPA rewrites. Two static users: Alice sees every `customers` row; Bob is row-filtered to `EU` with SSN masked, and `payroll` is denied. Demo UI at **http://127.0.0.1:8183**. Details: [`with-opa/README.md`](with-opa/README.md).
+**Lakekeeper** + **RustFS** + **Trino** + **OPA** + **QueryFlux Postgres** (`:5434`) in Compose + **QueryFlux on the host** from this checkout (the published image also includes `accessControl`, since 0.4.0). Postgres persistence enables query history and Studio **Access Control** saves. QueryFlux resolves Iceberg schema from Lakekeeper for OPA rewrites. Two static users: Alice sees every `customers` row; Bob is row-filtered to `EU` with SSN masked, and `payroll` is denied. Demo UI at **http://127.0.0.1:8183**. Details: [`with-opa/README.md`](with-opa/README.md).
 
 ```bash
 cd examples/with-opa
