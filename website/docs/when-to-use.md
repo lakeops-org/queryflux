@@ -8,13 +8,13 @@ image: img/queryflux-hero-banner.png
 
 # When to use QueryFlux
 
-QueryFlux is an open-source SQL proxy and query router. Clients connect to one endpoint with the drivers they already have, and QueryFlux sends each query to the engine you chose for it. This page helps you decide whether you need that.
+QueryFlux is an open-source SQL proxy and query router. Clients connect to QueryFlux with the drivers they already have — one deployment, a port per protocol — and QueryFlux sends each query to the engine you chose for it. This page helps you decide whether you need that.
 
 ## Problems it solves
 
 | What you run into | What QueryFlux does | Where to start |
 | --- | --- | --- |
-| Every tool has its own connection to every engine | One endpoint that speaks Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL and MCP | [Connect a client](./architecture/frontends/overview.md) |
+| Every tool has its own connection to every engine | One deployment that speaks Trino HTTP, PostgreSQL, MySQL, Snowflake, Arrow Flight SQL and MCP, each on its own port | [Connect a client](./architecture/frontends/overview.md) |
 | Dashboards wait behind heavy ETL queries | Separate groups, each with its own clusters and queue, and a limit on running queries per cluster | [Trino workload isolation](/blog/trino-workload-isolation) |
 | Small queries use an expensive warehouse | Rules that send them to Trino, DuckDB or StarRocks on the same Iceberg tables | [Offload Snowflake queries](/blog/offload-snowflake-queries) |
 | Moving to another engine means rewriting SQL | Dialect translation with sqlglot, in the proxy | [Query translation](./architecture/query-translation.md) |
